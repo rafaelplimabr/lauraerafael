@@ -354,6 +354,7 @@ dialog h3{font:400 36px/1 'Covered By Your Grace',cursive;margin-bottom:6px}
 <div class="fld"><label for="acomp">Acompanhantes</label><select id="acomp"></select></div>
 <div class="fld"><label for="dieta">Restrição alimentar</label><select id="dieta"></select></div>
 </div>
+<div class="fld"><label for="criancas">Vai levar criança?</label><select id="criancas"></select></div>
 <div class="fld" id="nomesBox" hidden><label for="nomes">Nome dos acompanhantes</label><input type="text" id="nomes" placeholder="Separe os nomes por vírgula"></div>
 </div>
 <div class="fld"><label for="recado">Recado para os noivos</label><textarea id="recado"></textarea></div>
@@ -439,7 +440,7 @@ document.querySelectorAll('[data-href]').forEach(el=>{const v=get(el.dataset.hre
 $('#trav').innerHTML=(SITE.viagem?.blocos||[]).map(b=>`<div class="card"><h3>${b.titulo}</h3><ul>${(b.itens||[]).map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
 const ZAPS=SITE.whatsapp||[];
 $('#zapLinks').innerHTML=ZAPS.map(z=>`<a href="https://wa.me/${z.numero}">${z.nome} · ${z.exibir}</a>`).join(' &nbsp;·&nbsp; ');
-{const R=SITE.rsvp||{},mx=Math.max(0,+R.max_acompanhantes||0);$('#acomp').innerHTML=Array.from({length:mx+1},(_,i)=>`<option value="${i}">${i?'+'+i+(i==1?' pessoa':' pessoas'):'Só eu'}</option>`).join('');$('#dieta').innerHTML=(R.restricoes||['Nenhuma']).map(o=>`<option>${esc(o)}</option>`).join('')}
+{const R=SITE.rsvp||{},mx=Math.max(0,+R.max_acompanhantes||0);$('#acomp').innerHTML=Array.from({length:mx+1},(_,i)=>`<option value="${i}">${i?'+'+i+(i==1?' pessoa':' pessoas'):'Só eu'}</option>`).join('');$('#dieta').innerHTML=(R.restricoes||['Nenhuma']).map(o=>`<option>${esc(o)}</option>`).join('');$('#criancas').innerHTML=(R.criancas||['Não','Sim']).map(o=>`<option>${esc(o)}</option>`).join('')}
 const brl=v=>v?v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}):'Valor livre';
 
 document.querySelectorAll('section h2').forEach(h=>h.insertAdjacentHTML('afterend','<svg class="nv" aria-hidden="true"><use href="#nv"/></svg>'));
@@ -517,15 +518,15 @@ const apiPost=async body=>{const r=await fetch(APPS_SCRIPT_URL,{method:'POST',he
 const f=$('#f'),msg=$('#msg');
 const syncForm=()=>{const sim=$('#vem-sim').checked;$('#extra').hidden=!sim;$('#nomesBox').hidden=!sim||$('#acomp').value==='0'};
 f.addEventListener('change',syncForm);syncForm();
-const read=()=>({nome:$('#nome').value.trim(),vem:$('#vem-sim').checked?'sim':'nao',acomp:+$('#acomp').value,nomes:$('#nomes').value.trim(),dieta:$('#dieta').value,recado:$('#recado').value.trim()});
-const fill=r=>{$('#nome').value=r.nome||'';$('#vem-'+(r.vem==='nao'?'nao':'sim')).checked=true;$('#acomp').value=String(r.acomp||0);$('#nomes').value=r.nomes||'';$('#dieta').value=r.dieta||'Nenhuma';$('#recado').value=r.recado||'';syncForm()};
+const read=()=>({nome:$('#nome').value.trim(),vem:$('#vem-sim').checked?'sim':'nao',acomp:+$('#acomp').value,nomes:$('#nomes').value.trim(),dieta:$('#dieta').value,criancas:$('#criancas').value,recado:$('#recado').value.trim()});
+const fill=r=>{$('#nome').value=r.nome||'';$('#vem-'+(r.vem==='nao'?'nao':'sim')).checked=true;$('#acomp').value=String(r.acomp||0);$('#nomes').value=r.nomes||'';$('#dieta').value=r.dieta||'Nenhuma';$('#criancas').value=r.criancas||'Não';$('#recado').value=r.recado||'';syncForm()};
 const say=(el,t,k)=>{el.textContent=t;el.className='msg '+(k||'')};
 {const prev=store.get('rsvp',null);if(prev){fill(prev);$('#enviar').textContent='Atualizar resposta';say(msg,'Encontramos sua resposta neste aparelho. Altere o que quiser e envie de novo.','ok')}}
 f.addEventListener('submit',async e=>{e.preventDefault();const r=read();
 if(!r.nome){say(msg,'Por favor, preencha seu nome.','err');$('#nome').focus();return}
 if(!ONLINE){say(msg,'As confirmações por aqui ainda não abriram. Mande sua resposta '+ZAP+'.','err');return}
 const b=$('#enviar');b.disabled=true;say(msg,'Enviando…');
-try{await apiPost({tipo:'rsvp',cliente,site:$('#site').value,nome:r.nome,comparece:r.vem,acompanhantes:r.vem==='sim'?r.acomp:0,nomes_acompanhantes:r.vem==='sim'&&r.acomp?r.nomes:'',restricoes:r.vem==='sim'?r.dieta:'',mensagem:r.recado});
+try{await apiPost({tipo:'rsvp',cliente,site:$('#site').value,nome:r.nome,comparece:r.vem,acompanhantes:r.vem==='sim'?r.acomp:0,nomes_acompanhantes:r.vem==='sim'&&r.acomp?r.nomes:'',restricoes:r.vem==='sim'?r.dieta:'',criancas:r.vem==='sim'?r.criancas:'',mensagem:r.recado});
 store.set('rsvp',r);say(msg,r.vem==='sim'?'Resposta salva! Mal podemos esperar para celebrar com você.':'Resposta salva. Vamos sentir sua falta!','ok');b.textContent='Atualizar resposta'}
 catch(err){say(msg,'Não foi possível salvar agora. Tente de novo em instantes, ou mande sua resposta '+ZAP+'.','err')}
 b.disabled=false});
