@@ -43,7 +43,7 @@ window.SITE = {
     /* grande: true deixa a foto maior (use em uma só) */
     galeria: [
       { foto: "pedido",      legenda: "Omakase is finally over", grande: true },
-      { foto: "abraco-fuji", legenda: "O abraço depois do sim" },
+      { foto: "abraco-fuji", legenda: "Ufa, ela aceitou!" },
       { foto: "anel",        legenda: "Noivos!" },
       { foto: "selfie",      legenda: "Fim de tarde com o Fuji" },
       { foto: "fuji",        legenda: "A vista do Fuji" },
