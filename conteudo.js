@@ -34,7 +34,7 @@ window.SITE = {
        é calculado sozinho. local e texto podem ficar "" (vazios).
        icone: conhecer, jantar, coracao, anel, casamento */
     marcos: [
-      { data: "2025-04-26", local: "São Paulo",                     icone: "conhecer",  titulo: "Nos conhecemos",      texto: "Na career fair da École Centrale, onde a Laura estudou." },
+      { data: "2025-04-26", local: "São Paulo",                     icone: "conhecer",  titulo: "Nos conhecemos",      texto: "Na career fair da École Centrale." },
       { data: "2025-05-17", local: "São Paulo",                     icone: "jantar",    titulo: "O primeiro encontro", texto: "Um carbonara no Famiglia Mancini." },
       { data: "2025-06-14", local: "Campinas",                      icone: "coracao",   titulo: "Começamos a namorar", texto: "" },
       { data: "2026-10-10", local: "Kawaguchiko, Japão",            icone: "anel",      titulo: "O pedido",            texto: "De frente para o Monte Fuji, no meio do handshake de Operação Cupido." },
