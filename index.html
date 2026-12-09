@@ -439,7 +439,7 @@ document.querySelectorAll('[data-href]').forEach(el=>{const v=get(el.dataset.hre
 {const F=SITE.fazenda||{};$('#fzTxt').innerHTML=(F.paragrafos||[]).map(p=>`<p>${p}</p>`).join('');$('#fzFacts').innerHTML=(F.fatos||[]).map(x=>`<div><b>${x.numero}</b>${x.texto}</div>`).join('')}
 $('#trav').innerHTML=(SITE.viagem?.blocos||[]).map(b=>`<div class="card"><h3>${b.titulo}</h3><ul>${(b.itens||[]).map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
 const ZAPS=SITE.whatsapp||[];
-$('#zapLinks').innerHTML=ZAPS.map(z=>`<a href="https://wa.me/${z.numero}">${z.nome} · ${z.exibir}</a>`).join(' &nbsp;·&nbsp; ');
+$('#zapLinks').innerHTML=ZAPS.map(z=>`<a href="https://wa.me/${z.numero}">${z.nome} · <span style="white-space:nowrap">${z.exibir}</span></a>`).join('<br>');
 {const R=SITE.rsvp||{},mx=Math.max(0,+R.max_acompanhantes||0);$('#acomp').innerHTML=Array.from({length:mx+1},(_,i)=>`<option value="${i}">${i?'+'+i+(i==1?' pessoa':' pessoas'):'Só eu'}</option>`).join('');$('#dieta').innerHTML=(R.restricoes||['Nenhuma']).map(o=>`<option>${esc(o)}</option>`).join('');$('#criancas').innerHTML=(R.criancas||['Não','Sim']).map(o=>`<option>${esc(o)}</option>`).join('')}
 const brl=v=>v?v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}):'Valor livre';
 
