@@ -531,9 +531,8 @@ pcs.forEach(p=>{p.style.setProperty('--dx',Math.round(ex-(p.offsetLeft+p.offsetW
 /* the big card starts where the envelope's card ends up after rising, at the same size */
 const cart=col.querySelector('.cart'),bc=env.querySelector('.be-card').getBoundingClientRect();if(cart&&bc.width){const kx=bc.left-c.left+bc.width/2,ky=bc.top-c.top+bc.height/2-bc.height*.58;
 cart.style.setProperty('--dx',Math.round(kx-(cart.offsetLeft+cart.offsetWidth/2))+'px');cart.style.setProperty('--dy',Math.round(ky-(cart.offsetTop+cart.offsetHeight/2))+'px');cart.style.setProperty('--s',(bc.width/cart.offsetWidth).toFixed(3))}};
-/* the envelope shows on every visit, unless the link goes straight to a section (#rsvp, #presentes, #painel...) */
-const seen=location.hash.length>1&&location.hash!=='#topo';
-if(seen){col.classList.add('done')}else{col.classList.add('closed');place()}
+/* the envelope shows closed on every visit; a link to a section (#rsvp...) still scrolls there */
+col.classList.add('closed');place();
 new ResizeObserver(()=>{if(col.classList.contains('closed'))place()}).observe(col);
 const open=()=>{if(!col.classList.contains('closed'))return;place();col.classList.add('opening');col.classList.remove('closed');
 setTimeout(()=>{col.classList.remove('opening');col.classList.add('done')},rm?0:2600)};
