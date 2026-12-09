@@ -11,15 +11,25 @@
  *      Executar como: Eu    |    Quem pode acessar: Qualquer pessoa
  *    Copie a URL que termina em /exec e cole em APPS_SCRIPT_URL no index.html.
  * 5. Ao alterar este código depois: Implantar > Gerenciar implantações > editar (lápis)
- *    > Versão: Nova versão. Assim a URL continua a mesma.
+ *    > Versão: Nova versão. Assim a URL continua a mesma. Rode setup() de novo se
+ *    o código novo pedir novas permissões.
+ *
+ * Aba "Lista de presentes": cópia da lista do site (conteudo.js), com o status de
+ * cada presente. Atualiza sozinha a cada hora e logo depois de cada presente marcado
+ * ou desmarcado. Para atualizar na hora: rode sincronizarLista(). Não edite essa aba
+ * à mão: ela é reescrita a cada sincronização. Para mudar a lista, mude o conteudo.js.
  */
 
 const ABA_RSVP = 'RSVP';
 const ABA_PRESENTES = 'Presentes';
+const ABA_LISTA = 'Lista de presentes';
+const SITE_CONTEUDO = 'https://rafaelplimabr.github.io/lauraerafael/conteudo.js';
 
 const COLS_RSVP = ['Recebido em', 'Atualizado em', 'Nome', 'Comparece', 'Acompanhantes',
   'Nomes dos acompanhantes', 'Crianças', 'Restrições alimentares', 'Música', 'Mensagem', 'Cliente'];
 const COLS_PRESENTES = ['Data', 'ID do presente', 'Presente', 'Quem presenteou', 'Cliente'];
+const COLS_LISTA = ['ID', 'Presente', 'Descrição', 'Valor (R$)', 'Status', 'Quem presenteou',
+  'Marcado em', 'Link do produto'];
 
 const MAX_ACOMPANHANTES = 1;
 
@@ -28,13 +38,19 @@ const MAX_ACOMPANHANTES = 1;
 function setup() {
   aba_(ABA_RSVP, COLS_RSVP);
   aba_(ABA_PRESENTES, COLS_PRESENTES);
+  // Sincronização automática da aba "Lista de presentes", a cada hora.
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'sincronizarLista') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('sincronizarLista').timeBased().everyHours(1).create();
+  sincronizarLista();
   const token = PropertiesService.getScriptProperties().getProperty('ADMIN_TOKEN');
   Logger.log(token
     ? 'Abas prontas. ADMIN_TOKEN já configurado.'
     : 'Abas prontas. Falta criar a propriedade ADMIN_TOKEN em Configurações do projeto > Propriedades do script.');
 }
 
-function aba_(nome, colunas) {
+function aba_(nome, colunas, semColunaTecnica) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(nome);
   if (!sh) sh = ss.insertSheet(nome);
@@ -42,7 +58,7 @@ function aba_(nome, colunas) {
     sh.getRange(1, 1, 1, colunas.length).setValues([colunas]).setFontWeight('bold');
     sh.setFrozenRows(1);
     // Coluna "Cliente" é só técnica (identifica o aparelho para permitir atualizar/desmarcar).
-    sh.hideColumns(colunas.length);
+    if (!semColunaTecnica) sh.hideColumns(colunas.length);
   }
   return sh;
 }
@@ -86,7 +102,11 @@ function doPost(e) {
   try {
     if (d.tipo === 'rsvp') return json_(salvarRsvp_(d));
     if (d.tipo === 'presente') {
-      return json_(d.acao === 'desmarcar' ? desmarcarPresente_(d) : marcarPresente_(d));
+      const r = d.acao === 'desmarcar' ? desmarcarPresente_(d) : marcarPresente_(d);
+      if (r.ok) {
+        try { sincronizarLista(); } catch (err) { console.error(err); }
+      }
+      return json_(r);
     }
     return json_({ ok: false, erro: 'tipo_invalido' });
   } catch (err) {
@@ -192,6 +212,42 @@ function listarPresentes_() {
   return linhas_(sh, COLS_PRESENTES.length).map(function (r) {
     return { data: iso_(r[0]), id: String(r[1]), presente: String(r[2]), nome: String(r[3]) };
   });
+}
+
+/* ===== Lista de presentes (cópia do site) ===== */
+
+function sincronizarLista() {
+  const resp = UrlFetchApp.fetch(SITE_CONTEUDO + '?t=' + Date.now(), { muteHttpExceptions: true });
+  if (resp.getResponseCode() !== 200) throw new Error('Não consegui ler ' + SITE_CONTEUDO + ' (HTTP ' + resp.getResponseCode() + ')');
+  const janela = {};
+  new Function('window', resp.getContentText())(janela);
+  const lista = (janela.SITE && janela.SITE.presentes && janela.SITE.presentes.lista) || [];
+  if (!lista.length) throw new Error('A lista de presentes do site veio vazia.');
+
+  const marcados = {};
+  listarPresentes_().forEach(function (x) { marcados[x.id] = x; });
+
+  const linhas = lista.map(function (g) {
+    const m = marcados[g.id];
+    const livre = !g.valor;
+    return [
+      texto_(g.id, 40),
+      texto_(g.nome, 120),
+      texto_(String(g.descricao || '').replace(/<[^>]+>/g, ''), 300),
+      livre ? 'livre' : Number(g.valor),
+      livre ? 'Cota livre' : (m ? 'Presenteado' : 'Disponível'),
+      m ? m.nome : '',
+      m && m.data ? new Date(m.data) : '',
+      texto_(g.link || '', 300)
+    ];
+  });
+
+  const sh = aba_(ABA_LISTA, COLS_LISTA, true);
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, COLS_LISTA.length).clearContent();
+  sh.getRange(2, 1, linhas.length, COLS_LISTA.length).setValues(linhas);
+  sh.getRange(2, 7, linhas.length, 1).setNumberFormat('dd/mm/yyyy hh:mm');
+  sh.getRange(1, COLS_LISTA.length + 2).setValue('Atualizada em ' +
+    Utilities.formatDate(new Date(), 'America/Sao_Paulo', 'dd/MM/yyyy HH:mm') + ', a partir do site.');
 }
 
 /* ===== utilidades ===== */

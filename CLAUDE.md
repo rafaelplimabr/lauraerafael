@@ -14,7 +14,7 @@ Nunca commite segredos, tokens ou senhas. O token do painel (`ADMIN_TOKEN`) fica
 
 - `conteudo.js`: todos os textos editáveis (história, programação, fazenda, RSVP, como chegar, presentes, Pix, dúvidas, WhatsApps). Alterações de conteúdo vão aqui.
 - `index.html`: visual, convite interativo do topo e scripts. A constante `APPS_SCRIPT_URL` fica no começo do `<script>` principal.
-- `apps-script/Code.gs`: backend do RSVP e da lista de presentes (Google Sheets). Alterá-lo aqui não atualiza o Apps Script: os noivos precisam colar o código novo e publicar uma nova versão da implantação.
+- `apps-script/Code.gs`: backend do RSVP e da lista de presentes (Google Sheets). A aba "Lista de presentes" da planilha "Casamento Laura e Rafael - Site" é uma cópia da lista do `conteudo.js`, preenchida pelo próprio Apps Script (`sincronizarLista`, a cada hora e a cada presente marcado). Para manter site e planilha iguais, mude os presentes só no `conteudo.js`; não edite essa aba à mão. Alterá-lo aqui não atualiza o Apps Script: os noivos precisam colar o código novo e publicar uma nova versão da implantação.
 - `.github/verificar-conteudo.js`: verificação do `conteudo.js`, roda no GitHub Actions a cada push. Rode `node .github/verificar-conteudo.js` antes de commitar.
 
 ## Cuidados
