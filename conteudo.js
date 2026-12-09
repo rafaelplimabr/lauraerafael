@@ -59,7 +59,7 @@ window.SITE = {
       { hora: "14h",   titulo: "Welcome drinks", texto: "Chegue com calma e tome algo gelado antes da cerimônia." },
       { hora: "14h30", titulo: "Cerimônia",      texto: "Ao ar livre, nos jardins da fazenda." },
       { hora: "16h",   titulo: "Coquetel",       texto: "Brinde entre as palmeiras, com o sol da tarde." },
-      { hora: "18h",   titulo: "Jantar",         texto: "Servido no deck, com opções vegetarianas." },
+      { hora: "18h",   titulo: "Jantar",         texto: "Servido no deck." },
       { hora: "até 1h", titulo: "Festa",         texto: "Depois do jantar, pista aberta até 1h da manhã. Traga disposição." },
     ],
     local_nome: "Fazenda das Cabras",
@@ -83,12 +83,11 @@ window.SITE = {
     titulo: "A fazenda",
     paragrafos: [
       "A Fazenda das Cabras nasceu em 1820 e foi fazenda de café no século 19. A casa sede, de 1883, mantém o casarão colonial de paredes vermelhas e janelas verdes, cercado por palmeiras imperiais e figueiras centenárias.",
-      "Fica em Joaquim Egídio, numa Área de Proteção Ambiental cheia de mata nativa, a uns 20 minutos do centro de Campinas.",
+      "Fica em Joaquim Egídio, cercada de mata nativa, a uns 20 minutos do centro de Campinas.",
     ],
     fatos: [
       { numero: "1820", texto: "fundação" },
       { numero: "1883", texto: "casa sede" },
-      { numero: "APA",  texto: "área de proteção" },
     ],
     link_texto: "Conhecer a fazenda",
     link: "https://www.fazendadascabras.com.br",
@@ -131,7 +130,7 @@ window.SITE = {
   /* ===== LISTA DE PRESENTES ===== */
   presentes: {
     titulo: "Lista de presentes",
-    subtitulo: "Sua presença é o nosso maior presente. Se quiser nos mimar, montamos cotas da nossa lua de mel em Okinawa, no Japão, e de coisinhas para a casa nova. O valor vai por Pix, e você pode marcar o presente para que ele não se repita.",
+    subtitulo: "Sua presença é o nosso maior presente. Se quiser nos presentear, montamos cotas da nossa lua de mel em Okinawa, no Japão, e de coisinhas para a casa nova. O valor vai por Pix, e você pode marcar o presente para que ele não se repita.",
     pix: "laurafaellima@gmail.com",
     /* id: identificador único, sem espaços nem acentos. NÃO mude o id de um
            presente que alguém já marcou (a marcação na planilha usa o id).
