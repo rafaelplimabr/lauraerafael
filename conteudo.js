@@ -169,6 +169,8 @@ window.SITE = {
         foto: "presentes/luminaria", link: "https://shop.noguchi.org/products/akari-1a" },
       { id: "microondas",      nome: "Micro-ondas BALMUDA The Range",               descricao: "Para os jantares de última hora, com o design da BALMUDA.",                      valor: 2050, icone: "micro",
         foto: "presentes/microondas", link: "https://wafuu.com/products/balmuda-the-range-oven-range-white-balmuda-the-range-k09a-wh" },
+      { id: "cafeteira",       nome: "Cafeteira Philips Série 1200", descricao: "Superautomática: mói o grão na hora e tira o espresso num toque, com vaporizador para o leite.", valor: 2450, icone: "thermos",
+        foto: "presentes/cafeteira", link: "https://www.philips.com.br/c-p/EP1220_12" },
       { id: "le-creuset",      nome: "Panela Le Creuset",         descricao: "A panela de ferro para a vida toda.",                   valor: 1550, icone: "pot",
         foto: "presentes/le-creuset", link: "https://store.y-yacht.co.jp/products/05100202" },
       { id: "ceramica",        nome: "Donabe Ginpo Kikka",        descricao: "Panela de barro japonesa, de tampa dupla, para arroz e cozidos no fogo.", valor: 400,  icone: "pan",
