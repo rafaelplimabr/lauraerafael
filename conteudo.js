@@ -71,9 +71,6 @@ window.SITE = {
     traje: "Esporte fino. A cerimônia é ao ar livre, na grama: prefira saltos grossos ou sapatos baixos.",
     clima: "Julho é seco e ensolarado, mas as noites esfriam, por volta de 10 °C. Leve um casaco ou uma pashmina.",
     estacionamento: "No local, com rampa de acesso.",
-    /* Cores sugeridas para o traje (códigos de cor). Deixe [] para esconder. */
-    paleta: ["#451f14", "#7d8f69", "#a0b9cf", "#d9a59a", "#efe4cc"],
-    paleta_legenda: "Paleta sugerida, tirada do save the date e da fazenda",
   },
 
   /* Cartões que abrem ao clicar nas peças do convite, no topo do site */
