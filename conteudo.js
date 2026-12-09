@@ -29,14 +29,14 @@ window.SITE = {
     titulo: "Nossa história",
     subtitulo: "Do dia em que nos conhecemos até o sim, no Japão.",
     /* Linha do tempo. data: ano-mês-dia. O tempo entre um marco e outro
-       é calculado sozinho. texto pode ficar "" (vazio).
+       é calculado sozinho. local e texto podem ficar "" (vazios).
        icone: conhecer, jantar, coracao, anel, casamento */
     marcos: [
-      { data: "2025-04-26", icone: "conhecer",  titulo: "Nos conhecemos",      texto: "Na career fair da École Centrale, onde a Laura estudou. O Rafael também estudou na França." },
-      { data: "2025-05-17", icone: "jantar",    titulo: "O primeiro encontro", texto: "Um carbonara no Famiglia Mancini." },
-      { data: "2025-06-14", icone: "coracao",   titulo: "Começamos a namorar", texto: "" },
-      { data: "2026-10-10", icone: "anel",      titulo: "O pedido",            texto: "No Japão, de frente para o Monte Fuji, no meio do handshake de Operação Cupido. No último passo, em vez do final de sempre, o Rafael se ajoelhou com o anel. E ela disse sim!" },
-      { data: "2027-07-03", icone: "casamento", titulo: "O casamento",         texto: "Na Fazenda das Cabras, com vocês." },
+      { data: "2025-04-26", local: "São Paulo",                     icone: "conhecer",  titulo: "Nos conhecemos",      texto: "Na career fair da École Centrale, onde a Laura estudou." },
+      { data: "2025-05-17", local: "São Paulo",                     icone: "jantar",    titulo: "O primeiro encontro", texto: "Um carbonara no Famiglia Mancini." },
+      { data: "2025-06-14", local: "Campinas",                      icone: "coracao",   titulo: "Começamos a namorar", texto: "" },
+      { data: "2026-10-10", local: "Kawaguchiko, Japão",            icone: "anel",      titulo: "O pedido",            texto: "De frente para o Monte Fuji, no meio do handshake de Operação Cupido." },
+      { data: "2027-07-03", local: "Fazenda das Cabras, Campinas",  icone: "casamento", titulo: "O casamento",         texto: "Com vocês." },
     ],
     galeria_titulo: "O pedido, no Japão",
     galeria_data: "10 de outubro de 2026",
@@ -46,7 +46,7 @@ window.SITE = {
       { foto: "abraco-fuji", legenda: "O abraço depois do sim" },
       { foto: "anel",        legenda: "Noivos!" },
       { foto: "selfie",      legenda: "Fim de tarde com o Fuji" },
-      { foto: "fuji",        legenda: "A vista pela janela" },
+      { foto: "fuji",        legenda: "A vista do Fuji" },
       { foto: "kochia",      legenda: "Entre as kochias vermelhas" },
     ],
   },

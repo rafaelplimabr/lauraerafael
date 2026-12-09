@@ -142,11 +142,13 @@ a.pc:focus-visible{filter:drop-shadow(0 0 0 #a0b9cf) drop-shadow(0 0 4px #3d6b84
 .tm.l .card{grid-column:1;text-align:right}.tm.r .card{grid-column:3}
 .tm .dt{font:700 27px/1 Caveat,cursive;color:var(--red)}
 .tm h3{margin:6px 0 4px}
+.tm .lc{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:14px;font-weight:700;color:var(--soft)}.tm .lc svg{width:11px;height:13px;flex:none}
+.tm.l .lc{flex-direction:row-reverse}
 .tm p{margin:0;color:var(--soft);font-size:16px}
 .tm .falta{display:inline-block;margin-top:8px;font:700 21px/1 Caveat,cursive;color:var(--ink)}
 .tg{display:flex;justify-content:center;padding:16px 0}
 .tg span{position:relative;z-index:1;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:5px 14px 6px;font:700 21px/1 Caveat,cursive;color:var(--soft)}
-@media(max-width:700px){.tl::before{left:29px;transform:none}.tm{grid-template-columns:60px minmax(0,1fr);gap:12px}.tm .ic{grid-column:1}.tm.l .card,.tm.r .card{grid-column:2;text-align:left}.tg{justify-content:flex-start;padding-left:72px}}
+@media(max-width:700px){.tl::before{left:29px;transform:none}.tm{grid-template-columns:60px minmax(0,1fr);gap:12px}.tm .ic{grid-column:1}.tm.l .card,.tm.r .card{grid-column:2;text-align:left}.tm.l .lc{flex-direction:row}.tg{justify-content:flex-start;padding-left:72px}}
 .galt{font:700 clamp(32px,4.4vw,44px)/1.05 Caveat,cursive;text-align:center;margin:72px 0 28px}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1040px;margin:0 auto}
 .ph{margin:0;background:#fffaf0;color:#451f14;padding:10px 10px 6px;border:1px solid #e3d6bc;box-shadow:0 14px 30px -22px #451f1480;display:flex;flex-direction:column}
@@ -449,7 +451,7 @@ const gap=(a,b)=>{a=dd(a);b=dd(b);let y=b.y-a.y,m=b.m-a.m,d=b.d-a.d;if(d<0){m--;
 const p=[];if(y)p.push(y+(y>1?' anos':' ano'));if(m)p.push(m+(m>1?' meses':' mês'));if(d)p.push(d+(d>1?' dias':' dia'));return (p.length>1?p.slice(0,-1).join(', ')+' e '+p.at(-1):p[0]||'no mesmo dia')+' depois'};
 const M=SITE.historia?.marcos||[],hoje=new Date();
 $('#story').innerHTML=M.map((m,i)=>{const x=dd(m.data),dias=Math.ceil((new Date(x.y,x.m-1,x.d)-hoje)/864e5);
-return (i?`<li class="tg" aria-hidden="true"><span>${gap(M[i-1].data,m.data)}</span></li>`:'')+`<li class="tm ${i%2?'r':'l'}${i==M.length-1?' fim':''}"><div class="ic" aria-hidden="true"><svg viewBox="-26 -26 52 52"><g fill="none" stroke="#451f14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${TI[m.icone]||TI.coracao}</g></svg></div><div class="card"><time class="dt" datetime="${esc(m.data)}">${fmt(m.data)}</time><h3>${m.titulo}</h3>${m.texto?`<p>${m.texto}</p>`:''}${dias>0&&i==M.length-1?`<span class="falta">faltam ${dias} ${dias>1?'dias':'dia'}</span>`:''}</div></li>`}).join('')}
+return (i?`<li class="tg" aria-hidden="true"><span>${gap(M[i-1].data,m.data)}</span></li>`:'')+`<li class="tm ${i%2?'r':'l'}${i==M.length-1?' fim':''}"><div class="ic" aria-hidden="true"><svg viewBox="-26 -26 52 52"><g fill="none" stroke="#451f14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${TI[m.icone]||TI.coracao}</g></svg></div><div class="card"><time class="dt" datetime="${esc(m.data)}">${fmt(m.data)}</time>${m.local?`<div class="lc"><svg viewBox="-12 -14 24 28" aria-hidden="true"><path d="M0 12C-6 4-9-1-9-5a9 9 0 0 1 18 0c0 4-3 9-9 17z" fill="none" stroke="currentColor" stroke-width="2"/><circle cy="-5" r="3" fill="currentColor"/></svg>${m.local}</div>`:''}<h3>${m.titulo}</h3>${m.texto?`<p>${m.texto}</p>`:''}${dias>0&&i==M.length-1?`<span class="falta">faltam ${dias} ${dias>1?'dias':'dia'}</span>`:''}</div></li>`}).join('')}
 $('#gal').innerHTML=PHOTOS.map(p=>`<figure class="ph${p.big?' big':''}"><img src="img/${p.f}.jpg" alt="${p.c}" loading="lazy"><figcaption>${p.c}</figcaption></figure>`).join('');
 $('#evs').innerHTML=EVS.map(e=>`<div class="ev"><time>${e.h}</time><h3>${e.t}</h3><p>${e.d}</p></div>`).join('');
 $('#faq').innerHTML=FAQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
