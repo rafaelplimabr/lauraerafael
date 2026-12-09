@@ -17,6 +17,8 @@ const foto = (f, onde) => { if (!fs.existsSync(`img/${f}.jpg`)) erros.push(`${on
   if (m.icone && !['conhecer', 'jantar', 'coracao', 'anel', 'casamento'].includes(m.icone)) erros.push(`${onde}: ícone "${m.icone}" não existe. Opções: conhecer, jantar, coracao, anel, casamento`);
   if (i && m.data < S.historia.marcos[i - 1].data) erros.push(`${onde}: data anterior ao marco de cima`);
 });
+(S.dia?.programacao || []).forEach((e, i) => { if (e.icone && !['drinks', 'cerimonia', 'brinde', 'jantar', 'festa'].includes(e.icone)) erros.push(`dia.programacao[${i + 1}] (${e.titulo || 'sem título'}): ícone "${e.icone}" não existe. Opções: drinks, cerimonia, brinde, jantar, festa`); });
+(S.dia?.paleta || []).forEach((c, i) => { if (!/^#[0-9a-fA-F]{6}$/.test(c)) erros.push(`dia.paleta[${i + 1}]: cor deve ser um código como "#451f14"`); });
 (S.historia?.galeria || []).forEach((p, i) => foto(p.foto, `historia.galeria[${i + 1}]`));
 const icones = ['bus', 'dinner', 'camera', 'rice', 'knife', 'matcha', 'cutlery', 'lantern', 'micro', 'pot', 'pan', 'thermos', 'ring'];
 const ids = new Set();

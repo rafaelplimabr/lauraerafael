@@ -27,6 +27,7 @@ window.SITE = {
 
   /* ===== NOSSA HISTÓRIA ===== */
   historia: {
+    rotulo: "Desde 2025",
     titulo: "Nossa história",
     subtitulo: "Do dia em que nos conhecemos até o sim, no Japão.",
     /* Linha do tempo. data: ano-mês-dia. O tempo entre um marco e outro
@@ -54,14 +55,15 @@ window.SITE = {
 
   /* ===== O GRANDE DIA ===== */
   dia: {
+    rotulo: "03 · 07 · 2027",
     titulo: "O grande dia",
     subtitulo: "Sábado, 3 de julho de 2027, na Fazenda das Cabras.",
     programacao: [
-      { hora: "14h",   titulo: "Welcome drinks", texto: "Chegue com calma e tome algo gelado antes da cerimônia." },
-      { hora: "14h30", titulo: "Cerimônia",      texto: "Ao ar livre, nos jardins da fazenda." },
-      { hora: "16h",   titulo: "Coquetel",       texto: "Brinde entre as palmeiras, com o sol da tarde." },
-      { hora: "18h",   titulo: "Jantar",         texto: "Servido no jardim principal, com opção de lugar coberto se estiver muito frio." },
-      { hora: "até 1h", titulo: "Festa",         texto: "Depois do jantar, pista aberta até 1h da manhã." },
+      { hora: "14h",   icone: "drinks",    titulo: "Welcome drinks", texto: "Chegue com calma e tome algo gelado antes da cerimônia." },
+      { hora: "14h30", icone: "cerimonia", titulo: "Cerimônia",      texto: "Ao ar livre, nos jardins da fazenda." },
+      { hora: "16h",   icone: "brinde",    titulo: "Coquetel",       texto: "Brinde entre as palmeiras, com o sol da tarde." },
+      { hora: "18h",   icone: "jantar",    titulo: "Jantar",         texto: "Servido no jardim principal, com opção de lugar coberto se estiver muito frio." },
+      { hora: "até 1h", icone: "festa",    titulo: "Festa",         texto: "Depois do jantar, pista aberta até 1h da manhã." },
     ],
     local_nome: "Fazenda das Cabras",
     local_endereco: "Distrito de Joaquim Egídio, Campinas (SP)",
@@ -69,6 +71,9 @@ window.SITE = {
     traje: "Esporte fino. A cerimônia é ao ar livre, na grama: prefira saltos grossos ou sapatos baixos.",
     clima: "Julho é seco e ensolarado, mas as noites esfriam, por volta de 10 °C. Leve um casaco ou uma pashmina.",
     estacionamento: "No local, com rampa de acesso.",
+    /* Cores sugeridas para o traje (códigos de cor). Deixe [] para esconder. */
+    paleta: ["#451f14", "#7d8f69", "#a0b9cf", "#d9a59a", "#efe4cc"],
+    paleta_legenda: "Paleta sugerida, tirada do save the date e da fazenda",
   },
 
   /* Cartões que abrem ao clicar nas peças do convite, no topo do site */
@@ -81,6 +86,7 @@ window.SITE = {
 
   /* ===== A FAZENDA ===== */
   fazenda: {
+    rotulo: "Joaquim Egídio · desde 1820",
     titulo: "A fazenda",
     paragrafos: [
       "A Fazenda das Cabras nasceu em 1820 e foi fazenda de café no século 19. A casa sede, de 1883, mantém o casarão colonial de paredes vermelhas e janelas verdes, cercado por palmeiras imperiais e figueiras centenárias.",
@@ -96,6 +102,7 @@ window.SITE = {
 
   /* ===== CONFIRMAÇÃO DE PRESENÇA ===== */
   rsvp: {
+    rotulo: "R.S.V.P.",
     titulo: "Confirme sua presença",
     subtitulo: "Pedimos que confirme até <b>3 de maio de 2027</b>.",
     /* Opções do campo "Restrição alimentar" (a primeira é a padrão) */
@@ -110,6 +117,7 @@ window.SITE = {
 
   /* ===== COMO CHEGAR ===== */
   viagem: {
+    rotulo: "Campinas · SP",
     titulo: "Como chegar e onde ficar",
     subtitulo: "Joaquim Egídio é um distrito charmoso de Campinas, com casarões, bares e restaurantes, a cerca de 100 km de São Paulo.",
     blocos: [
@@ -132,6 +140,7 @@ window.SITE = {
 
   /* ===== LISTA DE PRESENTES ===== */
   presentes: {
+    rotulo: "Com carinho",
     titulo: "Lista de presentes",
     subtitulo: "Sua presença é o nosso maior presente. Se quiser nos presentear, montamos cotas da nossa lua de mel em Okinawa, no Japão, e de coisas legais para a casa nova. O valor vai por Pix, e você pode marcar o presente para que ele não se repita.",
     pix: "laurafaellima@gmail.com",
@@ -183,6 +192,7 @@ window.SITE = {
 
   /* ===== DÚVIDAS FREQUENTES ===== */
   duvidas: {
+    rotulo: "Perguntas",
     titulo: "Dúvidas frequentes",
     subtitulo: "Não achou o que procurava? Fale com a gente.",
     perguntas: [

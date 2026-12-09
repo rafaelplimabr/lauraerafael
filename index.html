@@ -17,24 +17,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Covered+By+Your+Grace&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Covered+By+Your+Grace&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&text=%26&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: warm, personal, a little playful, like the couple's hand-drawn stationery
    IDEA the save the date card itself: cream paper, brown ink line drawings, a wavy blue ric-rac edge, the chocolate heart with the LR monogram
    PICTURE the animated save the date in its frame, then the cousin's drawings telling the story and a line drawing of the farmhouse and palms
    COLOUR cream paper #f7f0dd, chocolate ink #451f14, dusty blue #a0b9cf for edges, farmhouse red #b4564a as a soft wash
-   TYPE Pinyon Script for names and monogram, Covered By Your Grace for headings and numbers (close to the save the date lettering), Nunito for text
-   LAYOUT names and countdown left, the video card right; phone stacks names, video, countdown; bands alternate paper, blue wash and chocolate */
+   TYPE Pinyon Script for names and section titles, Cormorant Garamond for text, numbers and letter-spaced labels, Covered By Your Grace only for handwritten notes on polaroids
+   LAYOUT the invitation as a collage around a scalloped card; phone stacks the pieces; bands alternate paper, blue wash and chocolate */
 :root{color-scheme:light dark;--bg:light-dark(#f7f0dd,#23130d);--panel:light-dark(#fffaf0,#2f1b13);--ink:light-dark(#451f14,#f3e8d0);--soft:light-dark(#6e4a3c,#cdb9a4);--blue:#a0b9cf;--wash:light-dark(#e6edf1,#1c2329);--red:light-dark(#b4564a,#d98273);--line:light-dark(#dccdb0,#4a3226);--btn:light-dark(#451f14,#f3e8d0);--btnInk:light-dark(#f7f0dd,#23130d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.55 'Cormorant Garamond',Georgia,serif;overflow-x:clip}
+*,::before,::after{font-variant-numeric:lining-nums!important}
 img,video{max-width:100%;display:block}
 h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
-h2{font:400 clamp(38px,5.4vw,54px)/1.05 'Covered By Your Grace',cursive;text-align:center}
-h3{font:700 19px/1.3 Nunito,sans-serif}
+h2{font:400 clamp(48px,6.4vw,72px)/1.15 'Pinyon Script',cursive;text-align:center}
+h3{font:600 22px/1.25 'Cormorant Garamond',Georgia,serif}
+.kick{font:600 12.5px/1.5 'Cormorant Garamond',Georgia,serif;letter-spacing:.32em;text-transform:uppercase;text-align:center;color:var(--soft);margin-bottom:6px}.kick:empty{display:none}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto}
 .band{padding-block:clamp(48px,7vw,92px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
@@ -43,10 +45,10 @@ a{color:inherit}
 .rr{height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M0 7 3.5 2.5 7 7 10.5 11.5 14 7' fill='none' stroke='%23a0b9cf' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x center}
 .frame{border:14px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='42'%3E%3Cg fill='none' stroke='%23a0b9cf' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M0 7 3.5 2.5 7 7 10.5 11.5 14 7 17.5 2.5 21 7 24.5 11.5 28 7 31.5 2.5 35 7 38.5 11.5 42 7'/%3E%3Cpath d='M0 35 3.5 30.5 7 35 10.5 39.5 14 35 17.5 30.5 21 35 24.5 39.5 28 35 31.5 30.5 35 35 38.5 39.5 42 35'/%3E%3Cpath d='M7 0 2.5 3.5 7 7 11.5 10.5 7 14 2.5 17.5 7 21 11.5 24.5 7 28 2.5 31.5 7 35 11.5 38.5 7 42'/%3E%3Cpath d='M35 0 30.5 3.5 35 7 39.5 10.5 35 14 30.5 17.5 35 21 39.5 24.5 35 28 30.5 31.5 35 35 39.5 38.5 35 42'/%3E%3C/g%3E%3C/svg%3E") 14 round;background:#f7f0dd;background-clip:padding-box}
 .paper{background:#f7f0dd;color:#451f14}
-.sub{max-width:62ch;margin:14px auto 40px;text-align:center;color:var(--soft)}
+.sub{max-width:58ch;margin:10px auto 40px;text-align:center;color:var(--soft);font:italic 400 21px/1.45 'Cormorant Garamond',Georgia,serif}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px 22px;align-items:center;padding:6px 16px;overflow-x:auto}
-nav a{flex:none;font:700 15px/1 Nunito,sans-serif;text-decoration:none;padding:12px 2px;border-bottom:2px solid transparent}
+nav a{flex:none;font:600 13px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;padding:12px 2px;border-bottom:2px solid transparent}
 nav a:hover,nav a:focus-visible{border-color:var(--blue);outline:none}
 nav .mono{font:400 30px/1 "Pinyon Script",cursive;margin-right:auto;padding:4px 8px 4px 0;border:0}
 @media(max-width:760px){nav .mono{display:none}}
@@ -54,12 +56,12 @@ nav .mono{font:400 30px/1 "Pinyon Script",cursive;margin-right:auto;padding:4px 
 .hero .pre{font:400 clamp(26px,3vw,32px)/1 'Covered By Your Grace',cursive;color:var(--red)}
 .hero h1{font:400 clamp(64px,10vw,124px)/.95 "Pinyon Script",cursive;margin:10px 0 18px}
 .hero h1 span{display:block;font-size:.8em;line-height:1.1;margin:.05em 0 .05em .9em;color:var(--soft)}
-.date{font:400 clamp(36px,4.6vw,50px)/1 'Covered By Your Grace',cursive;letter-spacing:.04em}
+.date{font:500 clamp(30px,3.6vw,40px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em}
 .place{margin:8px 0 26px;color:var(--soft);font-size:18px}
 .place b{color:var(--ink)}
 .cd{display:flex;gap:clamp(18px,3vw,36px);flex-wrap:wrap;margin-bottom:26px}
 .cd div{min-width:64px}
-.cd b{display:block;font:400 clamp(44px,5vw,58px)/1 'Covered By Your Grace',cursive;color:var(--red);font-variant-numeric:tabular-nums}
+.cd b{display:block;font:500 clamp(40px,4.6vw,52px)/1 'Cormorant Garamond',Georgia,serif;color:var(--red);font-variant-numeric:tabular-nums}
 .cd small{font-size:15px;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .vid{justify-self:center;width:min(100%,380px);position:relative}
@@ -78,59 +80,62 @@ nav .mono{font:400 30px/1 "Pinyon Script",cursive;margin-right:auto;padding:4px 
 .be-back{position:absolute;inset:0;background:#8faac2;border-radius:6px}
 .be-card{position:absolute;left:6%;right:6%;top:5%;height:90%;background:#fffaf0;border-radius:4px;z-index:2;display:flex;flex-direction:column;align-items:center;padding-top:7%;color:#451f14;transition:transform .7s ease}
 .be-card .bn{font:400 clamp(26px,3.6cqw,44px)/1 "Pinyon Script",cursive}
-.be-card .bd{font:400 clamp(18px,2cqw,24px)/1 'Covered By Your Grace',cursive;margin-top:6px}
+.be-card .bd{font:500 clamp(16px,1.8cqw,22px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;margin-top:8px}
 .be-front{position:absolute;inset:0;width:100%;height:100%;z-index:4}
 .be-flap{position:absolute;left:0;top:0;width:100%;height:58%;z-index:5;transform-origin:50% 0;transition:transform .6s ease,z-index 0s}
 .be-seal{position:absolute;left:50%;top:58%;width:17%;transform:translate(-50%,-50%);z-index:6;transition:transform .35s ease,opacity .35s;animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
-.be-hint{position:absolute;left:0;right:0;top:100%;margin:22px 0 0;text-align:center;font:400 clamp(22px,2.4cqw,28px)/1.2 'Covered By Your Grace',cursive;color:var(--ink)}
+.be-hint{position:absolute;left:0;right:0;top:100%;margin:22px 0 0;text-align:center;font:600 clamp(12px,1.1cqw,14px)/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
 .opening .be-seal{animation:none;opacity:0;transform:translate(-50%,-50%) scale(1.8)}
 .opening .be-flap{transform:rotateX(180deg);z-index:1;transition:transform .6s ease .25s,z-index 0s .55s}
 .opening .be-card{transform:translateY(-62%);transition:transform .7s ease .8s}
 .opening .be-hint{opacity:0;transition:opacity .3s}
 .opening .bigenv{opacity:0;transform:translate(-50%,-38%) scale(.9);transition:opacity .5s ease 1.45s,transform .6s ease 1.35s}
 #info .il{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:14px 0;align-items:baseline}
-#info .il time{font:400 28px/1 'Covered By Your Grace',cursive;color:var(--red);white-space:nowrap}
+#info .il time{font:500 24px/1 'Cormorant Garamond',Georgia,serif;color:var(--red);white-space:nowrap}
 #info p{margin:8px 0}
-#info .k{font:400 22px/1 'Covered By Your Grace',cursive;color:var(--red);margin-top:14px}
+#info .k{font:600 12.5px/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin-top:16px}
 @media(prefers-reduced-motion:reduce){.pc,.bigenv,.be-flap,.be-card,.be-seal,.be-hint{transition:none!important;animation:none!important}}
 a.pc:hover,a.pc:focus-visible{transform:rotate(0deg) translateY(-6px);z-index:9;outline:none}
 a.pc:focus-visible{filter:drop-shadow(0 0 0 #a0b9cf) drop-shadow(0 0 4px #3d6b84)}
 .pc svg{display:block;width:100%;height:auto;overflow:visible}
-.bdg{z-index:4}
-.arch{z-index:3;height:94%;background:#fffaf0;border-radius:50% 50% 8px 8px/30% 30% 8px 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 4% 6%}
-.arch::before{content:"";position:absolute;inset:2.2cqw;border:2px solid #a0b9cf;border-radius:inherit;pointer-events:none}
-.arch .pre{font:400 2.4cqw/1 'Covered By Your Grace',cursive;color:#b4564a}
-.arch h1{font:400 6.4cqw/.95 "Pinyon Script",cursive;margin:1.2cqw 0 1.4cqw}
-.arch h1 span{display:block;font-size:.8em;color:#6e4a3c}
-.amp{font:700 .62em/1 Kalam,cursive;font-style:normal;color:var(--red);vertical-align:.12em;margin-right:.08em}
-.arch .date{font:400 3.3cqw/1 'Covered By Your Grace',cursive;letter-spacing:.04em}
-.arch .place{margin:1cqw 0 1.6cqw;color:#6e4a3c;font-size:max(13px,1.3cqw);line-height:1.45}
-.arch .place b{color:#451f14}
-.arch .cd{display:flex;gap:2.6cqw;justify-content:center;margin:0}
-.arch .cd div{min-width:0}
-.arch .cd b{display:block;font:400 4cqw/1 'Covered By Your Grace',cursive;color:#b4564a;font-variant-numeric:tabular-nums}
-.arch .cd small{font-size:max(12px,1.1cqw);color:#6e4a3c}
+.bdg{z-index:4}.post,.tag,.tkt{z-index:4}
+.cart{z-index:3;aspect-ratio:3/4}
+.cart>svg{position:absolute;inset:0;width:100%;height:100%}
+.cart-in{position:absolute;inset:11% 13%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cart .kick{font-size:max(10px,1.05cqw);color:#6e4a3c;margin:0 0 1.2cqw}
+.cart h1{display:flex;flex-direction:column;align-items:center;font:400 6.2cqw/.95 "Pinyon Script",cursive}
+.cart h1 .amp{font-size:.5em;margin:.12em 0 .02em;vertical-align:0}
+.cart .date{font-size:2.1cqw;margin-top:1.5cqw}
+.cart .place{margin:.9cqw 0 1.6cqw;color:#6e4a3c;font:600 max(10px,.95cqw)/1.6 'Cormorant Garamond',Georgia,serif;letter-spacing:.22em;text-transform:uppercase}
+.cart .cd{display:flex;gap:2.2cqw;justify-content:center;margin:0;padding-top:1.3cqw;border-top:1px solid #a0b9cf}
+.cart .cd div{min-width:0}
+.cart .cd b{font-size:3.1cqw;color:#b4564a}
+.cart .cd small{display:block;font:600 max(9px,.8cqw)/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#6e4a3c}
+.stamp>div{background:#fffaf0;padding:7px;-webkit-mask:radial-gradient(circle at 50% 50%,#0000 3.6px,#000 4.2px) -6px -6px/12px 12px,linear-gradient(#000 0 0) content-box;mask:radial-gradient(circle at 50% 50%,#0000 3.6px,#000 4.2px) -6px -6px/12px 12px,linear-gradient(#000 0 0) content-box}
+.stamp>div>div{border:1.5px solid #a0b9cf;background:#f6efdc;padding:6% 6% 4%;margin:4px;text-align:center}
+.stamp img{width:100%;aspect-ratio:300/380;object-fit:cover;object-position:50% 30%}
+.stamp b{display:block;font:600 max(8px,.75cqw)/1.6 'Cormorant Garamond',Georgia,serif;letter-spacing:.24em;text-transform:uppercase;padding-top:.3cqw}
+.seal{z-index:5;pointer-events:none}
 .vidc video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#f7f0dd;border-radius:4px}
-.snd{position:absolute;right:8%;bottom:4%;min-height:36px;padding:6px 12px;border:0;border-radius:20px;background:#451f14e6;color:#f7f0dd;font:700 13px Nunito,sans-serif;cursor:pointer}
+.snd{position:absolute;right:8%;bottom:4%;min-height:36px;padding:6px 12px;border:0;border-radius:3px;background:#451f14e6;color:#f7f0dd;font:700 11px 'Cormorant Garamond',Georgia,serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .pol,.strip{background:#fffaf0;padding:.9cqw}
 .pol img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 72%}
 .pol span{display:block;text-align:center;font:400 max(16px,2cqw)/1.2 'Covered By Your Grace',cursive;padding:.8cqw 0 .3cqw}
 .strip{display:flex;flex-direction:column;gap:.6cqw;padding:.7cqw .7cqw 2.4cqw}
-.strip img{width:100%;aspect-ratio:1;object-fit:cover}
-@media(max-width:760px){.collage.closed{height:560px;overflow:hidden}.bigenv{top:250px;width:88%}.be-card .bn{font-size:36px}.post{order:6}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+@media(max-width:760px){.collage.closed{height:560px;overflow:hidden}.bigenv{top:250px;width:88%}.be-card .bn{font-size:36px}.be-card .bd{font-size:16px}.be-hint{font-size:11px}
 .pol,.strip{padding:8px}.pol span{padding:8px 0 2px}
 .collage{aspect-ratio:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 16px;padding:24px 16px 36px;align-items:center}
 .pc{position:relative;left:auto;top:auto;width:auto}
-.arch{grid-column:1/-1;height:auto;padding:56px 22px 30px;border-radius:50% 50% 8px 8px/120px 120px 8px 8px}
-.arch::before{inset:10px}
-.arch .pre{font-size:26px}.arch h1{font-size:clamp(52px,15vw,72px);margin:10px 0 12px}.arch .date{font-size:34px}.arch .place{font-size:16px;margin:8px 0 14px}.arch .cd{gap:22px}.arch .cd b{font-size:42px}.arch .cd small{font-size:14px}
-.vidc{order:2}.pol{order:3}.bdg{order:4;width:80%;justify-self:center}.tag{order:5}.env{order:6}.tkt{order:7}.strip{display:none}}
+.cart{grid-column:1/-1;width:min(100%,400px);justify-self:center}
+.cart .kick{font-size:11px;margin-bottom:10px}.cart h1{font-size:clamp(46px,14vw,62px)}.cart .date{font-size:21px;margin-top:12px}.cart .place{font-size:10.5px;margin:8px 0 12px}.cart .cd{gap:18px;padding-top:10px}.cart .cd b{font-size:30px}.cart .cd small{font-size:10px}
+.vidc{order:2}.pol{order:3}.stamp{order:4;width:78%;justify-self:center}.bdg{order:5;width:80%;justify-self:center}.tag{order:6}.post{order:7}.tkt{order:8;grid-column:1/-1;width:66%;justify-self:center}.strip,.seal{display:none}.stamp b{font-size:9px}}
 .nv{display:block;width:220px;height:62px;margin:6px auto 0;color:var(--ink);--leaf:color-mix(in srgb,#6f7442 30%,transparent);--petal:#e8b4ae}
 .farm .nv{margin-left:0}
 .olive{background:#5f6436;color:#f3e8d0;--ink:#f3e8d0;--soft:#e2dcc0;--panel:#6c7140;--line:#7f8452;--btn:#f3e8d0;--btnInk:#3f4222;--red:#f0b9b0;--blue:#f0b9b0}
 .olive .nv{--leaf:color-mix(in srgb,#f3e8d0 22%,transparent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 24px;border:0;border-radius:24px;background:var(--btn);color:var(--btnInk);font:700 16px/1 Nunito,sans-serif;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 24px;border:0;border-radius:3px;background:var(--btn);color:var(--btnInk);font:700 13px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;cursor:pointer;text-decoration:none}
 .btn:hover{filter:brightness(1.12)}.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .btn[disabled]{opacity:.5;cursor:default}
@@ -142,7 +147,7 @@ a.pc:focus-visible{filter:drop-shadow(0 0 0 #a0b9cf) drop-shadow(0 0 4px #3d6b84
 .tm .ic{background:var(--ink)}.tm .ic svg g{stroke:var(--bg)}
 .tm .card{grid-row:1;padding:18px 22px}
 .tm.l .card{grid-column:1;text-align:right}.tm.r .card{grid-column:3}
-.tm .dt{font:400 27px/1 'Covered By Your Grace',cursive;color:var(--red)}
+.tm .dt{font:600 13px/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
 .tm h3{margin:6px 0 4px}
 .tm .lc{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:14px;font-weight:700;color:var(--soft)}.tm .lc svg{width:11px;height:13px;flex:none}
 .tm.l .lc{flex-direction:row-reverse}
@@ -151,7 +156,7 @@ a.pc:focus-visible{filter:drop-shadow(0 0 0 #a0b9cf) drop-shadow(0 0 4px #3d6b84
 .tg{display:flex;justify-content:center;padding:16px 0}
 .tg span{position:relative;z-index:1;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:5px 14px 6px;font:400 21px/1 'Covered By Your Grace',cursive;color:var(--soft)}
 @media(max-width:700px){.tl::before{left:29px;transform:none}.tm{grid-template-columns:60px minmax(0,1fr);gap:12px}.tm .ic{grid-column:1}.tm.l .card,.tm.r .card{grid-column:2;text-align:left}.tm.l .lc{flex-direction:row}.tg{justify-content:flex-start;padding-left:72px}}
-.galt{font:400 clamp(32px,4.4vw,44px)/1.05 'Covered By Your Grace',cursive;text-align:center;margin:72px 0 28px}
+.galt{font:400 clamp(40px,5vw,54px)/1.15 'Pinyon Script',cursive;text-align:center;margin:72px 0 28px}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1040px;margin:0 auto}
 .ph{margin:0;background:#fffaf0;color:#451f14;padding:10px 10px 6px;border:1px solid #e3d6bc;box-shadow:0 14px 30px -22px #451f1480;display:flex;flex-direction:column}
 .ph:nth-child(2n){transform:rotate(1.2deg)}.ph:nth-child(3n){transform:rotate(-1deg)}
@@ -162,30 +167,42 @@ a.pc:focus-visible{filter:drop-shadow(0 0 0 #a0b9cf) drop-shadow(0 0 4px #3d6b84
 .ph figcaption{font:400 22px/1.2 'Covered By Your Grace',cursive;text-align:center;padding:8px 4px 4px}
 @media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ph.big{grid-row:auto}.ph.big img{aspect-ratio:4/5;flex:none}.ph figcaption{font-size:19px}}
 .sched{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.ev{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 26px;padding:18px 0;border-top:1px solid var(--line)}
-.ev:last-child{border-bottom:1px solid var(--line)}
-.ev time{font:400 clamp(40px,4.6vw,52px)/1 'Covered By Your Grace',cursive;white-space:nowrap;min-width:2.6em;grid-row:span 2;color:var(--blue)}
-.ev p{margin:0;color:var(--soft)}
+.prog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 18px;text-align:center;margin:10px 0 0}
+.prog svg{width:58px;height:58px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.prog time{display:block;font:500 30px/1 'Cormorant Garamond',Georgia,serif;margin-top:10px}
+.prog h3{font:600 12.5px/1.5 'Cormorant Garamond',Georgia,serif;letter-spacing:.26em;text-transform:uppercase;margin:6px 0 6px}
+.prog p{margin:0;font-size:16.5px;line-height:1.45;color:var(--soft)}
+.dia3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(48px,6vw,80px);text-align:center}
+.dia3 h3{font:400 40px/1.1 'Pinyon Script',cursive;margin-bottom:8px}
+.dia3 p{margin:0 0 10px}
+.dia3 .k{font:600 12px/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin:18px 0 4px}
+.dia3 .acts{justify-content:center;margin-top:14px}
+.oval{width:clamp(200px,22vw,260px);aspect-ratio:3/4;border:1.5px solid #d9a59a;border-radius:50%;padding:10px;margin:0 auto}
+.oval img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:50%}
+.sw{display:flex;gap:10px;justify-content:center;margin:14px 0 6px;padding:0;list-style:none}.sw:empty{display:none}
+.sw li{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1.5px var(--ink)}
+.swl{font-size:15px;font-style:italic;color:var(--soft)}
+@media(max-width:860px){.prog{grid-template-columns:minmax(0,1fr);gap:0;text-align:left}.prog>div{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:18px;padding:14px 0;border-top:1px solid var(--line)}.prog>div:last-child{border-bottom:1px solid var(--line)}.prog svg{grid-row:span 3;width:52px;height:52px;margin:0}.prog time{margin:0;font-size:26px}.prog h3{margin:2px 0}
+.dia3{grid-template-columns:minmax(0,1fr)}.oval{order:-1}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px}
-.card .k{font:400 24px/1 'Covered By Your Grace',cursive;color:var(--red);margin:18px 0 4px}
+.card .k{font:600 12.5px/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:var(--red);margin:18px 0 4px}
 .card p{margin:0}
 .card ul{margin:0;padding-left:18px}.card li{margin-bottom:8px}
-@media(max-width:820px){.sched{grid-template-columns:minmax(0,1fr)}}
 .farm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .farm svg{width:100%;height:auto;display:block}
 .farm p{margin:0 0 14px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:22px 0}
-.facts div{border-top:2px solid var(--blue);padding-top:8px;font-size:15px;color:var(--soft)}
-.facts b{display:block;font:400 34px/1 'Covered By Your Grace',cursive;color:var(--ink)}
+.facts div{border-top:2px solid var(--blue);padding-top:8px;font:600 12px/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:var(--soft)}
+.facts b{display:block;font:500 34px/1.1 'Cormorant Garamond',Georgia,serif;color:var(--ink)}
 @media(max-width:820px){.farm{grid-template-columns:minmax(0,1fr)}}
 .form{max-width:640px;margin:0 auto;padding:clamp(18px,4vw,32px)}
 .fld{margin-bottom:18px}
-label,.lbl{display:block;font:700 15px/1.3 Nunito,sans-serif;margin-bottom:6px}
-input[type=text],select,textarea{width:100%;font:16px/1.4 Nunito,sans-serif;color:#451f14;background:#fffaf0;border:1.5px solid #cdb99a;border-radius:6px;padding:11px 12px;min-height:46px}
+label,.lbl{display:block;font:600 13px/1.3 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
+input[type=text],input[type=password],select,textarea{width:100%;font:500 18px/1.4 'Cormorant Garamond',Georgia,serif;color:#451f14;background:#fffaf0;border:1.5px solid #cdb99a;border-radius:6px;padding:11px 12px;min-height:46px}
 textarea{min-height:90px;resize:vertical}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:0;border:1.5px solid #cdb99a;border-radius:6px;background:#fffaf0;cursor:pointer;text-align:center;padding:6px}
+.seg label{font:500 18px/1.3 'Cormorant Garamond',Georgia,serif;letter-spacing:0;text-transform:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:0;border:1.5px solid #cdb99a;border-radius:6px;background:#fffaf0;cursor:pointer;text-align:center;padding:6px}
 .seg input{accent-color:#451f14;width:18px;height:18px}
 .seg label:has(input:checked){border-color:#451f14;box-shadow:inset 0 0 0 1px #451f14}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
@@ -199,15 +216,15 @@ dialog .msg.ok{color:var(--blue)}
 .adm[hidden],#admData[hidden]{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .admbar{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:12px 0 4px}.admbar input{flex:1 1 220px}
-.adm h4{font:400 26px/1 'Covered By Your Grace',cursive;margin:22px 0 8px}
+.adm h4{font:400 34px/1.1 'Pinyon Script',cursive;margin:22px 0 8px}
 .tally{display:flex;flex-wrap:wrap;gap:10px 28px;margin:10px 0 14px;font-weight:700}
-.tally b{font:400 36px/1 'Covered By Your Grace',cursive;color:var(--red);margin-right:6px}
+.tally b{font:500 36px/1 'Cormorant Garamond',Georgia,serif;color:var(--red);margin-right:6px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--soft)}
 .trav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.trav h3{font:400 30px/1 'Covered By Your Grace',cursive;margin-bottom:10px}
+.trav h3{font:400 38px/1.15 'Pinyon Script',cursive;margin-bottom:10px}
 @media(max-width:900px){.trav{grid-template-columns:minmax(0,1fr)}}
 .gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:860px){.gifts{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -221,18 +238,18 @@ th{font-size:14px;color:var(--soft)}
 .gift .lk{white-space:nowrap;font-weight:700;color:var(--ink);text-underline-offset:2px}
 .gift .gb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .gift .gb p{margin:0;color:var(--soft);font-size:15px;flex:1}
-.gift .pr .cur{font:700 .5em Nunito,sans-serif;margin-right:.1em}
-.gift .pr{font:400 34px/1 'Covered By Your Grace',cursive;white-space:nowrap}
+.gift .pr .cur{font-size:.55em;margin-right:.15em}
+.gift .pr{font:500 30px/1 'Cormorant Garamond',Georgia,serif;white-space:nowrap}
 .gift .btn{margin-top:8px;width:100%}
 .gift.taken{opacity:.7}
-.gift .tag{font-weight:700;font-size:14px;color:var(--red)}
+.gift .tag{font:600 12px/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
 .regs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
 .faq{max-width:780px;margin:0 auto}
 details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font:700 18px/1.35 Nunito,sans-serif;position:relative}
+summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font:600 21px/1.35 'Cormorant Garamond',Georgia,serif;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:10px;font:400 34px/1 'Covered By Your Grace',cursive;color:var(--blue)}
+summary::after{content:"+";position:absolute;right:4px;top:14px;font:400 30px/1 'Cormorant Garamond',Georgia,serif;color:var(--blue)}
 details[open] summary::after{content:"−"}
 summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 details p{margin:0 0 18px;color:var(--soft)}
@@ -242,7 +259,7 @@ footer p{margin:6px 0;color:var(--soft)}
 .sample{font-size:13px;margin-top:20px}
 dialog{border:0;background:var(--panel);color:var(--ink);max-width:min(440px,calc(100vw - 32px));padding:28px;border-radius:8px}
 dialog::backdrop{background:#23130dcc}
-dialog h3{font:400 36px/1 'Covered By Your Grace',cursive;margin-bottom:6px}
+dialog h3{font:400 42px/1.15 'Pinyon Script',cursive;margin-bottom:6px}
 .pix{display:flex;gap:8px;margin:14px 0;align-items:stretch;flex-wrap:wrap}
 .pix code{flex:1 1 200px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 12px;font:15px Nunito,sans-serif;overflow-wrap:anywhere}
 .dlg-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
@@ -258,53 +275,59 @@ dialog h3{font:400 36px/1 'Covered By Your Grace',cursive;margin-bottom:6px}
 </div></nav>
 
 <header class="collage" id="topo">
-<a class="pc post" href="#fazenda" data-info="local" style="--x:1.5%;--y:6%;--w:27%;--r:-6deg" aria-label="O local: Fazenda das Cabras">
+<a class="pc post" href="#fazenda" data-info="local" style="--x:1%;--y:51%;--w:25%;--r:-4deg" aria-label="O local: Fazenda das Cabras">
 <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="2" y="2" width="296" height="196" rx="4" fill="#fffaf0" stroke="#e3d6bc"/>
-<rect x="226" y="14" width="58" height="68" fill="#f7e3dc" stroke="#a0b9cf" stroke-width="2" stroke-dasharray="3 3"/><text x="255" y="44" text-anchor="middle" font-family="Covered By Your Grace, cursive" font-weight="400" font-size="20" fill="#b4564a">03.07</text><text x="255" y="66" text-anchor="middle" font-family="Covered By Your Grace, cursive" font-weight="400" font-size="16" fill="#b4564a">2027</text>
+<rect x="226" y="14" width="58" height="68" fill="#f7e3dc" stroke="#a0b9cf" stroke-width="2" stroke-dasharray="3 3"/><text x="255" y="44" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="19" fill="#b4564a">03.07</text><text x="255" y="66" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="15" letter-spacing="1.5" fill="#b4564a">2027</text>
 <g fill="none" stroke="#451f14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 150H210"/><rect x="62" y="104" width="100" height="46" fill="#b4564a" fill-opacity=".35"/><path d="M54 106 76 88H148L170 106Z" fill="#8a4a35" fill-opacity=".28"/><rect x="74" y="114" width="10" height="16" fill="#fffaf0"/><rect x="140" y="114" width="10" height="16" fill="#fffaf0"/><rect x="106" y="120" width="12" height="30" fill="#6d8f6a" fill-opacity=".6"/>
 <path d="M36 150C37 110 38 80 40 50M190 150C189 112 190 84 192 60"/><path d="M40 50Q26 40 14 50M40 50Q30 30 22 30M40 50Q48 32 60 34M40 50Q56 44 64 54M40 50Q42 38 38 26M192 60Q178 52 168 60M192 60Q184 42 176 42M192 60Q200 44 212 46M192 60Q206 56 214 64"/></g>
 <path d="M226 96V186" stroke="#e3d6bc" stroke-width="1.5"/>
-<text x="78" y="46" font-family="Covered By Your Grace, cursive" font-weight="400" font-size="28" fill="#451f14">O local</text>
-<text x="20" y="178" font-family="Nunito, sans-serif" font-weight="700" font-size="13" fill="#451f14">Fazenda das Cabras</text>
-<text x="236" y="120" font-family="Nunito, sans-serif" font-size="11" fill="#6e4a3c">Joaquim</text><text x="236" y="136" font-family="Nunito, sans-serif" font-size="11" fill="#6e4a3c">Egídio,</text><text x="236" y="152" font-family="Nunito, sans-serif" font-size="11" fill="#6e4a3c">Campinas</text>
-<text x="236" y="180" font-family="Nunito, sans-serif" font-weight="700" font-size="11" fill="#451f14">clique aqui</text></svg></a>
-<a class="pc pol" href="#historia" style="--x:5%;--y:47%;--w:19%;--r:-4deg"><img src="img/pedido.jpg" alt="O pedido de casamento no Japão, com o Monte Fuji ao fundo"><span>Sim! 10.10.2026</span></a>
-<a class="pc bdg" href="#programacao" data-info="dia" style="--x:21%;--y:75%;--w:12.5%;--r:-10deg" aria-label="O grande dia: programação">
-<svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M84.0 0.0Q101.7 20.2 77.6 32.1Q86.2 57.6 59.4 59.4Q57.6 86.2 32.1 77.6Q20.2 101.7 0.0 84.0Q-20.2 101.7 -32.1 77.6Q-57.6 86.2 -59.4 59.4Q-86.2 57.6 -77.6 32.1Q-101.7 20.2 -84.0 0.0Q-101.7 -20.2 -77.6 -32.1Q-86.2 -57.6 -59.4 -59.4Q-57.6 -86.2 -32.1 -77.6Q-20.2 -101.7 -0.0 -84.0Q20.2 -101.7 32.1 -77.6Q57.6 -86.2 59.4 -59.4Q86.2 -57.6 77.6 -32.1Q101.7 -20.2 84.0 -0.0Z" fill="#6f7442"/><circle r="70" fill="none" stroke="#f3e8d0" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="74" y="50" font-family="Pinyon Script, cursive" font-size="36" fill="#451f14">O local</text>
+<text x="20" y="178" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="11" letter-spacing="2" fill="#451f14">FAZENDA DAS CABRAS</text>
+<text x="236" y="120" font-family="Cormorant Garamond, Georgia, serif" font-weight="500" font-size="13" fill="#6e4a3c">Joaquim</text><text x="236" y="136" font-family="Cormorant Garamond, Georgia, serif" font-weight="500" font-size="13" fill="#6e4a3c">Egídio,</text><text x="236" y="152" font-family="Cormorant Garamond, Georgia, serif" font-weight="500" font-size="13" fill="#6e4a3c">Campinas</text>
+<text x="236" y="180" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="9" letter-spacing="1.6" fill="#451f14">CLIQUE AQUI</text></svg></a>
+<a class="pc pol" href="#historia" style="--x:4%;--y:4%;--w:16.5%;--r:-6deg"><img src="img/pedido.jpg" alt="O pedido de casamento no Japão, com o Monte Fuji ao fundo"><span>Sim! 10.10.2026</span></a>
+<a class="pc bdg" href="#programacao" data-info="dia" style="--x:21.5%;--y:74%;--w:12%;--r:-10deg" aria-label="O grande dia: programação">
+<svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M84.0 0.0Q101.7 20.2 77.6 32.1Q86.2 57.6 59.4 59.4Q57.6 86.2 32.1 77.6Q20.2 101.7 0.0 84.0Q-20.2 101.7 -32.1 77.6Q-57.6 86.2 -59.4 59.4Q-86.2 57.6 -77.6 32.1Q-101.7 20.2 -84.0 0.0Q-101.7 -20.2 -77.6 -32.1Q-86.2 -57.6 -59.4 -59.4Q-57.6 -86.2 -32.1 -77.6Q-20.2 -101.7 -0.0 -84.0Q20.2 -101.7 32.1 -77.6Q57.6 -86.2 59.4 -59.4Q86.2 -57.6 77.6 -32.1Q101.7 -20.2 84.0 -0.0Z" fill="#7d8f69"/><circle r="70" fill="none" stroke="#f3e8d0" stroke-width="1.5" stroke-dasharray="4 5"/>
 <text y="-4" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="34" fill="#f3e8d0">O grande</text><text y="30" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="34" fill="#f3e8d0">dia</text>
-<text y="56" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="13" fill="#f3e8d0">clique aqui</text></svg></a>
+<text y="58" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="11" letter-spacing="2.4" fill="#f3e8d0">CLIQUE AQUI</text></svg></a>
 <div class="bigenv" id="bigenv" role="button" tabindex="0" aria-label="Abrir o convite">
 <div class="be-back"></div>
-<div class="be-card"><span class="bn">Laura <i class="amp">&amp;</i> Rafael</span><span class="bd">03 . 07 . 2027</span></div>
+<div class="be-card"><span class="bn">Laura <i class="amp">&amp;</i> Rafael</span><span class="bd">03 · 07 · 2027</span></div>
 <svg class="be-front" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 150 112 0 200Z" fill="#a0b9cf"/><path d="M300 0 150 112 300 200Z" fill="#a0b9cf"/><path d="M0 200 150 96 300 200Z" fill="#aac2d6"/><path d="M0 200 150 96 300 200M0 0 150 112 300 0" fill="none" stroke="#86a1b9" stroke-width="1.2"/></svg>
 <svg class="be-flap" viewBox="0 0 300 116" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="stp2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="14" height="14" fill="#f7e3dc"/><rect width="7" height="14" fill="#e8b4ae"/></pattern></defs><path d="M0 0H300L150 116Z" fill="#98b2c9" stroke="#86a1b9" stroke-width="1.2"/><path d="M14 4H286L150 104Z" fill="url(#stp2)" opacity=".0" class="liner"/></svg>
 <svg class="be-seal" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-40c12 0 16 8 26 8s12 12 8 22 4 16-2 24-16 2-24 10-16 0-26-4-16 0-22-8 0-16-6-24 2-14 10-18 4-14 16-14 12 6 20 6z" fill="#451f14"/><circle r="27" fill="none" stroke="#6b3424" stroke-width="2"/><text y="12" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="36" fill="#f3e8d0">LR</text></svg>
 <p class="be-hint">Toque no envelope para abrir o convite</p>
 </div>
-<div class="pc arch" style="--x:31%;--y:2%;--w:34%;--r:0deg">
-<div class="pre">Vamos nos casar!</div>
-<h1>Laura<span><i class="amp">&amp;</i> Rafael</span></h1>
-<div class="date">03 . 07 . 2027</div>
-<p class="place">Sábado, às 14h30<br><b>Fazenda das Cabras</b> · Joaquim Egídio, Campinas (SP)</p>
+<a class="pc stamp" href="#historia" style="--x:21%;--y:27%;--w:10.5%;--r:-7deg" aria-label="Nossa história"><div><div><img src="img/selo.jpg" alt=""><b>Desde 2025</b></div></div></a>
+<div class="pc cart" style="--x:32%;--y:2%;--w:36%;--r:0deg">
+<svg viewBox="0 0 300 400" aria-hidden="true"><defs><path id="cartp" d="M150 8c22 0 30 22 54 22s28-14 44-8 12 30 26 44 18 20 18 44-12 32-12 54 12 30 12 54-12 32-12 54 12 30 12 54-16 34-18 44-14 30-26 44-20-6-44-8-32 22-54 22-30-22-54-22-28 14-44 8-12-30-26-44-18-20-18-44 12-32 12-54-12-30-12-54 12-32 12-54-12-30-12-54 4-36 18-44 14-30 26-44 20 6 44 8 32-22 54-22z"/></defs><use href="#cartp" fill="#fffaf0"/><use href="#cartp" fill="none" stroke="#451f14" stroke-width="1.1" transform="translate(150 200) scale(.93) translate(-150 -200)"/><use href="#cartp" fill="none" stroke="#a0b9cf" stroke-width="1" transform="translate(150 200) scale(.885) translate(-150 -200)"/></svg>
+<div class="cart-in">
+<div class="kick">Convidamos para<br>o casamento de</div>
+<h1>Laura <i class="amp">&amp;</i> Rafael</h1>
+<div class="date">03 · 07 · 2027</div>
+<p class="place">Sábado, às 14h30<br>Fazenda das Cabras · Campinas</p>
 <div class="cd" id="cd"></div>
 </div>
-<div class="pc vidc" style="--x:67%;--y:3%;--w:20%;--r:3deg">
+</div>
+<div class="pc seal" style="--x:60.5%;--y:66%;--w:8%;--r:-8deg" aria-hidden="true"><svg viewBox="-50 -50 100 100"><path d="M0-47c8 0 10 6 17 7s11-3 16 3 1 11 5 16 9 7 9 15-6 10-6 16 6 9 3 16-10 6-14 11-4 12-12 13-12-4-18-4-11 6-18 3-7-10-12-14-12-5-13-13 5-11 4-18-7-10-3-17 11-6 15-11 3-12 11-14 9 0 16-1z" fill="#451f14"/><circle r="31" fill="none" stroke="#6b3a2a" stroke-width="2"/><text y="12" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="34" fill="#d9b49f">LR</text></svg></div>
+<div class="pc vidc" style="--x:69.5%;--y:4%;--w:17.5%;--r:3deg">
 <video id="std" src="save-the-date.mp4" poster="img/poster.jpg" autoplay muted loop playsinline aria-label="Animação do save the date: o casal faz o aperto de mão de Operação Cupido e termina num abraço, depois aparece o coração com as iniciais L e R e a data 03.07.2027"></video>
 <button class="snd" id="snd" type="button">Ouvir com som</button>
 </div>
 <a class="pc strip" href="#historia" style="--x:88.5%;--y:7%;--w:9.5%;--r:5deg" aria-label="Fotos do pedido"><img src="img/selfie.jpg" alt=""><img src="img/anel.jpg" alt=""><img src="img/kochia.jpg" alt=""></a>
-<a class="pc tag" href="#rsvp" style="--x:60%;--y:69%;--w:18%;--r:7deg" aria-label="Confirme sua presença">
+<a class="pc tag" href="#rsvp" style="--x:66.5%;--y:63%;--w:16%;--r:7deg" aria-label="Confirme sua presença">
 <svg viewBox="0 0 230 140" aria-hidden="true"><path d="M8 40C-6 20 4 4 22 10" fill="none" stroke="#451f14" stroke-width="2"/><path d="M42 8H214a10 10 0 0 1 10 10V122a10 10 0 0 1-10 10H42L10 70Z" fill="#e8b4ae"/><circle cx="34" cy="70" r="7" fill="none" stroke="#451f14" stroke-width="2"/>
-<text x="132" y="62" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="40" fill="#451f14">Confirme</text><text x="132" y="94" text-anchor="middle" font-family="Covered By Your Grace, cursive" font-weight="400" font-size="26" fill="#451f14">sua presença</text>
-<text x="132" y="118" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="12" fill="#451f14">clique aqui</text></svg></a>
-<a class="pc tkt" href="#presentes" style="--x:79%;--y:67%;--w:19%;--r:-4deg" aria-label="Lista de presentes">
+<text x="132" y="62" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="40" fill="#451f14">Confirme</text><text x="132" y="92" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="500" font-size="24" fill="#451f14">sua presença</text>
+<text x="132" y="118" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="10" letter-spacing="2.2" fill="#451f14">CLIQUE AQUI</text></svg></a>
+<a class="pc tkt" href="#presentes" style="--x:81.5%;--y:68%;--w:17%;--r:-4deg" aria-label="Lista de presentes">
 <svg viewBox="0 0 260 120" aria-hidden="true"><path d="M6 6H254V48a12 12 0 0 0 0 24V114H6V72a12 12 0 0 0 0-24Z" fill="#fffaf0" stroke="#451f14" stroke-width="2"/><path d="M190 10V110" stroke="#451f14" stroke-width="2" stroke-dasharray="4 5"/>
-<text x="100" y="54" text-anchor="middle" font-family="Covered By Your Grace, cursive" font-weight="400" font-size="23" textLength="140" lengthAdjust="spacingAndGlyphs" fill="#451f14">Lista de presentes</text><text x="100" y="78" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="10" letter-spacing="2.5" fill="#6e4a3c">GRU ✈︎ OKA</text><text x="98" y="98" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="12" fill="#451f14">clique aqui</text>
+<text x="98" y="54" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="27" fill="#451f14">Lista de presentes</text><text x="98" y="78" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="11" letter-spacing="3" fill="#6e4a3c">GRU ✈︎ OKA</text><text x="98" y="99" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="10" letter-spacing="2.2" fill="#451f14">CLIQUE AQUI</text>
 <svg x="202" y="42" width="36" height="36" viewBox="0 0 17.8 18"><path fill="#fffaf0" d="M 14.09007,15.51385 H 4.5263376 l 1.0422563,-2.7027 h 9.5605831 z"/><path fill="#e60012" d="M9.00963 14.3985h.668l-.027-.797Z"/><path fill="#e60012" d="M12.82163 10.1055c-1.783 1.734-4.444.625-4.172-1.502.207-1.644 2.222-3.278 3.744-4.165.006-.006.006-.015.001-.021-.199-.188-.612-.62-.882-.941-.737-.89-2.03-.925-2.798.05l-4.382.407c-.019 0-.019.026 0 .028l4.696.271c.833.046 1.105.804.302 1.412-2.984 2.262-3.516 4.652-2.85 6.551.005.012-.013.021-.02.01-.276-.389-.479-.864-.592-1.362-1.433-.898-2.597-2.613-2.597-4.731 0-3.077 2.508-5.61 5.61-5.61 3.1 0 5.609 2.533 5.609 5.61 0 1.665-.73 3.077-1.669 3.993m1.097 5.262h-2.697l.957-2.492h1.187l-.755 1.964h1.511Zm-4.204 0-.02-.491h-1.072l-.396.491h-.98l1.991-2.307c.095-.111.235-.185.365-.185h1.063l.237 2.492zm-4.068.082c-.319 0-.596-.031-.825-.082l.202-.53c.543.065 1.012.018 1.192-.459l.579-1.503h1.187l-.637 1.658c-.326.847-1.127.916-1.698.916m11.913-5.68c.057-.553.042-1.344-.044-1.93 0-.011-.01-.011-.014 0-.18.85-.728 1.998-1.914 2.936-.011.01-.023-.004-.014-.014 1.04-1.111 1.662-2.483 1.76-3.892-.199-.778-.503-1.53-.887-2.194-.005-.006-.015-.004-.012.006.21 1.426-.128 3.309-1.509 4.836-.009.01-.024 0-.017-.014 1.193-1.712 1.501-3.801.982-5.679-1.589-2.145-4.135-3.539-7.009-3.539-2.873 0-5.421 1.394-7.009 3.539-.52 1.878-.211 3.967.98 5.679.008.014-.007.024-.016.014-1.381-1.527-1.718-3.41-1.507-4.836.001-.01-.009-.012-.015-.006-.383.664-.687 1.416-.884 2.194.096 1.409.717 2.781 1.759 3.892.01.01-.005.024-.014.014-1.187-.938-1.737-2.086-1.915-2.936-.002-.011-.016-.011-.016 0-.084.586-.099 1.377-.042 1.93.3.938.94 1.725 1.595 2.291.011.012 0 .024-.013.018-.732-.455-1.14-.901-1.418-1.293-.007-.01-.017-.006-.014.004.806 3.914 4.312 6.925 8.529 6.925 4.216 0 7.725-3.011 8.528-6.925.003-.01-.007-.014-.012-.004-.278.392-.688.838-1.421 1.293-.012.006-.022-.006-.011-.018.655-.566 1.294-1.353 1.594-2.291"/></svg></svg></a>
 </header>
 <div class="rr"></div>
 
 <section class="band" id="historia"><div class="wrap">
+<div class="kick" data-c="historia.rotulo"></div>
 <h2 data-c="historia.titulo"></h2>
 <p class="sub" data-c="historia.subtitulo"></p>
 <ol class="tl" id="story"></ol>
@@ -313,28 +336,35 @@ dialog h3{font:400 36px/1 'Covered By Your Grace',cursive;margin-bottom:6px}
 <div class="gal" id="gal"></div>
 </div></section>
 
-<section class="band olive" id="programacao"><div class="wrap">
+<section class="band choc" id="programacao"><div class="wrap">
+<div class="kick" data-c="dia.rotulo"></div>
 <h2 data-c="dia.titulo"></h2>
 <p class="sub" data-c="dia.subtitulo"></p>
-<div class="sched">
-<div id="evs"></div>
-<aside class="card">
-<h3 data-c="dia.local_nome"></h3>
-<p data-c="dia.local_endereco"></p>
-<p style="margin-top:14px"><a class="btn" data-href="dia.mapa">Abrir no mapa</a></p>
-<div class="k">Traje</div>
-<p data-c="dia.traje"></p>
-<div class="k">Clima</div>
-<p data-c="dia.clima"></p>
+<div class="prog" id="evs"></div>
+<div class="dia3">
+<div>
+<h3>O local</h3>
+<p><b data-c="dia.local_nome"></b><br><span data-c="dia.local_endereco"></span></p>
 <div class="k">Estacionamento</div>
 <p data-c="dia.estacionamento"></p>
-</aside>
+<div class="acts"><a class="btn" data-href="dia.mapa">Abrir no mapa</a><a class="btn ghost" href="#hospedagem">Como chegar</a></div>
+</div>
+<div class="oval"><img src="img/abraco-fuji.jpg" alt="Laura e Rafael abraçados, com o Monte Fuji ao fundo" loading="lazy"></div>
+<div>
+<h3>Traje</h3>
+<p data-c="dia.traje"></p>
+<ul class="sw" id="paleta" aria-hidden="true"></ul>
+<p class="swl" data-c="dia.paleta_legenda"></p>
+<div class="k">Clima</div>
+<p data-c="dia.clima"></p>
+</div>
 </div>
 </div></section>
 
 <section class="band wash" id="fazenda"><div class="wrap farm">
 <div aria-hidden="true"><svg id="farmart" viewBox="2 -56 630 426"></svg></div>
 <div>
+<div class="kick" style="text-align:left" data-c="fazenda.rotulo"></div>
 <h2 style="text-align:left" data-c="fazenda.titulo"></h2>
 <div id="fzTxt" style="margin-top:16px"></div>
 <div class="facts" id="fzFacts"></div>
@@ -343,6 +373,7 @@ dialog h3{font:400 36px/1 'Covered By Your Grace',cursive;margin-bottom:6px}
 </div></section>
 
 <section class="band" id="rsvp"><div class="wrap">
+<div class="kick" data-c="rsvp.rotulo"></div>
 <h2 data-c="rsvp.titulo"></h2>
 <p class="sub" data-c="rsvp.subtitulo"></p>
 <form class="form frame paper" id="f" novalidate>
@@ -379,12 +410,14 @@ dialog h3{font:400 36px/1 'Covered By Your Grace',cursive;margin-bottom:6px}
 
 <div class="rr"></div>
 <section class="band wash" id="hospedagem"><div class="wrap">
+<div class="kick" data-c="viagem.rotulo"></div>
 <h2 data-c="viagem.titulo"></h2>
 <p class="sub" data-c="viagem.subtitulo"></p>
 <div class="trav" id="trav"></div>
 </div></section>
 
 <section class="band" id="presentes"><div class="wrap">
+<div class="kick" data-c="presentes.rotulo"></div>
 <h2 data-c="presentes.titulo"></h2>
 <p class="sub" data-c="presentes.subtitulo"></p>
 <div class="gifts" id="gifts"></div>
@@ -392,6 +425,7 @@ dialog h3{font:400 36px/1 'Covered By Your Grace',cursive;margin-bottom:6px}
 </div></section>
 
 <section class="band choc" id="duvidas"><div class="wrap">
+<div class="kick" data-c="duvidas.rotulo"></div>
 <h2 data-c="duvidas.titulo"></h2>
 <p class="sub" data-c="duvidas.subtitulo"></p>
 <div class="faq" id="faq"></div>
@@ -399,7 +433,7 @@ dialog h3{font:400 36px/1 'Covered By Your Grace',cursive;margin-bottom:6px}
 
 <footer>
 <svg viewBox="0 0 200 184" aria-hidden="true"><g class="beat"><path d="M100 176C40 132 6 98 6 58 6 26 30 6 58 6c18 0 32 9 42 24C110 15 124 6 142 6c28 0 52 20 52 52 0 40-34 74-94 118Z" fill="#451f14"/><text x="100" y="112" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="78" fill="#f3e8d0">L R</text></g></svg>
-<p style="font:400 30px/1 'Covered By Your Grace',cursive;color:var(--ink)">03 . 07 . 2027</p>
+<p style="font:500 24px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;color:var(--ink)">03 · 07 · 2027</p>
 <p>Fazenda das Cabras · Joaquim Egídio, Campinas (SP)</p>
 <p>Dúvidas? Fale com a gente no WhatsApp:<br><span id="zapLinks"></span></p>
 <p class="sample" data-c="aviso_exemplos"></p>
@@ -428,7 +462,7 @@ const APPS_SCRIPT_URL="PENDENTE";
 {
 const SITE=window.SITE||{};
 const PHOTOS=(SITE.historia?.galeria||[]).map(p=>({f:p.foto,c:p.legenda,big:p.grande}));
-const EVS=(SITE.dia?.programacao||[]).map(e=>({h:e.hora,t:e.titulo,d:e.texto}));
+const EVS=(SITE.dia?.programacao||[]).map(e=>({h:e.hora,t:e.titulo,d:e.texto,ic:e.icone}));
 const GIFTS=(SITE.presentes?.lista||[]).map(g=>({id:g.id,t:g.nome,d:g.descricao,v:+g.valor||0,ic:g.icone,foto:g.foto,cr:g.credito,crl:g.credito_link,lk:g.link}));
 const FAQ=(SITE.duvidas?.perguntas||[]).map(q=>[q.pergunta,q.resposta]);
 const $=s=>document.querySelector(s);
@@ -459,7 +493,14 @@ const M=SITE.historia?.marcos||[],hoje=new Date();
 $('#story').innerHTML=M.map((m,i)=>{const x=dd(m.data),dias=Math.ceil((new Date(x.y,x.m-1,x.d)-hoje)/864e5);
 return (i?`<li class="tg" aria-hidden="true"><span>${gap(M[i-1].data,m.data)}</span></li>`:'')+`<li class="tm ${i%2?'r':'l'}${i==M.length-1?' fim':''}"><div class="ic" aria-hidden="true"><svg viewBox="-26 -26 52 52"><g fill="none" stroke="#451f14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${TI[m.icone]||TI.coracao}</g></svg></div><div class="card"><time class="dt" datetime="${esc(m.data)}">${fmt(m.data)}</time>${m.local?`<div class="lc"><svg viewBox="-12 -14 24 28" aria-hidden="true"><path d="M0 12C-6 4-9-1-9-5a9 9 0 0 1 18 0c0 4-3 9-9 17z" fill="none" stroke="currentColor" stroke-width="2"/><circle cy="-5" r="3" fill="currentColor"/></svg>${m.local}</div>`:''}<h3>${m.titulo}</h3>${m.texto?`<p>${m.texto}</p>`:''}${dias>0&&i==M.length-1?`<span class="falta">faltam ${dias} ${dias>1?'dias':'dia'}</span>`:''}</div></li>`}).join('')}
 $('#gal').innerHTML=PHOTOS.map(p=>`<figure class="ph${p.big?' big':''}"><img src="img/${p.f}.jpg" alt="${p.c||'Laura e Rafael'}" loading="lazy">${p.c?`<figcaption>${p.c}</figcaption>`:''}</figure>`).join('');
-$('#evs').innerHTML=EVS.map(e=>`<div class="ev"><time>${e.h}</time><h3>${e.t}</h3><p>${e.d}</p></div>`).join('');
+{const PI={drinks:'<path d="M14 8h20l-3 14a7 7 0 0 1-14 0zM24 29v11M17 40h14M15 15h18"/>',
+cerimonia:'<circle cx="19" cy="28" r="9"/><circle cx="29" cy="28" r="9"/><path d="M24 12l3 4-3 3-3-3z"/>',
+brinde:'<path d="M10 10l7 22h-6M38 10l-7 22h6M12 16h10M26 16h10M20 6l1 2M28 6l-1 2M24 4v3"/>',
+jantar:'<circle cx="24" cy="26" r="11"/><circle cx="24" cy="26" r="6"/><path d="M8 14v24M6 14v6a2 2 0 0 0 4 0v-6M40 14c-3 0-4 5-4 9h4v15"/>',
+festa:'<path d="M18 34V12l18-4v22M18 18l18-4"/><circle cx="14" cy="34" r="4"/><circle cx="32" cy="30" r="4"/>'};
+$('#evs').innerHTML=EVS.map(e=>`<div>${PI[e.ic]?`<svg viewBox="0 0 48 48" aria-hidden="true">${PI[e.ic]}</svg>`:''}<time>${e.h}</time><h3>${e.t}</h3><p>${e.d}</p></div>`).join('');
+$('#paleta').innerHTML=(SITE.dia?.paleta||[]).filter(c=>/^#[0-9a-f]{6}$/i.test(c)).map(c=>`<li style="background:${c}"></li>`).join('');
+if(!$('#paleta').innerHTML)$('.swl').hidden=true}
 $('#faq').innerHTML=FAQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
 /* line drawing of the farmhouse with imperial palms, in the stationery's ink */
