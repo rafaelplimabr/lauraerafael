@@ -3,9 +3,24 @@
 Site do casamento, estático (HTML, CSS e JS puros), publicado no GitHub Pages em **lauraerafael.com.br**.
 RSVP e lista de presentes ficam numa planilha Google, através de um Web App do Google Apps Script.
 
+## Como editar os textos
+
+Todo o conteúdo fica em **`conteudo.js`**: história, fotos da galeria, programação, traje, fazenda, prazo do RSVP, opções de restrição alimentar, como chegar, presentes (nome, descrição, valor, ícone), chave Pix, dúvidas, WhatsApps e o aviso do rodapé.
+
+1. Abra o [`conteudo.js`](conteudo.js) no GitHub e clique no lápis (**Edit this file**). Funciona no celular também.
+2. Mude o texto entre aspas e clique em **Commit changes**.
+3. O site atualiza sozinho em cerca de 1 minuto.
+
+A cada alteração, a verificação **Verificar conteúdo** (aba Actions) confere se o arquivo está válido: vírgulas e aspas, fotos que existem, ids e ícones dos presentes. Se aparecer um X vermelho, o GitHub manda um e-mail dizendo a linha do problema.
+
+Para trocar uma foto: envie o arquivo `.jpg` para a pasta `img/` (**Add file > Upload files**) e use o nome dele, sem `.jpg`, no `conteudo.js`.
+
+O convite do topo (envelope, peças, data, nomes) e o visual ficam no `index.html`.
+
 ## Estrutura
 
-- `index.html`: o site inteiro (estilos e scripts embutidos)
+- `conteudo.js`: todos os textos editáveis
+- `index.html`: visual, convite interativo e scripts
 - `save-the-date.mp4` e `img/`: vídeo e fotos
 - `favicon.svg`, `CNAME` (domínio), `.nojekyll`
 - `apps-script/Code.gs`: backend para colar no Apps Script da planilha

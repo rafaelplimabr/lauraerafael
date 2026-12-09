@@ -288,29 +288,29 @@ dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
 <div class="rr"></div>
 
 <section class="band" id="historia"><div class="wrap">
-<h2>Nossa história</h2>
-<p class="sub">O pedido aconteceu no meio do handshake de Operação Cupido, aquele do filme.</p>
+<h2 data-c="historia.titulo"></h2>
+<p class="sub" data-c="historia.subtitulo"></p>
 <div class="story" id="story"></div>
-<h3 class="galt">O pedido, no Japão</h3>
-<p class="sub" style="margin-top:-14px">10 de outubro de 2026</p>
+<h3 class="galt" data-c="historia.galeria_titulo"></h3>
+<p class="sub" style="margin-top:-14px" data-c="historia.galeria_data"></p>
 <div class="gal" id="gal"></div>
 </div></section>
 
 <section class="band olive" id="programacao"><div class="wrap">
-<h2>O grande dia</h2>
-<p class="sub">Sábado, 3 de julho de 2027, na Fazenda das Cabras.</p>
+<h2 data-c="dia.titulo"></h2>
+<p class="sub" data-c="dia.subtitulo"></p>
 <div class="sched">
 <div id="evs"></div>
 <aside class="card">
-<h3>Fazenda das Cabras</h3>
-<p>Distrito de Joaquim Egídio, Campinas (SP)</p>
-<p style="margin-top:14px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Fazenda+das+Cabras+Joaquim+Eg%C3%ADdio+Campinas">Abrir no mapa</a></p>
+<h3 data-c="dia.local_nome"></h3>
+<p data-c="dia.local_endereco"></p>
+<p style="margin-top:14px"><a class="btn" data-href="dia.mapa">Abrir no mapa</a></p>
 <div class="k">Traje</div>
-<p>Esporte fino. A cerimônia é ao ar livre, na grama: prefira saltos grossos ou sapatos baixos.</p>
+<p data-c="dia.traje"></p>
 <div class="k">Clima</div>
-<p>Julho é seco e ensolarado, mas as noites esfriam, por volta de 10 °C. Leve um casaco ou uma pashmina.</p>
+<p data-c="dia.clima"></p>
 <div class="k">Estacionamento</div>
-<p>No local, com rampa de acesso.</p>
+<p data-c="dia.estacionamento"></p>
 </aside>
 </div>
 </div></section>
@@ -318,25 +318,24 @@ dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
 <section class="band wash" id="fazenda"><div class="wrap farm">
 <div aria-hidden="true"><svg id="farmart" viewBox="0 0 600 380"></svg></div>
 <div>
-<h2 style="text-align:left">A fazenda</h2>
-<p style="margin-top:16px">A Fazenda das Cabras nasceu em 1820 e foi fazenda de café no século 19. A casa sede, de 1883, mantém o casarão colonial de paredes vermelhas e janelas verdes, cercado por palmeiras imperiais e figueiras centenárias.</p>
-<p>Fica em Joaquim Egídio, numa Área de Proteção Ambiental cheia de mata nativa, a uns 20 minutos do centro de Campinas.</p>
-<div class="facts"><div><b>1820</b>fundação</div><div><b>1883</b>casa sede</div><div><b>APA</b>área de proteção</div></div>
-<a class="btn ghost" href="https://www.fazendadascabras.com.br">Conhecer a fazenda</a>
+<h2 style="text-align:left" data-c="fazenda.titulo"></h2>
+<div id="fzTxt" style="margin-top:16px"></div>
+<div class="facts" id="fzFacts"></div>
+<a class="btn ghost" data-href="fazenda.link" data-c="fazenda.link_texto"></a>
 </div>
 </div></section>
 
 <section class="band" id="rsvp"><div class="wrap">
-<h2>Confirme sua presença</h2>
-<p class="sub">Pedimos que confirme até <b>3 de maio de 2027</b>. Você pode voltar aqui e alterar sua resposta quando quiser.</p>
+<h2 data-c="rsvp.titulo"></h2>
+<p class="sub" data-c="rsvp.subtitulo"></p>
 <form class="form frame paper" id="f" novalidate>
 <div class="fld"><label for="nome">Nome completo</label><input type="text" id="nome" autocomplete="name" required></div>
 <div class="fld"><span class="lbl">Você vem?</span>
 <div class="seg"><label><input type="radio" name="vem" id="vem-sim" value="sim" checked>Sim, estarei lá</label><label><input type="radio" name="vem" id="vem-nao" value="nao">Não poderei ir</label></div></div>
 <div id="extra">
 <div class="row2">
-<div class="fld"><label for="acomp">Acompanhantes</label><select id="acomp"><option value="0">Só eu</option><option value="1">+1 pessoa</option><option value="2">+2 pessoas</option><option value="3">+3 pessoas</option></select></div>
-<div class="fld"><label for="dieta">Restrição alimentar</label><select id="dieta"><option>Nenhuma</option><option>Vegetariana</option><option>Vegana</option><option>Sem glúten</option><option>Sem lactose</option><option>Alergia (descrever abaixo)</option></select></div>
+<div class="fld"><label for="acomp">Acompanhantes</label><select id="acomp"></select></div>
+<div class="fld"><label for="dieta">Restrição alimentar</label><select id="dieta"></select></div>
 </div>
 <div class="fld" id="nomesBox" hidden><label for="nomes">Nome dos acompanhantes</label><input type="text" id="nomes" placeholder="Separe os nomes por vírgula"></div>
 <div class="fld"><label for="musica">Uma música que não pode faltar na pista</label><input type="text" id="musica"></div>
@@ -346,7 +345,7 @@ dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
 <button class="btn" id="enviar" type="submit">Enviar resposta</button>
 <p class="msg" id="msg" role="status"></p>
 </form>
-<p class="note" id="fnote">Ao enviar, sua resposta fica visível apenas para os noivos.</p>
+<p class="note" id="fnote" data-c="rsvp.nota"></p>
 <div class="adm card" id="adm" hidden>
 <h3>Respostas recebidas</h3>
 <p style="color:var(--soft)">Só vocês dois veem esta parte. Digite o token do painel; ele fica guardado só neste aparelho.</p>
@@ -363,32 +362,20 @@ dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
 
 <div class="rr"></div>
 <section class="band wash" id="hospedagem"><div class="wrap">
-<h2>Como chegar e onde ficar</h2>
-<p class="sub">Joaquim Egídio é um distrito charmoso de Campinas, com casarões, bares e restaurantes, a cerca de 100 km de São Paulo.</p>
-<div class="trav">
-<div class="card"><h3>De avião</h3><ul>
-<li><b>Viracopos (VCP)</b>, em Campinas: cerca de 40 km, uns 45 minutos de carro.</li>
-<li>Viracopos tem voos diretos de várias capitais, como Goiânia e Cuiabá: é o caminho mais fácil para quem vem do Centro-Oeste.</li>
-<li><b>Guarulhos (GRU)</b> ou <b>Congonhas (CGH)</b>: cerca de 110 km, de 1h30 a 2h, conforme o trânsito. Para quem vem do exterior, Guarulhos é a melhor opção.</li></ul></div>
-<div class="card"><h3>De carro</h3><ul>
-<li>De São Paulo, pela Rodovia dos Bandeirantes ou Anhanguera até Campinas, depois sentido Sousas e Joaquim Egídio.</li>
-<li>O último trecho tem estradas estreitas: dirija com calma, principalmente à noite.</li></ul></div>
-<div class="card"><h3>Onde ficar</h3><ul>
-<li><b>Pousadas em Joaquim Egídio e Sousas</b>: as mais próximas, a poucos minutos da fazenda.</li>
-<li><b>Hotéis no Cambuí</b>, em Campinas: mais opções, a cerca de 25 minutos.</li>
-<li>Vamos indicar hotéis parceiros e transporte assim que estiverem fechados.</li></ul></div>
-</div>
+<h2 data-c="viagem.titulo"></h2>
+<p class="sub" data-c="viagem.subtitulo"></p>
+<div class="trav" id="trav"></div>
 </div></section>
 
 <section class="band" id="presentes"><div class="wrap">
-<h2>Lista de presentes</h2>
-<p class="sub">Sua presença é o nosso maior presente. Se quiser nos mimar, montamos cotas da nossa lua de mel em Okinawa, no Japão, e de coisinhas para a casa nova. O valor vai por Pix, e você pode marcar o presente para que ele não se repita.</p>
+<h2 data-c="presentes.titulo"></h2>
+<p class="sub" data-c="presentes.subtitulo"></p>
 <div class="gifts" id="gifts"></div>
 </div></section>
 
 <section class="band choc" id="duvidas"><div class="wrap">
-<h2>Dúvidas frequentes</h2>
-<p class="sub">Não achou o que procurava? Fale com a gente.</p>
+<h2 data-c="duvidas.titulo"></h2>
+<p class="sub" data-c="duvidas.subtitulo"></p>
 <div class="faq" id="faq"></div>
 </div></section>
 
@@ -396,8 +383,8 @@ dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
 <svg viewBox="0 0 200 184" aria-hidden="true"><g class="beat"><path d="M100 176C40 132 6 98 6 58 6 26 30 6 58 6c18 0 32 9 42 24C110 15 124 6 142 6c28 0 52 20 52 52 0 40-34 74-94 118Z" fill="#451f14"/><text x="100" y="112" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="78" fill="#f3e8d0">L R</text></g></svg>
 <p style="font:700 30px/1 Caveat,cursive;color:var(--ink)">03 . 07 . 2027</p>
 <p>Fazenda das Cabras · Joaquim Egídio, Campinas (SP)</p>
-<p>Dúvidas? Fale com a gente no WhatsApp:<br><a href="https://wa.me/5519999205287">Laura · (19) 99920-5287</a> &nbsp;·&nbsp; <a href="https://wa.me/5516996348884">Rafael · (16) 99634-8884</a></p>
-<p class="sample">Os horários de início do coquetel, do jantar e da festa, o prazo de confirmação, e os valores dos presentes são exemplos para substituir.</p>
+<p>Dúvidas? Fale com a gente no WhatsApp:<br><span id="zapLinks"></span></p>
+<p class="sample" data-c="aviso_exemplos"></p>
 </footer>
 
 <dialog id="info"><div id="infoBody"></div><div class="dlg-act"><button class="btn ghost" id="infoClose" type="button">Fechar</button></div></dialog>
@@ -405,7 +392,7 @@ dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
 <h3 id="dT"></h3>
 <p id="dD" style="color:var(--soft);margin:0"></p>
 <p style="margin:14px 0 0">Chave Pix (e-mail):</p>
-<div class="pix"><code id="pixKey">laurafaellima@gmail.com</code><button class="btn ghost" id="copy" type="button">Copiar</button></div>
+<div class="pix"><code id="pixKey" data-c="presentes.pix"></code><button class="btn ghost" id="copy" type="button">Copiar</button></div>
 <div id="markBox"><p style="margin:0 0 12px;font-size:15px;color:var(--soft)">Depois de enviar o Pix, marque abaixo para que ninguém repita este presente.</p>
 <div class="fld" style="margin:0"><label for="dNome">Seu nome</label><input type="text" id="dNome" autocomplete="name"></div></div>
 <div class="dlg-act"><button class="btn" id="mark" type="button">Já enviei, marcar presente</button><button class="btn ghost" id="close" type="button">Fechar</button></div>
@@ -416,50 +403,27 @@ dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
 <g id="nvh"><path d="M0 20C18 21 28 2 48 5S70 25 56 25 46 13 56 13"/><path d="M28 10C38-6 60-9 72-3 60 0 44 6 28 10Z" fill="var(--leaf)"/><path d="M62 6C74 4 84-2 92-6"/><path d="M92-6c4-6 12-6 14-2-4 4-10 5-14 2Z" fill="var(--petal)"/></g>
 <use href="#nvh" transform="scale(-1 1)"/>
 <path d="M0-24C11-15 11 3 0 12-11 3-11-15 0-24Z" fill="var(--petal)"/><path d="M0-10V6M0 12V28"/></g></symbol></defs></svg>
+<script src="conteudo.js"></script>
 <script>
 /* URL do Web App do Google Apps Script (termina em /exec). Enquanto estiver "PENDENTE", o site mostra o WhatsApp no lugar do RSVP online. */
 const APPS_SCRIPT_URL="PENDENTE";
 {
-const STORY=[
-{img:'oi',yr:'Passo 1',t:'O aperto de mão',d:'Em 10 de outubro de 2026, no Japão, de frente para o Monte Fuji, começamos o handshake de Operação Cupido.'},
-{img:'maos',yr:'Passo 2',t:'Palmas e estalos',d:'Passo a passo, do jeitinho do filme. A Laura não desconfiava de nada.'},
-{img:'danca',yr:'Passo 3',t:'Quase lá',d:'A coreografia seguia normal, com o Fuji de testemunha.'},
-{img:'abraco',yr:'Último passo',t:'A surpresa',d:'No último passo, em vez do final de sempre, o Rafael se ajoelhou com o anel. E ela disse sim!'}];
-const PHOTOS=[
-{f:'pedido',c:'O último passo virou pedido',big:1},
-{f:'abraco-fuji',c:'O abraço depois do sim'},
-{f:'anel',c:'Noivos!'},
-{f:'selfie',c:'Fim de tarde com o Fuji'},
-{f:'fuji',c:'A vista pela janela'},
-{f:'kochia',c:'Entre as kochias vermelhas'}];
-const EVS=[
-{h:'14h30',t:'Cerimônia',d:'Ao ar livre, nos jardins da fazenda. Chegue com 30 minutos de antecedência.'},
-{h:'15h30',t:'Coquetel',d:'Brinde entre as palmeiras, com o sol da tarde.'},
-{h:'17h30',t:'Jantar',d:'Servido no deck enquanto o sol se põe, com opções vegetarianas.'},
-{h:'19h30',t:'Festa',d:'Pista aberta até 1h da manhã. Traga disposição.'}];
-const GIFTS=[
-{id:'okinawa-passeio',t:'Passeio em Okinawa',d:'Um dia de passeio a dois na lua de mel.',v:500,ic:'bus'},
-{id:'okinawa-jantar',t:'Jantar em Okinawa',d:'Um jantar especial para dois na lua de mel.',v:600,ic:'dinner'},
-{id:'camera',t:'Câmera analógica',d:'Para registrar a lua de mel em filme.',v:500,ic:'camera'},
-{id:'arroz',t:'Panela de arroz Zojirushi',d:'A clássica japonesa, para o arroz perfeito todo dia.',v:900,ic:'rice'},
-{id:'nakiri',t:'Faca japonesa Nakiri',d:'Uma faca Musashi, feita em Seki.',v:1200,ic:'knife'},
-{id:'matcha',t:'Kit de matcha',d:'Tigela e batedor de bambu para o matcha de cada manhã.',v:250,ic:'matcha'},
-{id:'talheres',t:'Jogo de talheres Muji',d:'Talheres simples e bonitos para a casa nova.',v:350,ic:'cutlery'},
-{id:'luminaria',t:'Luminária japonesa',d:'Uma lanterna de papel para a sala.',v:450,ic:'lantern'},
-{id:'microondas',t:'Micro-ondas',d:'Para os jantares de última hora.',v:1000,ic:'micro'},
-{id:'le-creuset',t:'Panela Le Creuset',d:'A panela de ferro para a vida toda.',v:2500,ic:'pot'},
-{id:'ceramica',t:'Panela de cerâmica',d:'Para o feijão de domingo.',v:300,ic:'pan'},
-{id:'garrafa',t:'Garrafa térmica de café',d:'Café quentinho a manhã inteira.',v:200,ic:'thermos'},
-{id:'livre',t:'Cota livre',d:'Qualquer valor que caiba no seu coração.',v:0,ic:'ring'}];
-const FAQ=[
-['Posso levar acompanhante?','O convite indica quantas pessoas estão incluídas. Se tiver dúvida, fale com a gente antes de confirmar.'],
-['Crianças são bem-vindas?','Sim! A fazenda tem muito espaço ao ar livre para elas brincarem.'],
-['E se chover?','Julho costuma ser seco, mas a fazenda tem espaços cobertos. A festa acontece de qualquer jeito.'],
-['Vai fazer frio?','Durante o dia costuma fazer sol e uns 23 °C; à noite esfria bem, por volta de 10 °C. Um casaco faz diferença.'],
-['Até quando posso confirmar presença?','Até 3 de maio de 2027. Depois disso, fale direto com a gente.'],
-['Posso tirar fotos durante a cerimônia?','Pedimos uma cerimônia sem celulares. Nossos fotógrafos vão compartilhar tudo depois. Na festa, fique à vontade!']];
+const SITE=window.SITE||{};
+const STORY=(SITE.historia?.passos||[]).map(s=>({img:s.foto,yr:s.passo,t:s.titulo,d:s.texto}));
+const PHOTOS=(SITE.historia?.galeria||[]).map(p=>({f:p.foto,c:p.legenda,big:p.grande}));
+const EVS=(SITE.dia?.programacao||[]).map(e=>({h:e.hora,t:e.titulo,d:e.texto}));
+const GIFTS=(SITE.presentes?.lista||[]).map(g=>({id:g.id,t:g.nome,d:g.descricao,v:+g.valor||0,ic:g.icone}));
+const FAQ=(SITE.duvidas?.perguntas||[]).map(q=>[q.pergunta,q.resposta]);
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=k=>k.split('.').reduce((o,x)=>o==null?o:o[x],SITE);
+document.querySelectorAll('[data-c]').forEach(el=>{const v=get(el.dataset.c);if(v==null||v===''){if(el.classList.contains('sample'))el.hidden=true}else el.innerHTML=v});
+document.querySelectorAll('[data-href]').forEach(el=>{const v=get(el.dataset.href);if(v)el.href=v});
+{const F=SITE.fazenda||{};$('#fzTxt').innerHTML=(F.paragrafos||[]).map(p=>`<p>${p}</p>`).join('');$('#fzFacts').innerHTML=(F.fatos||[]).map(x=>`<div><b>${x.numero}</b>${x.texto}</div>`).join('')}
+$('#trav').innerHTML=(SITE.viagem?.blocos||[]).map(b=>`<div class="card"><h3>${b.titulo}</h3><ul>${(b.itens||[]).map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+const ZAPS=SITE.whatsapp||[];
+$('#zapLinks').innerHTML=ZAPS.map(z=>`<a href="https://wa.me/${z.numero}">${z.nome} · ${z.exibir}</a>`).join(' &nbsp;·&nbsp; ');
+{const R=SITE.rsvp||{},mx=Math.max(0,+R.max_acompanhantes||0);$('#acomp').innerHTML=Array.from({length:mx+1},(_,i)=>`<option value="${i}">${i?'+'+i+(i==1?' pessoa':' pessoas'):'Só eu'}</option>`).join('');$('#dieta').innerHTML=(R.restricoes||['Nenhuma']).map(o=>`<option>${esc(o)}</option>`).join('')}
 const brl=v=>v?v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}):'Valor livre';
 
 document.querySelectorAll('section h2').forEach(h=>h.insertAdjacentHTML('afterend','<svg class="nv" aria-hidden="true"><use href="#nv"/></svg>'));
@@ -498,8 +462,8 @@ setTimeout(()=>{col.classList.remove('opening');col.classList.add('done')},rm?0:
 env.addEventListener('click',open);env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
 const info=$('#info'),ib=$('#infoBody');
 const CARDS={
-dia:()=>`<h3>O grande dia</h3><p>Sábado, 3 de julho de 2027, na Fazenda das Cabras.</p><div class="il">${EVS.map(e=>`<time>${e.h}</time><span><b>${e.t}</b></span>`).join('')}</div><div class="k">Traje</div><p>Esporte fino. Cerimônia na grama: prefira saltos grossos ou sapatos baixos.</p><p><a class="btn" href="#programacao">Ver a programação completa</a></p>`,
-local:()=>`<h3>Fazenda das Cabras</h3><p>Joaquim Egídio, Campinas (SP). Uma fazenda de café de 1820, com casarão colonial, palmeiras imperiais e figueiras centenárias.</p><div class="k">Clima</div><p>Julho é seco, mas as noites esfriam, por volta de 10 °C. Leve um casaco.</p><p style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Fazenda+das+Cabras+Joaquim+Eg%C3%ADdio+Campinas">Abrir no mapa</a><a class="btn ghost" href="#hospedagem">Como chegar</a></p>`};
+dia:()=>`<h3>${get('dia.titulo')}</h3><p>${get('convite.dia_texto')}</p><div class="il">${EVS.map(e=>`<time>${e.h}</time><span><b>${e.t}</b></span>`).join('')}</div><div class="k">Traje</div><p>${get('convite.dia_traje')}</p><p><a class="btn" href="#programacao">Ver a programação completa</a></p>`,
+local:()=>`<h3>${get('dia.local_nome')}</h3><p>${get('convite.local_texto')}</p><div class="k">Clima</div><p>${get('convite.local_clima')}</p><p style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="${esc(get('dia.mapa'))}">Abrir no mapa</a><a class="btn ghost" href="#hospedagem">Como chegar</a></p>`};
 col.addEventListener('click',e=>{const a=e.target.closest('a[data-info]');if(!a||!col.classList.contains('done'))return;e.preventDefault();ib.innerHTML=CARDS[a.dataset.info]();info.showModal()});
 $('#infoClose').onclick=()=>info.close();
 info.addEventListener('click',e=>{if(e.target===info||e.target.closest('a[href^="#"]'))info.close()});}
@@ -513,7 +477,7 @@ $('#cd').innerHTML=ms?[[d,d==1?'dia':'dias'],[h,h==1?'hora':'horas'],[m,m==1?'mi
 
 /* RSVP + presentes: backend no Google Apps Script (planilha Google) */
 const ONLINE=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(APPS_SCRIPT_URL);
-const ZAP='pelo WhatsApp da Laura, (19) 99920-5287, ou do Rafael, (16) 99634-8884';
+const ZAP='pelo WhatsApp: '+ZAPS.map(z=>`${z.nome}, ${z.exibir}`).join(', ou ');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const cliente=(()=>{let id=store.get('convidado-id',null);if(!id){id=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));store.set('convidado-id',id)}return id})();
 const apiGet=async params=>{const q=new URLSearchParams({...params,_:Date.now()}).toString();const r=await fetch(APPS_SCRIPT_URL+'?'+q,{cache:'no-store'});const j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');return j};
