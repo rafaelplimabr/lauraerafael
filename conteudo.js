@@ -100,8 +100,10 @@ window.SITE = {
     /* Opções do campo "Restrição alimentar" (a primeira é a padrão) */
     restricoes: ["Nenhuma", "Vegetariana", "Vegana", "Sem glúten", "Sem lactose", "Alergia (descrever abaixo)"],
     /* Máximo de acompanhantes por convite. Se aumentar, mude também
-       MAX_ACOMPANHANTES no Code.gs do Apps Script. */
-    max_acompanhantes: 3,
+       MAX_ACOMPANHANTES no Code.gs do Apps Script.
+       Campo "Vai levar criança?": a primeira opção é a padrão. */
+    max_acompanhantes: 1,
+    criancas: ["Não", "Sim"],
     nota: "Ao enviar, sua resposta fica visível apenas para os noivos.",
   },
 
