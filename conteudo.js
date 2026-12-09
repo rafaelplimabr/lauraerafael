@@ -42,12 +42,12 @@ window.SITE = {
     galeria_data: "10 de outubro de 2026",
     /* grande: true deixa a foto maior (use em uma só) */
     galeria: [
-      { foto: "pedido",      legenda: "O último passo virou pedido", grande: true },
+      { foto: "pedido",      legenda: "Omakase is finally over", grande: true },
       { foto: "abraco-fuji", legenda: "O abraço depois do sim" },
       { foto: "anel",        legenda: "Noivos!" },
       { foto: "selfie",      legenda: "Fim de tarde com o Fuji" },
       { foto: "fuji",        legenda: "A vista do Fuji" },
-      { foto: "kochia",      legenda: "Entre as kochias vermelhas" },
+      { foto: "kochia",      legenda: "" },
     ],
   },
 
@@ -59,8 +59,8 @@ window.SITE = {
       { hora: "14h",   titulo: "Welcome drinks", texto: "Chegue com calma e tome algo gelado antes da cerimônia." },
       { hora: "14h30", titulo: "Cerimônia",      texto: "Ao ar livre, nos jardins da fazenda." },
       { hora: "16h",   titulo: "Coquetel",       texto: "Brinde entre as palmeiras, com o sol da tarde." },
-      { hora: "18h",   titulo: "Jantar",         texto: "Servido no deck." },
-      { hora: "até 1h", titulo: "Festa",         texto: "Depois do jantar, pista aberta até 1h da manhã. Traga disposição." },
+      { hora: "18h",   titulo: "Jantar",         texto: "Servido no jardim principal, com opção de lugar coberto se estiver muito frio." },
+      { hora: "até 1h", titulo: "Festa",         texto: "Depois do jantar, pista aberta até 1h da manhã." },
     ],
     local_nome: "Fazenda das Cabras",
     local_endereco: "Distrito de Joaquim Egídio, Campinas (SP)",
@@ -96,7 +96,7 @@ window.SITE = {
   /* ===== CONFIRMAÇÃO DE PRESENÇA ===== */
   rsvp: {
     titulo: "Confirme sua presença",
-    subtitulo: "Pedimos que confirme até <b>3 de maio de 2027</b>. Você pode voltar aqui e alterar sua resposta quando quiser.",
+    subtitulo: "Pedimos que confirme até <b>3 de maio de 2027</b>.",
     /* Opções do campo "Restrição alimentar" (a primeira é a padrão) */
     restricoes: ["Nenhuma", "Vegetariana", "Vegana", "Sem glúten", "Sem lactose", "Alergia (descrever abaixo)"],
     /* Máximo de acompanhantes por convite. Se aumentar, mude também
@@ -113,7 +113,7 @@ window.SITE = {
       { titulo: "De avião", itens: [
         "<b>Viracopos (VCP)</b>, em Campinas: cerca de 40 km, uns 45 minutos de carro.",
         "Viracopos tem voos diretos de várias capitais, como Goiânia: é o caminho mais fácil para quem vem do Centro-Oeste.",
-        "<b>Guarulhos (GRU)</b> ou <b>Congonhas (CGH)</b>: cerca de 110 km, de 1h30 a 2h, conforme o trânsito. Para quem vem do exterior, Guarulhos é a melhor opção.",
+        "<b>Guarulhos (GRU)</b> ou <b>Congonhas (CGH)</b>: cerca de 110 km, de 1h30 a 2h, conforme o trânsito.",
       ]},
       { titulo: "De carro", itens: [
         "De São Paulo, pela Rodovia dos Bandeirantes ou Anhanguera até Campinas, depois sentido Sousas e Joaquim Egídio.",
@@ -130,9 +130,9 @@ window.SITE = {
   /* ===== LISTA DE PRESENTES ===== */
   presentes: {
     titulo: "Lista de presentes",
-    subtitulo: "Sua presença é o nosso maior presente. Se quiser nos presentear, montamos cotas da nossa lua de mel em Okinawa, no Japão, e de coisinhas para a casa nova. O valor vai por Pix, e você pode marcar o presente para que ele não se repita.",
+    subtitulo: "Sua presença é o nosso maior presente. Se quiser nos presentear, montamos cotas da nossa lua de mel em Okinawa, no Japão, e de coisas legais para a casa nova. O valor vai por Pix, e você pode marcar o presente para que ele não se repita.",
     pix: "laurafaellima@gmail.com",
-    nota_fotos: "Fotos das lojas e dos fabricantes. As do Wikimedia Commons têm autoria e licença na própria foto.",
+    nota_fotos: "",
     /* id: identificador único, sem espaços nem acentos. NÃO mude o id de um
            presente que alguém já marcou (a marcação na planilha usa o id).
        valor: em reais, só o número. 0 = valor livre (pode ser dado várias vezes).

@@ -17,13 +17,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Caveat:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Covered+By+Your+Grace&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&text=%26&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: warm, personal, a little playful, like the couple's hand-drawn stationery
    IDEA the save the date card itself: cream paper, brown ink line drawings, a wavy blue ric-rac edge, the chocolate heart with the LR monogram
    PICTURE the animated save the date in its frame, then the cousin's drawings telling the story and a line drawing of the farmhouse and palms
    COLOUR cream paper #f7f0dd, chocolate ink #451f14, dusty blue #a0b9cf for edges, farmhouse red #b4564a as a soft wash
-   TYPE Pinyon Script for names and monogram, Caveat for headings and numbers, Nunito for text
+   TYPE Pinyon Script for names and monogram, Covered By Your Grace for headings and numbers (close to the save the date lettering), Nunito for text
    LAYOUT names and countdown left, the video card right; phone stacks names, video, countdown; bands alternate paper, blue wash and chocolate */
 :root{color-scheme:light dark;--bg:light-dark(#f7f0dd,#23130d);--panel:light-dark(#fffaf0,#2f1b13);--ink:light-dark(#451f14,#f3e8d0);--soft:light-dark(#6e4a3c,#cdb9a4);--blue:#a0b9cf;--wash:light-dark(#e6edf1,#1c2329);--red:light-dark(#b4564a,#d98273);--line:light-dark(#dccdb0,#4a3226);--btn:light-dark(#451f14,#f3e8d0);--btnInk:light-dark(#f7f0dd,#23130d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -32,7 +33,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
 img,video{max-width:100%;display:block}
 h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
-h2{font:700 clamp(38px,5.4vw,54px)/1.05 Caveat,cursive;text-align:center}
+h2{font:400 clamp(38px,5.4vw,54px)/1.05 'Covered By Your Grace',cursive;text-align:center}
 h3{font:700 19px/1.3 Nunito,sans-serif}
 a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto}
@@ -50,15 +51,15 @@ nav a:hover,nav a:focus-visible{border-color:var(--blue);outline:none}
 nav .mono{font:400 30px/1 "Pinyon Script",cursive;margin-right:auto;padding:4px 8px 4px 0;border:0}
 @media(max-width:760px){nav .mono{display:none}}
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center;max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(40px,5vw,72px)}
-.hero .pre{font:700 clamp(26px,3vw,32px)/1 Caveat,cursive;color:var(--red)}
+.hero .pre{font:400 clamp(26px,3vw,32px)/1 'Covered By Your Grace',cursive;color:var(--red)}
 .hero h1{font:400 clamp(64px,10vw,124px)/.95 "Pinyon Script",cursive;margin:10px 0 18px}
 .hero h1 span{display:block;font-size:.8em;line-height:1.1;margin:.05em 0 .05em .9em;color:var(--soft)}
-.date{font:700 clamp(36px,4.6vw,50px)/1 Caveat,cursive;letter-spacing:.04em}
+.date{font:400 clamp(36px,4.6vw,50px)/1 'Covered By Your Grace',cursive;letter-spacing:.04em}
 .place{margin:8px 0 26px;color:var(--soft);font-size:18px}
 .place b{color:var(--ink)}
 .cd{display:flex;gap:clamp(18px,3vw,36px);flex-wrap:wrap;margin-bottom:26px}
 .cd div{min-width:64px}
-.cd b{display:block;font:700 clamp(44px,5vw,58px)/1 Caveat,cursive;color:var(--red);font-variant-numeric:tabular-nums}
+.cd b{display:block;font:400 clamp(44px,5vw,58px)/1 'Covered By Your Grace',cursive;color:var(--red);font-variant-numeric:tabular-nums}
 .cd small{font-size:15px;color:var(--soft)}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .vid{justify-self:center;width:min(100%,380px);position:relative}
@@ -77,21 +78,21 @@ nav .mono{font:400 30px/1 "Pinyon Script",cursive;margin-right:auto;padding:4px 
 .be-back{position:absolute;inset:0;background:#8faac2;border-radius:6px}
 .be-card{position:absolute;left:6%;right:6%;top:5%;height:90%;background:#fffaf0;border-radius:4px;z-index:2;display:flex;flex-direction:column;align-items:center;padding-top:7%;color:#451f14;transition:transform .7s ease}
 .be-card .bn{font:400 clamp(26px,3.6cqw,44px)/1 "Pinyon Script",cursive}
-.be-card .bd{font:700 clamp(18px,2cqw,24px)/1 Caveat,cursive;margin-top:6px}
+.be-card .bd{font:400 clamp(18px,2cqw,24px)/1 'Covered By Your Grace',cursive;margin-top:6px}
 .be-front{position:absolute;inset:0;width:100%;height:100%;z-index:4}
 .be-flap{position:absolute;left:0;top:0;width:100%;height:58%;z-index:5;transform-origin:50% 0;transition:transform .6s ease,z-index 0s}
 .be-seal{position:absolute;left:50%;top:58%;width:17%;transform:translate(-50%,-50%);z-index:6;transition:transform .35s ease,opacity .35s;animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
-.be-hint{position:absolute;left:0;right:0;top:100%;margin:22px 0 0;text-align:center;font:700 clamp(22px,2.4cqw,28px)/1.2 Caveat,cursive;color:var(--ink)}
+.be-hint{position:absolute;left:0;right:0;top:100%;margin:22px 0 0;text-align:center;font:400 clamp(22px,2.4cqw,28px)/1.2 'Covered By Your Grace',cursive;color:var(--ink)}
 .opening .be-seal{animation:none;opacity:0;transform:translate(-50%,-50%) scale(1.8)}
 .opening .be-flap{transform:rotateX(180deg);z-index:1;transition:transform .6s ease .25s,z-index 0s .55s}
 .opening .be-card{transform:translateY(-62%);transition:transform .7s ease .8s}
 .opening .be-hint{opacity:0;transition:opacity .3s}
 .opening .bigenv{opacity:0;transform:translate(-50%,-38%) scale(.9);transition:opacity .5s ease 1.45s,transform .6s ease 1.35s}
 #info .il{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:14px 0;align-items:baseline}
-#info .il time{font:700 28px/1 Caveat,cursive;color:var(--red);white-space:nowrap}
+#info .il time{font:400 28px/1 'Covered By Your Grace',cursive;color:var(--red);white-space:nowrap}
 #info p{margin:8px 0}
-#info .k{font:700 22px/1 Caveat,cursive;color:var(--red);margin-top:14px}
+#info .k{font:400 22px/1 'Covered By Your Grace',cursive;color:var(--red);margin-top:14px}
 @media(prefers-reduced-motion:reduce){.pc,.bigenv,.be-flap,.be-card,.be-seal,.be-hint{transition:none!important;animation:none!important}}
 a.pc:hover,a.pc:focus-visible{transform:rotate(0deg) translateY(-6px);z-index:9;outline:none}
 a.pc:focus-visible{filter:drop-shadow(0 0 0 #a0b9cf) drop-shadow(0 0 4px #3d6b84)}
@@ -99,22 +100,22 @@ a.pc:focus-visible{filter:drop-shadow(0 0 0 #a0b9cf) drop-shadow(0 0 4px #3d6b84
 .bdg{z-index:4}
 .arch{z-index:3;height:94%;background:#fffaf0;border-radius:50% 50% 8px 8px/30% 30% 8px 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 4% 6%}
 .arch::before{content:"";position:absolute;inset:2.2cqw;border:2px solid #a0b9cf;border-radius:inherit;pointer-events:none}
-.arch .pre{font:700 2.4cqw/1 Caveat,cursive;color:#b4564a}
+.arch .pre{font:400 2.4cqw/1 'Covered By Your Grace',cursive;color:#b4564a}
 .arch h1{font:400 6.4cqw/.95 "Pinyon Script",cursive;margin:1.2cqw 0 1.4cqw}
 .arch h1 span{display:block;font-size:.8em;color:#6e4a3c}
-.amp{font:700 .62em/1 Caveat,cursive;font-style:normal;color:var(--red);vertical-align:.12em;margin-right:.08em}
-.arch .date{font:700 3.3cqw/1 Caveat,cursive;letter-spacing:.04em}
+.amp{font:700 .62em/1 Kalam,cursive;font-style:normal;color:var(--red);vertical-align:.12em;margin-right:.08em}
+.arch .date{font:400 3.3cqw/1 'Covered By Your Grace',cursive;letter-spacing:.04em}
 .arch .place{margin:1cqw 0 1.6cqw;color:#6e4a3c;font-size:max(13px,1.3cqw);line-height:1.45}
 .arch .place b{color:#451f14}
 .arch .cd{display:flex;gap:2.6cqw;justify-content:center;margin:0}
 .arch .cd div{min-width:0}
-.arch .cd b{display:block;font:700 4cqw/1 Caveat,cursive;color:#b4564a;font-variant-numeric:tabular-nums}
+.arch .cd b{display:block;font:400 4cqw/1 'Covered By Your Grace',cursive;color:#b4564a;font-variant-numeric:tabular-nums}
 .arch .cd small{font-size:max(12px,1.1cqw);color:#6e4a3c}
 .vidc video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#f7f0dd;border-radius:4px}
 .snd{position:absolute;right:8%;bottom:4%;min-height:36px;padding:6px 12px;border:0;border-radius:20px;background:#451f14e6;color:#f7f0dd;font:700 13px Nunito,sans-serif;cursor:pointer}
 .pol,.strip{background:#fffaf0;padding:.9cqw}
 .pol img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 72%}
-.pol span{display:block;text-align:center;font:700 max(16px,2cqw)/1.2 Caveat,cursive;padding:.8cqw 0 .3cqw}
+.pol span{display:block;text-align:center;font:400 max(16px,2cqw)/1.2 'Covered By Your Grace',cursive;padding:.8cqw 0 .3cqw}
 .strip{display:flex;flex-direction:column;gap:.6cqw;padding:.7cqw .7cqw 2.4cqw}
 .strip img{width:100%;aspect-ratio:1;object-fit:cover}
 @media(max-width:760px){.collage.closed{height:560px;overflow:hidden}.bigenv{top:250px;width:88%}.be-card .bn{font-size:36px}.post{order:6}
@@ -141,31 +142,32 @@ a.pc:focus-visible{filter:drop-shadow(0 0 0 #a0b9cf) drop-shadow(0 0 4px #3d6b84
 .tm.fim .ic{background:var(--ink)}.tm.fim .ic svg g{stroke:var(--bg)}
 .tm .card{grid-row:1;padding:18px 22px}
 .tm.l .card{grid-column:1;text-align:right}.tm.r .card{grid-column:3}
-.tm .dt{font:700 27px/1 Caveat,cursive;color:var(--red)}
+.tm .dt{font:400 27px/1 'Covered By Your Grace',cursive;color:var(--red)}
 .tm h3{margin:6px 0 4px}
 .tm .lc{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:14px;font-weight:700;color:var(--soft)}.tm .lc svg{width:11px;height:13px;flex:none}
 .tm.l .lc{flex-direction:row-reverse}
 .tm p{margin:0;color:var(--soft);font-size:16px}
-.tm .falta{display:inline-block;margin-top:8px;font:700 21px/1 Caveat,cursive;color:var(--ink)}
+.tm .falta{display:inline-block;margin-top:8px;font:400 21px/1 'Covered By Your Grace',cursive;color:var(--ink)}
 .tg{display:flex;justify-content:center;padding:16px 0}
-.tg span{position:relative;z-index:1;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:5px 14px 6px;font:700 21px/1 Caveat,cursive;color:var(--soft)}
+.tg span{position:relative;z-index:1;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:5px 14px 6px;font:400 21px/1 'Covered By Your Grace',cursive;color:var(--soft)}
 @media(max-width:700px){.tl::before{left:29px;transform:none}.tm{grid-template-columns:60px minmax(0,1fr);gap:12px}.tm .ic{grid-column:1}.tm.l .card,.tm.r .card{grid-column:2;text-align:left}.tm.l .lc{flex-direction:row}.tg{justify-content:flex-start;padding-left:72px}}
-.galt{font:700 clamp(32px,4.4vw,44px)/1.05 Caveat,cursive;text-align:center;margin:72px 0 28px}
+.galt{font:400 clamp(32px,4.4vw,44px)/1.05 'Covered By Your Grace',cursive;text-align:center;margin:72px 0 28px}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1040px;margin:0 auto}
 .ph{margin:0;background:#fffaf0;color:#451f14;padding:10px 10px 6px;border:1px solid #e3d6bc;box-shadow:0 14px 30px -22px #451f1480;display:flex;flex-direction:column}
 .ph:nth-child(2n){transform:rotate(1.2deg)}.ph:nth-child(3n){transform:rotate(-1deg)}
 .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .ph.big{grid-column:span 2;grid-row:span 2}
 .ph.big img{flex:1;aspect-ratio:auto;min-height:0;object-position:50% 72%}
-.ph figcaption{font:700 22px/1.2 Caveat,cursive;text-align:center;padding:8px 4px 4px}
+.note:empty{display:none}
+.ph figcaption{font:400 22px/1.2 'Covered By Your Grace',cursive;text-align:center;padding:8px 4px 4px}
 @media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ph.big{grid-row:auto}.ph.big img{aspect-ratio:4/5;flex:none}.ph figcaption{font-size:19px}}
 .sched{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .ev{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 26px;padding:18px 0;border-top:1px solid var(--line)}
 .ev:last-child{border-bottom:1px solid var(--line)}
-.ev time{font:700 clamp(40px,4.6vw,52px)/1 Caveat,cursive;white-space:nowrap;min-width:2.6em;grid-row:span 2;color:var(--blue)}
+.ev time{font:400 clamp(40px,4.6vw,52px)/1 'Covered By Your Grace',cursive;white-space:nowrap;min-width:2.6em;grid-row:span 2;color:var(--blue)}
 .ev p{margin:0;color:var(--soft)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px}
-.card .k{font:700 24px/1 Caveat,cursive;color:var(--red);margin:18px 0 4px}
+.card .k{font:400 24px/1 'Covered By Your Grace',cursive;color:var(--red);margin:18px 0 4px}
 .card p{margin:0}
 .card ul{margin:0;padding-left:18px}.card li{margin-bottom:8px}
 @media(max-width:820px){.sched{grid-template-columns:minmax(0,1fr)}}
@@ -174,7 +176,7 @@ a.pc:focus-visible{filter:drop-shadow(0 0 0 #a0b9cf) drop-shadow(0 0 4px #3d6b84
 .farm p{margin:0 0 14px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:22px 0}
 .facts div{border-top:2px solid var(--blue);padding-top:8px;font-size:15px;color:var(--soft)}
-.facts b{display:block;font:700 34px/1 Caveat,cursive;color:var(--ink)}
+.facts b{display:block;font:400 34px/1 'Covered By Your Grace',cursive;color:var(--ink)}
 @media(max-width:820px){.farm{grid-template-columns:minmax(0,1fr)}}
 .form{max-width:640px;margin:0 auto;padding:clamp(18px,4vw,32px)}
 .fld{margin-bottom:18px}
@@ -197,15 +199,15 @@ dialog .msg.ok{color:var(--blue)}
 .adm[hidden],#admData[hidden]{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .admbar{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:12px 0 4px}.admbar input{flex:1 1 220px}
-.adm h4{font:700 26px/1 Caveat,cursive;margin:22px 0 8px}
+.adm h4{font:400 26px/1 'Covered By Your Grace',cursive;margin:22px 0 8px}
 .tally{display:flex;flex-wrap:wrap;gap:10px 28px;margin:10px 0 14px;font-weight:700}
-.tally b{font:700 36px/1 Caveat,cursive;color:var(--red);margin-right:6px}
+.tally b{font:400 36px/1 'Covered By Your Grace',cursive;color:var(--red);margin-right:6px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--soft)}
 .trav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.trav h3{font:700 30px/1 Caveat,cursive;margin-bottom:10px}
+.trav h3{font:400 30px/1 'Covered By Your Grace',cursive;margin-bottom:10px}
 @media(max-width:900px){.trav{grid-template-columns:minmax(0,1fr)}}
 .gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:860px){.gifts{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -219,7 +221,8 @@ th{font-size:14px;color:var(--soft)}
 .gift .lk{white-space:nowrap;font-weight:700;color:var(--ink);text-underline-offset:2px}
 .gift .gb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .gift .gb p{margin:0;color:var(--soft);font-size:15px;flex:1}
-.gift .pr{font:700 34px/1 Caveat,cursive;white-space:nowrap}
+.gift .pr .cur{font:700 .5em Nunito,sans-serif;margin-right:.1em}
+.gift .pr{font:400 34px/1 'Covered By Your Grace',cursive;white-space:nowrap}
 .gift .btn{margin-top:8px;width:100%}
 .gift.taken{opacity:.7}
 .gift .tag{font-weight:700;font-size:14px;color:var(--red)}
@@ -229,7 +232,7 @@ details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font:700 18px/1.35 Nunito,sans-serif;position:relative}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:10px;font:700 34px/1 Caveat,cursive;color:var(--blue)}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font:400 34px/1 'Covered By Your Grace',cursive;color:var(--blue)}
 details[open] summary::after{content:"−"}
 summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 details p{margin:0 0 18px;color:var(--soft)}
@@ -239,7 +242,7 @@ footer p{margin:6px 0;color:var(--soft)}
 .sample{font-size:13px;margin-top:20px}
 dialog{border:0;background:var(--panel);color:var(--ink);max-width:min(440px,calc(100vw - 32px));padding:28px;border-radius:8px}
 dialog::backdrop{background:#23130dcc}
-dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
+dialog h3{font:400 36px/1 'Covered By Your Grace',cursive;margin-bottom:6px}
 .pix{display:flex;gap:8px;margin:14px 0;align-items:stretch;flex-wrap:wrap}
 .pix code{flex:1 1 200px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 12px;font:15px Nunito,sans-serif;overflow-wrap:anywhere}
 .dlg-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
@@ -257,11 +260,11 @@ dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
 <header class="collage" id="topo">
 <a class="pc post" href="#fazenda" data-info="local" style="--x:1.5%;--y:6%;--w:27%;--r:-6deg" aria-label="O local: Fazenda das Cabras">
 <svg viewBox="0 0 300 200" aria-hidden="true"><rect x="2" y="2" width="296" height="196" rx="4" fill="#fffaf0" stroke="#e3d6bc"/>
-<rect x="226" y="14" width="58" height="68" fill="#f7e3dc" stroke="#a0b9cf" stroke-width="2" stroke-dasharray="3 3"/><text x="255" y="44" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="20" fill="#b4564a">03.07</text><text x="255" y="66" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="16" fill="#b4564a">2027</text>
+<rect x="226" y="14" width="58" height="68" fill="#f7e3dc" stroke="#a0b9cf" stroke-width="2" stroke-dasharray="3 3"/><text x="255" y="44" text-anchor="middle" font-family="Covered By Your Grace, cursive" font-weight="400" font-size="20" fill="#b4564a">03.07</text><text x="255" y="66" text-anchor="middle" font-family="Covered By Your Grace, cursive" font-weight="400" font-size="16" fill="#b4564a">2027</text>
 <g fill="none" stroke="#451f14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 150H210"/><rect x="62" y="104" width="100" height="46" fill="#b4564a" fill-opacity=".35"/><path d="M54 106 76 88H148L170 106Z" fill="#8a4a35" fill-opacity=".28"/><rect x="74" y="114" width="10" height="16" fill="#fffaf0"/><rect x="140" y="114" width="10" height="16" fill="#fffaf0"/><rect x="106" y="120" width="12" height="30" fill="#6d8f6a" fill-opacity=".6"/>
 <path d="M36 150C37 110 38 80 40 50M190 150C189 112 190 84 192 60"/><path d="M40 50Q26 40 14 50M40 50Q30 30 22 30M40 50Q48 32 60 34M40 50Q56 44 64 54M40 50Q42 38 38 26M192 60Q178 52 168 60M192 60Q184 42 176 42M192 60Q200 44 212 46M192 60Q206 56 214 64"/></g>
 <path d="M226 96V186" stroke="#e3d6bc" stroke-width="1.5"/>
-<text x="78" y="46" font-family="Caveat, cursive" font-weight="700" font-size="28" fill="#451f14">O local</text>
+<text x="78" y="46" font-family="Covered By Your Grace, cursive" font-weight="400" font-size="28" fill="#451f14">O local</text>
 <text x="20" y="178" font-family="Nunito, sans-serif" font-weight="700" font-size="13" fill="#451f14">Fazenda das Cabras</text>
 <text x="236" y="120" font-family="Nunito, sans-serif" font-size="11" fill="#6e4a3c">Joaquim</text><text x="236" y="136" font-family="Nunito, sans-serif" font-size="11" fill="#6e4a3c">Egídio,</text><text x="236" y="152" font-family="Nunito, sans-serif" font-size="11" fill="#6e4a3c">Campinas</text>
 <text x="236" y="180" font-family="Nunito, sans-serif" font-weight="700" font-size="11" fill="#451f14">clique aqui</text></svg></a>
@@ -292,12 +295,12 @@ dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
 <a class="pc strip" href="#historia" style="--x:88.5%;--y:7%;--w:9.5%;--r:5deg" aria-label="Fotos do pedido"><img src="img/selfie.jpg" alt=""><img src="img/anel.jpg" alt=""><img src="img/kochia.jpg" alt=""></a>
 <a class="pc tag" href="#rsvp" style="--x:60%;--y:69%;--w:18%;--r:7deg" aria-label="Confirme sua presença">
 <svg viewBox="0 0 230 140" aria-hidden="true"><path d="M8 40C-6 20 4 4 22 10" fill="none" stroke="#451f14" stroke-width="2"/><path d="M42 8H214a10 10 0 0 1 10 10V122a10 10 0 0 1-10 10H42L10 70Z" fill="#e8b4ae"/><circle cx="34" cy="70" r="7" fill="none" stroke="#451f14" stroke-width="2"/>
-<text x="132" y="62" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="40" fill="#451f14">Confirme</text><text x="132" y="94" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="26" fill="#451f14">sua presença</text>
+<text x="132" y="62" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="40" fill="#451f14">Confirme</text><text x="132" y="94" text-anchor="middle" font-family="Covered By Your Grace, cursive" font-weight="400" font-size="26" fill="#451f14">sua presença</text>
 <text x="132" y="118" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="12" fill="#451f14">clique aqui</text></svg></a>
 <a class="pc tkt" href="#presentes" style="--x:79%;--y:67%;--w:19%;--r:-4deg" aria-label="Lista de presentes">
 <svg viewBox="0 0 260 120" aria-hidden="true"><path d="M6 6H254V48a12 12 0 0 0 0 24V114H6V72a12 12 0 0 0 0-24Z" fill="#fffaf0" stroke="#451f14" stroke-width="2"/><path d="M190 10V110" stroke="#451f14" stroke-width="2" stroke-dasharray="4 5"/>
-<text x="98" y="52" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="28" fill="#451f14">Lista de presentes</text><text x="98" y="78" text-anchor="middle" font-family="Nunito, sans-serif" font-size="12" fill="#6e4a3c">lua de mel em Okinawa</text><text x="98" y="98" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="12" fill="#451f14">clique aqui</text>
-<text transform="translate(224 60) rotate(-90)" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="22" fill="#b4564a">Nº 0307</text></svg></a>
+<text x="98" y="52" text-anchor="middle" font-family="Covered By Your Grace, cursive" font-weight="400" font-size="28" fill="#451f14">Lista de presentes</text><text x="98" y="78" text-anchor="middle" font-family="Nunito, sans-serif" font-size="12" fill="#6e4a3c">lua de mel em Okinawa</text><text x="98" y="98" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="12" fill="#451f14">clique aqui</text>
+<text transform="translate(224 60) rotate(-90)" text-anchor="middle" font-family="Covered By Your Grace, cursive" font-weight="400" font-size="22" fill="#b4564a">Nº 0307</text></svg></a>
 </header>
 <div class="rr"></div>
 
@@ -330,7 +333,7 @@ dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
 </div></section>
 
 <section class="band wash" id="fazenda"><div class="wrap farm">
-<div aria-hidden="true"><svg id="farmart" viewBox="0 0 600 380"></svg></div>
+<div aria-hidden="true"><svg id="farmart" viewBox="2 -56 630 426"></svg></div>
 <div>
 <h2 style="text-align:left" data-c="fazenda.titulo"></h2>
 <div id="fzTxt" style="margin-top:16px"></div>
@@ -352,7 +355,6 @@ dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
 <div class="fld"><label for="dieta">Restrição alimentar</label><select id="dieta"></select></div>
 </div>
 <div class="fld" id="nomesBox" hidden><label for="nomes">Nome dos acompanhantes</label><input type="text" id="nomes" placeholder="Separe os nomes por vírgula"></div>
-<div class="fld"><label for="musica">Uma música que não pode faltar na pista</label><input type="text" id="musica"></div>
 </div>
 <div class="fld"><label for="recado">Recado para os noivos</label><textarea id="recado"></textarea></div>
 <div class="hp" aria-hidden="true"><label for="site">Deixe este campo vazio</label><input type="text" id="site" tabindex="-1" autocomplete="off"></div>
@@ -396,7 +398,7 @@ dialog h3{font:700 36px/1 Caveat,cursive;margin-bottom:6px}
 
 <footer>
 <svg viewBox="0 0 200 184" aria-hidden="true"><g class="beat"><path d="M100 176C40 132 6 98 6 58 6 26 30 6 58 6c18 0 32 9 42 24C110 15 124 6 142 6c28 0 52 20 52 52 0 40-34 74-94 118Z" fill="#451f14"/><text x="100" y="112" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="78" fill="#f3e8d0">L R</text></g></svg>
-<p style="font:700 30px/1 Caveat,cursive;color:var(--ink)">03 . 07 . 2027</p>
+<p style="font:400 30px/1 'Covered By Your Grace',cursive;color:var(--ink)">03 . 07 . 2027</p>
 <p>Fazenda das Cabras · Joaquim Egídio, Campinas (SP)</p>
 <p>Dúvidas? Fale com a gente no WhatsApp:<br><span id="zapLinks"></span></p>
 <p class="sample" data-c="aviso_exemplos"></p>
@@ -455,7 +457,7 @@ const p=[];if(y)p.push(y+(y>1?' anos':' ano'));if(m)p.push(m+(m>1?' meses':' mê
 const M=SITE.historia?.marcos||[],hoje=new Date();
 $('#story').innerHTML=M.map((m,i)=>{const x=dd(m.data),dias=Math.ceil((new Date(x.y,x.m-1,x.d)-hoje)/864e5);
 return (i?`<li class="tg" aria-hidden="true"><span>${gap(M[i-1].data,m.data)}</span></li>`:'')+`<li class="tm ${i%2?'r':'l'}${i==M.length-1?' fim':''}"><div class="ic" aria-hidden="true"><svg viewBox="-26 -26 52 52"><g fill="none" stroke="#451f14" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${TI[m.icone]||TI.coracao}</g></svg></div><div class="card"><time class="dt" datetime="${esc(m.data)}">${fmt(m.data)}</time>${m.local?`<div class="lc"><svg viewBox="-12 -14 24 28" aria-hidden="true"><path d="M0 12C-6 4-9-1-9-5a9 9 0 0 1 18 0c0 4-3 9-9 17z" fill="none" stroke="currentColor" stroke-width="2"/><circle cy="-5" r="3" fill="currentColor"/></svg>${m.local}</div>`:''}<h3>${m.titulo}</h3>${m.texto?`<p>${m.texto}</p>`:''}${dias>0&&i==M.length-1?`<span class="falta">faltam ${dias} ${dias>1?'dias':'dia'}</span>`:''}</div></li>`}).join('')}
-$('#gal').innerHTML=PHOTOS.map(p=>`<figure class="ph${p.big?' big':''}"><img src="img/${p.f}.jpg" alt="${p.c}" loading="lazy"><figcaption>${p.c}</figcaption></figure>`).join('');
+$('#gal').innerHTML=PHOTOS.map(p=>`<figure class="ph${p.big?' big':''}"><img src="img/${p.f}.jpg" alt="${p.c||'Laura e Rafael'}" loading="lazy">${p.c?`<figcaption>${p.c}</figcaption>`:''}</figure>`).join('');
 $('#evs').innerHTML=EVS.map(e=>`<div class="ev"><time>${e.h}</time><h3>${e.t}</h3><p>${e.d}</p></div>`).join('');
 $('#faq').innerHTML=FAQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
@@ -515,16 +517,15 @@ const apiPost=async body=>{const r=await fetch(APPS_SCRIPT_URL,{method:'POST',he
 const f=$('#f'),msg=$('#msg');
 const syncForm=()=>{const sim=$('#vem-sim').checked;$('#extra').hidden=!sim;$('#nomesBox').hidden=!sim||$('#acomp').value==='0'};
 f.addEventListener('change',syncForm);syncForm();
-const read=()=>({nome:$('#nome').value.trim(),vem:$('#vem-sim').checked?'sim':'nao',acomp:+$('#acomp').value,nomes:$('#nomes').value.trim(),dieta:$('#dieta').value,musica:$('#musica').value.trim(),recado:$('#recado').value.trim()});
-const fill=r=>{$('#nome').value=r.nome||'';$('#vem-'+(r.vem==='nao'?'nao':'sim')).checked=true;$('#acomp').value=String(r.acomp||0);$('#nomes').value=r.nomes||'';$('#dieta').value=r.dieta||'Nenhuma';$('#musica').value=r.musica||'';$('#recado').value=r.recado||'';syncForm()};
+const read=()=>({nome:$('#nome').value.trim(),vem:$('#vem-sim').checked?'sim':'nao',acomp:+$('#acomp').value,nomes:$('#nomes').value.trim(),dieta:$('#dieta').value,recado:$('#recado').value.trim()});
+const fill=r=>{$('#nome').value=r.nome||'';$('#vem-'+(r.vem==='nao'?'nao':'sim')).checked=true;$('#acomp').value=String(r.acomp||0);$('#nomes').value=r.nomes||'';$('#dieta').value=r.dieta||'Nenhuma';$('#recado').value=r.recado||'';syncForm()};
 const say=(el,t,k)=>{el.textContent=t;el.className='msg '+(k||'')};
-if(!ONLINE)$('#fnote').textContent='As confirmações por aqui abrem em breve. Enquanto isso, mande sua resposta '+ZAP+'.';
 {const prev=store.get('rsvp',null);if(prev){fill(prev);$('#enviar').textContent='Atualizar resposta';say(msg,'Encontramos sua resposta neste aparelho. Altere o que quiser e envie de novo.','ok')}}
 f.addEventListener('submit',async e=>{e.preventDefault();const r=read();
 if(!r.nome){say(msg,'Por favor, preencha seu nome.','err');$('#nome').focus();return}
 if(!ONLINE){say(msg,'As confirmações por aqui ainda não abriram. Mande sua resposta '+ZAP+'.','err');return}
 const b=$('#enviar');b.disabled=true;say(msg,'Enviando…');
-try{await apiPost({tipo:'rsvp',cliente,site:$('#site').value,nome:r.nome,comparece:r.vem,acompanhantes:r.vem==='sim'?r.acomp:0,nomes_acompanhantes:r.vem==='sim'&&r.acomp?r.nomes:'',restricoes:r.vem==='sim'?r.dieta:'',musica:r.vem==='sim'?r.musica:'',mensagem:r.recado});
+try{await apiPost({tipo:'rsvp',cliente,site:$('#site').value,nome:r.nome,comparece:r.vem,acompanhantes:r.vem==='sim'?r.acomp:0,nomes_acompanhantes:r.vem==='sim'&&r.acomp?r.nomes:'',restricoes:r.vem==='sim'?r.dieta:'',mensagem:r.recado});
 store.set('rsvp',r);say(msg,r.vem==='sim'?'Resposta salva! Mal podemos esperar para celebrar com você.':'Resposta salva. Vamos sentir sua falta!','ok');b.textContent='Atualizar resposta'}
 catch(err){say(msg,'Não foi possível salvar agora. Tente de novo em instantes, ou mande sua resposta '+ZAP+'.','err')}
 b.disabled=false});
@@ -551,7 +552,7 @@ const badge=ic=>`<svg viewBox="-150 -48 300 96" preserveAspectRatio="xMidYMid sl
 let cur=null,taken=new Set(),mine=new Set(store.get('meus-presentes',[]));const dlg=$('#dlg'),dMsg=$('#dMsg');
 const saveMine=()=>store.set('meus-presentes',[...mine]);
 const drawGifts=()=>{$('#gifts').innerHTML=GIFTS.map(g=>{const by=g.v&&taken.has(g.id),me=by&&mine.has(g.id);
-return `<article class="gift${by?' taken':''}">${g.foto?`<div class="gph"><img src="img/${esc(g.foto)}.jpg" alt="${esc(g.t)}" loading="lazy">${g.cr?`<a class="cr" href="${esc(g.crl||'#')}" target="_blank" rel="noopener">${esc(g.cr)}</a>`:''}</div>`:badge(g.ic)}<div class="gb"><h3>${g.t}</h3><p>${g.d}${g.lk?` <a class="lk" href="${esc(g.lk)}" target="_blank" rel="noopener">Ver produto</a>`:''}</p><div class="pr">${brl(g.v)}</div>${by?`<div class="tag">${me?'Você presenteou este. Obrigado!':'Já presenteado'}</div>`:''}<button class="btn${by&&!me?' ghost':''}" data-g="${g.id}" type="button" ${by&&!me?'disabled':''}>${me?'Desmarcar':by?'Escolhido':'Presentear'}</button></div></article>`}).join('')};
+return `<article class="gift${by?' taken':''}">${g.foto?`<div class="gph"><img src="img/${esc(g.foto)}.jpg" alt="${esc(g.t)}" loading="lazy">${g.cr?`<a class="cr" href="${esc(g.crl||'#')}" target="_blank" rel="noopener">${esc(g.cr)}</a>`:''}</div>`:badge(g.ic)}<div class="gb"><h3>${g.t}</h3><p>${g.d}${g.lk?` <a class="lk" href="${esc(g.lk)}" target="_blank" rel="noopener">Ver produto</a>`:''}</p><div class="pr">${brl(g.v).replace('R$','<span class="cur">R$</span>')}</div>${by?`<div class="tag">${me?'Você presenteou este. Obrigado!':'Já presenteado'}</div>`:''}<button class="btn${by&&!me?' ghost':''}" data-g="${g.id}" type="button" ${by&&!me?'disabled':''}>${me?'Desmarcar':by?'Escolhido':'Presentear'}</button></div></article>`}).join('')};
 drawGifts();
 const loadGifts=async()=>{if(!ONLINE)return;try{const j=await apiGet({});taken=new Set(j.presentes||[]);for(const id of [...mine])if(!taken.has(id))mine.delete(id);saveMine();drawGifts()}catch(e){}};
 loadGifts();setInterval(()=>{if(!document.hidden)loadGifts()},60000);
