@@ -112,7 +112,7 @@ window.SITE = {
     blocos: [
       { titulo: "De avião", itens: [
         "<b>Viracopos (VCP)</b>, em Campinas: cerca de 40 km, uns 45 minutos de carro.",
-        "Viracopos tem voos diretos de várias capitais, como Goiânia e Cuiabá: é o caminho mais fácil para quem vem do Centro-Oeste.",
+        "Viracopos tem voos diretos de várias capitais, como Goiânia: é o caminho mais fácil para quem vem do Centro-Oeste.",
         "<b>Guarulhos (GRU)</b> ou <b>Congonhas (CGH)</b>: cerca de 110 km, de 1h30 a 2h, conforme o trânsito. Para quem vem do exterior, Guarulhos é a melhor opção.",
       ]},
       { titulo: "De carro", itens: [
