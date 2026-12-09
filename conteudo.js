@@ -22,6 +22,7 @@ window.SITE = {
   whatsapp: [
     { nome: "Laura",  numero: "5519999205287", exibir: "(19) 99920-5287" },
     { nome: "Rafael", numero: "5516996348884", exibir: "(16) 99634-8884" },
+    { nome: "Maiara, nossa assessora", numero: "5519995944808", exibir: "(19) 99594-4808" },
   ],
 
   /* ===== NOSSA HISTÓRIA ===== */
