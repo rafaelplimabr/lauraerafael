@@ -32,7 +32,7 @@ window.SITE = {
        é calculado sozinho. texto pode ficar "" (vazio).
        icone: conhecer, jantar, coracao, anel, casamento */
     marcos: [
-      { data: "2025-04-26", icone: "conhecer",  titulo: "Nos conhecemos",      texto: "" },
+      { data: "2025-04-26", icone: "conhecer",  titulo: "Nos conhecemos",      texto: "Na career fair da École Centrale, onde a Laura estudou. O Rafael também estudou na França." },
       { data: "2025-05-17", icone: "jantar",    titulo: "O primeiro encontro", texto: "Um carbonara no Famiglia Mancini." },
       { data: "2025-06-14", icone: "coracao",   titulo: "Começamos a namorar", texto: "" },
       { data: "2026-10-10", icone: "anel",      titulo: "O pedido",            texto: "No Japão, de frente para o Monte Fuji, no meio do handshake de Operação Cupido. No último passo, em vez do final de sempre, o Rafael se ajoelhou com o anel. E ela disse sim!" },
