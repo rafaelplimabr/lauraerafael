@@ -18,10 +18,10 @@ const ABA_RSVP = 'RSVP';
 const ABA_PRESENTES = 'Presentes';
 
 const COLS_RSVP = ['Recebido em', 'Atualizado em', 'Nome', 'Comparece', 'Acompanhantes',
-  'Nomes dos acompanhantes', 'Restrições alimentares', 'Música', 'Mensagem', 'Cliente'];
+  'Nomes dos acompanhantes', 'Crianças', 'Restrições alimentares', 'Música', 'Mensagem', 'Cliente'];
 const COLS_PRESENTES = ['Data', 'ID do presente', 'Presente', 'Quem presenteou', 'Cliente'];
 
-const MAX_ACOMPANHANTES = 3;
+const MAX_ACOMPANHANTES = 1;
 
 /* ===== configuração ===== */
 
@@ -115,6 +115,7 @@ function salvarRsvp_(d) {
   const linha = [
     agora, agora, nome, vem, acomp,
     vem === 'sim' && acomp ? texto_(d.nomes_acompanhantes, 300) : '',
+    vem === 'sim' ? texto_(d.criancas, 20) : '',
     vem === 'sim' ? texto_(d.restricoes, 120) : '',
     vem === 'sim' ? texto_(d.musica, 200) : '',
     texto_(d.mensagem, 1500),
@@ -142,9 +143,10 @@ function listarRsvp_() {
       comparece: String(r[3]),
       acompanhantes: Number(r[4]) || 0,
       nomes_acompanhantes: String(r[5]),
-      restricoes: String(r[6]),
-      musica: String(r[7]),
-      mensagem: String(r[8])
+      criancas: String(r[6]),
+      restricoes: String(r[7]),
+      musica: String(r[8]),
+      mensagem: String(r[9])
     };
   });
 }
