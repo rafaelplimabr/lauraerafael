@@ -26,6 +26,7 @@ const ids = new Set();
   if (ids.has(g.id)) erros.push(`${onde}: id "${g.id}" repetido`);
   ids.add(g.id);
   if (!icones.includes(g.icone)) erros.push(`${onde}: ícone "${g.icone}" não existe. Opções: ${icones.join(', ')}`);
+  if (g.foto) foto(g.foto, onde);
   if (typeof g.valor !== 'number') erros.push(`${onde}: valor deve ser um número, sem aspas`);
 });
 (S.whatsapp || []).forEach((z, i) => { if (!/^\d{12,13}$/.test(z.numero || '')) erros.push(`whatsapp[${i + 1}]: numero deve ter só dígitos, com 55 e DDD`); });
