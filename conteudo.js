@@ -56,8 +56,8 @@ window.SITE = {
     titulo: "O grande dia",
     subtitulo: "Sábado, 3 de julho de 2027, na Fazenda das Cabras.",
     programacao: [
-      { hora: "14h30", titulo: "Welcome drinks", texto: "Chegue com calma e tome algo gelado antes da cerimônia." },
-      { hora: "15h",   titulo: "Cerimônia",      texto: "Ao ar livre, nos jardins da fazenda." },
+      { hora: "14h",   titulo: "Welcome drinks", texto: "Chegue com calma e tome algo gelado antes da cerimônia." },
+      { hora: "14h30", titulo: "Cerimônia",      texto: "Ao ar livre, nos jardins da fazenda." },
       { hora: "16h",   titulo: "Coquetel",       texto: "Brinde entre as palmeiras, com o sol da tarde." },
       { hora: "18h",   titulo: "Jantar",         texto: "Servido no deck, com opções vegetarianas." },
       { hora: "até 1h", titulo: "Festa",         texto: "Depois do jantar, pista aberta até 1h da manhã. Traga disposição." },
