@@ -15,7 +15,7 @@
 window.SITE = {
 
   /* Aviso pequeno no rodapé. Deixe "" (vazio) para esconder. */
-  aviso_exemplos: "Os horários de início do coquetel, do jantar e da festa, o prazo de confirmação, e os valores dos presentes são exemplos para substituir.",
+  aviso_exemplos: "O prazo de confirmação e os valores dos presentes são exemplos para substituir.",
 
   /* Contatos: aparecem no rodapé e nas mensagens de erro do RSVP.
      numero: só dígitos, com 55 e DDD. exibir: como aparece na tela. */
@@ -56,10 +56,11 @@ window.SITE = {
     titulo: "O grande dia",
     subtitulo: "Sábado, 3 de julho de 2027, na Fazenda das Cabras.",
     programacao: [
-      { hora: "14h30", titulo: "Cerimônia", texto: "Ao ar livre, nos jardins da fazenda. Chegue com 30 minutos de antecedência." },
-      { hora: "15h30", titulo: "Coquetel",  texto: "Brinde entre as palmeiras, com o sol da tarde." },
-      { hora: "17h30", titulo: "Jantar",    texto: "Servido no deck enquanto o sol se põe, com opções vegetarianas." },
-      { hora: "19h30", titulo: "Festa",     texto: "Pista aberta até 1h da manhã. Traga disposição." },
+      { hora: "14h30", titulo: "Welcome drinks", texto: "Chegue com calma e tome algo gelado antes da cerimônia." },
+      { hora: "15h",   titulo: "Cerimônia",      texto: "Ao ar livre, nos jardins da fazenda." },
+      { hora: "16h",   titulo: "Coquetel",       texto: "Brinde entre as palmeiras, com o sol da tarde." },
+      { hora: "18h",   titulo: "Jantar",         texto: "Servido no deck, com opções vegetarianas." },
+      { hora: "até 1h", titulo: "Festa",         texto: "Depois do jantar, pista aberta até 1h da manhã. Traga disposição." },
     ],
     local_nome: "Fazenda das Cabras",
     local_endereco: "Distrito de Joaquim Egídio, Campinas (SP)",
