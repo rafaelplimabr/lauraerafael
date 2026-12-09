@@ -27,12 +27,16 @@ window.SITE = {
   /* ===== NOSSA HISTÓRIA ===== */
   historia: {
     titulo: "Nossa história",
-    subtitulo: "O pedido aconteceu no meio do handshake de Operação Cupido, aquele do filme.",
-    passos: [
-      { foto: "oi",     passo: "Passo 1",      titulo: "O aperto de mão",   texto: "Em 10 de outubro de 2026, no Japão, de frente para o Monte Fuji, começamos o handshake de Operação Cupido." },
-      { foto: "maos",   passo: "Passo 2",      titulo: "Palmas e estalos",  texto: "Passo a passo, do jeitinho do filme. A Laura não desconfiava de nada." },
-      { foto: "danca",  passo: "Passo 3",      titulo: "Quase lá",          texto: "A coreografia seguia normal, com o Fuji de testemunha." },
-      { foto: "abraco", passo: "Último passo", titulo: "A surpresa",        texto: "No último passo, em vez do final de sempre, o Rafael se ajoelhou com o anel. E ela disse sim!" },
+    subtitulo: "Do dia em que nos conhecemos até o sim, no Japão.",
+    /* Linha do tempo. data: ano-mês-dia. O tempo entre um marco e outro
+       é calculado sozinho. texto pode ficar "" (vazio).
+       icone: conhecer, jantar, coracao, anel, casamento */
+    marcos: [
+      { data: "2025-04-26", icone: "conhecer",  titulo: "Nos conhecemos",      texto: "" },
+      { data: "2025-05-17", icone: "jantar",    titulo: "O primeiro encontro", texto: "Um carbonara no Famiglia Mancini." },
+      { data: "2025-06-14", icone: "coracao",   titulo: "Começamos a namorar", texto: "" },
+      { data: "2026-10-10", icone: "anel",      titulo: "O pedido",            texto: "No Japão, de frente para o Monte Fuji, no meio do handshake de Operação Cupido. No último passo, em vez do final de sempre, o Rafael se ajoelhou com o anel. E ela disse sim!" },
+      { data: "2027-07-03", icone: "casamento", titulo: "O casamento",         texto: "Na Fazenda das Cabras, com vocês." },
     ],
     galeria_titulo: "O pedido, no Japão",
     galeria_data: "10 de outubro de 2026",

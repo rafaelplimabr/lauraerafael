@@ -11,7 +11,12 @@ try {
 const S = ctx.window.SITE;
 if (!S) { console.error('conteudo.js precisa começar com "window.SITE = {".'); process.exit(1); }
 const foto = (f, onde) => { if (!fs.existsSync(`img/${f}.jpg`)) erros.push(`${onde}: a foto img/${f}.jpg não existe`); };
-(S.historia?.passos || []).forEach((p, i) => foto(p.foto, `historia.passos[${i + 1}]`));
+(S.historia?.marcos || []).forEach((m, i) => {
+  const onde = `historia.marcos[${i + 1}] (${m.titulo || 'sem título'})`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(m.data || '') || isNaN(new Date(m.data))) erros.push(`${onde}: data deve ser ano-mês-dia, por exemplo "2025-04-26"`);
+  if (m.icone && !['conhecer', 'jantar', 'coracao', 'anel', 'casamento'].includes(m.icone)) erros.push(`${onde}: ícone "${m.icone}" não existe. Opções: conhecer, jantar, coracao, anel, casamento`);
+  if (i && m.data < S.historia.marcos[i - 1].data) erros.push(`${onde}: data anterior ao marco de cima`);
+});
 (S.historia?.galeria || []).forEach((p, i) => foto(p.foto, `historia.galeria[${i + 1}]`));
 const icones = ['bus', 'dinner', 'camera', 'rice', 'knife', 'matcha', 'cutlery', 'lantern', 'micro', 'pot', 'pan', 'thermos', 'ring'];
 const ids = new Set();
