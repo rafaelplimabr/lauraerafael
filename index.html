@@ -142,6 +142,7 @@ a.pc:focus-visible{filter:drop-shadow(0 0 0 #a0b9cf) drop-shadow(0 0 4px #3d6b84
 .vidc{order:2}.pol{order:3}.stamp{order:4;width:78%;justify-self:center}.bdg{order:5;width:80%;justify-self:center}.tag{order:6}.post{order:7}.tkt{order:8;grid-column:1/-1;width:66%;justify-self:center}.strip,.seal{display:none}.stamp b{font-size:9px}}
 .nv{display:block;width:220px;height:62px;margin:6px auto 0;color:var(--ink);--leaf:color-mix(in srgb,#6f7442 30%,transparent);--petal:#e8b4ae}
 .farm .nv{margin-left:0}
+@media(max-width:820px){.farm>div:last-child{text-align:center}.farm .kick,.farm h2{text-align:center!important}.farm .nv{margin-left:auto}}
 .olive{background:#5f6436;color:#f3e8d0;--ink:#f3e8d0;--soft:#e2dcc0;--panel:#6c7140;--line:#7f8452;--btn:#f3e8d0;--btnInk:#3f4222;--red:#f0b9b0;--blue:#f0b9b0}
 .olive .nv{--leaf:color-mix(in srgb,#f3e8d0 22%,transparent)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 24px;border:0;border-radius:3px;background:var(--btn);color:var(--btnInk);font:700 13px/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;text-align:center;cursor:pointer;text-decoration:none}
@@ -187,7 +188,8 @@ a.pc:focus-visible{filter:drop-shadow(0 0 0 #a0b9cf) drop-shadow(0 0 4px #3d6b84
 .dia3 .k{font:600 12px/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:var(--soft);margin:18px 0 4px}
 .dia3 .acts{justify-content:center;margin-top:14px}
 .oval{width:clamp(200px,22vw,260px);aspect-ratio:3/4;border:1.5px solid #d9a59a;border-radius:50%;padding:10px;margin:0 auto}
-.oval img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:50%}
+.oval>div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--panel);display:grid;place-items:center}
+.oval svg{width:100%;height:100%;display:block}
 @media(max-width:860px){.prog{grid-template-columns:minmax(0,1fr);gap:0;text-align:left}.prog>div{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:18px;padding:14px 0;border-top:1px solid var(--line)}.prog>div:last-child{border-bottom:1px solid var(--line)}.prog svg{grid-row:span 3;width:52px;height:52px;margin:0}.prog time{margin:0;font-size:26px}.prog h3{margin:2px 0}
 .dia3{grid-template-columns:minmax(0,1fr)}.oval{order:-1}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px}
@@ -356,7 +358,7 @@ dialog h3{font:400 42px/1.15 'Pinyon Script',cursive;margin-bottom:6px}
 <p data-c="dia.estacionamento"></p>
 <div class="acts"><a class="btn" data-href="dia.mapa">Abrir no mapa</a><a class="btn ghost" href="#hospedagem">Como chegar</a></div>
 </div>
-<div class="oval"><img src="img/abraco-fuji.jpg" alt="Laura e Rafael abraçados, com o Monte Fuji ao fundo" loading="lazy"></div>
+<div class="oval" aria-hidden="true"><div><svg id="ovalart" viewBox="20 -150 560 747" preserveAspectRatio="xMidYMid meet"></svg></div></div>
 <div>
 <h3>Traje</h3>
 <p data-c="dia.traje"></p>
@@ -511,7 +513,7 @@ $('#faq').innerHTML=FAQ.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p
 return `<g transform="translate(${x} 0)"><path d="M-5 360C-3 ${top+120} -2 ${top+40} 0 ${top}M7 360C6 ${top+120} 5 ${top+40} 6 ${top}"/>${[0.25,0.45,0.65,0.85].map(t=>`<path d="M-4 ${(360-h*t).toFixed(0)}h10"/>`).join('')}<g transform="translate(3 ${top}) scale(${s})">${fr}<g transform="scale(-1 1)">${fr}</g></g></g>`};
 let tiles='';for(let x=168;x<=432;x+=12){const d=Math.abs(x-300);tiles+=`<path d="M${x} ${(d>104?182+(d-104)*.73:182).toFixed(0)}V226"/>`}
 let wins='';[190,250,350,410].forEach(x=>{wins+=`<rect x="${x}" y="252" width="24" height="38" fill="#f7f0dd"/><rect x="${x-10}" y="252" width="9" height="38" fill="#6d8f6a" fill-opacity=".55"/><rect x="${x+25}" y="252" width="9" height="38" fill="#6d8f6a" fill-opacity=".55"/>`});
-$('#farmart').innerHTML=`<g fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+const FARM=`<g fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M10 360C140 352 460 352 590 360"/>
 <rect x="150" y="226" width="300" height="130" fill="#b4564a" fill-opacity=".38"/>
 <path d="M130 230 196 182H404L470 230Z" fill="#8a4a35" fill-opacity=".28"/>${tiles}
@@ -519,6 +521,14 @@ ${wins}<rect x="288" y="270" width="26" height="86" fill="#6d8f6a" fill-opacity=
 <path d="M460 250h14v-10M474 240l-5-8h10z"/>
 <path d="M50 360c10-24 30-30 46-20M500 362c8-18 26-22 40-12"/>
 ${palm(92,300,1)}${palm(520,330,1.05)}${palm(568,250,.8)}
+<path d="M234 360c-6-14 8-20 14-10M370 358c4-14 18-12 18 0"/></g>`;$('#farmart').innerHTML=FARM;
+/* emblem for the oval in "O grande dia": the house framed by two palms */
+$('#ovalart').innerHTML=`<g fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+${palm(108,300,.6)}${palm(492,320,.64)}
+<path d="M70 360C170 353 430 353 530 360"/>
+<rect x="150" y="226" width="300" height="130" fill="var(--panel)"/><rect x="150" y="226" width="300" height="130" fill="#b4564a" fill-opacity=".38"/>
+<path d="M130 230 196 182H404L470 230Z" fill="var(--panel)"/><path d="M130 230 196 182H404L470 230Z" fill="#8a4a35" fill-opacity=".28"/>${tiles}
+${wins}<rect x="288" y="270" width="26" height="86" fill="#6d8f6a" fill-opacity=".6"/><path d="M301 270v86"/>
 <path d="M234 360c-6-14 8-20 14-10M370 358c4-14 18-12 18 0"/></g>`}
 
 
