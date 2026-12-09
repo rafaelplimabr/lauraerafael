@@ -112,7 +112,7 @@ window.SITE = {
     blocos: [
       { titulo: "De avião", itens: [
         "<b>Viracopos (VCP)</b>, em Campinas: cerca de 40 km, uns 45 minutos de carro.",
-        "Viracopos tem voos diretos de várias capitais, como Goiânia e Cuiabá: é o caminho mais fácil para quem vem do Centro-Oeste.",
+        "Viracopos tem voos diretos de várias capitais, como Goiânia: é o caminho mais fácil para quem vem do Centro-Oeste.",
         "<b>Guarulhos (GRU)</b> ou <b>Congonhas (CGH)</b>: cerca de 110 km, de 1h30 a 2h, conforme o trânsito. Para quem vem do exterior, Guarulhos é a melhor opção.",
       ]},
       { titulo: "De carro", itens: [
@@ -132,24 +132,40 @@ window.SITE = {
     titulo: "Lista de presentes",
     subtitulo: "Sua presença é o nosso maior presente. Se quiser nos presentear, montamos cotas da nossa lua de mel em Okinawa, no Japão, e de coisinhas para a casa nova. O valor vai por Pix, e você pode marcar o presente para que ele não se repita.",
     pix: "laurafaellima@gmail.com",
+    nota_fotos: "Fotos das lojas e dos fabricantes. As do Wikimedia Commons têm autoria e licença na própria foto.",
     /* id: identificador único, sem espaços nem acentos. NÃO mude o id de um
            presente que alguém já marcou (a marcação na planilha usa o id).
        valor: em reais, só o número. 0 = valor livre (pode ser dado várias vezes).
-       icone: bus, dinner, camera, rice, knife, matcha, cutlery, lantern,
-              micro, pot, pan, thermos, ring */
+       icone: desenho usado quando não há foto. Opções: bus, dinner, camera,
+              rice, knife, matcha, cutlery, lantern, micro, pot, pan, thermos, ring
+       foto (opcional): arquivo em img/, sem ".jpg". Fotos 4:3 ficam melhor.
+       credito e credito_link: autoria e licença da foto, quando pedidas.
+       link (opcional): página do produto, aparece como "Ver produto". */
     lista: [
-      { id: "okinawa-passeio", nome: "Passeio em Okinawa",        descricao: "Um dia de passeio a dois na lua de mel.",               valor: 500,  icone: "bus" },
-      { id: "okinawa-jantar",  nome: "Jantar em Okinawa",         descricao: "Um jantar especial para dois na lua de mel.",           valor: 600,  icone: "dinner" },
-      { id: "camera",          nome: "Câmera analógica",          descricao: "Para registrar a lua de mel em filme.",                 valor: 500,  icone: "camera" },
-      { id: "arroz",           nome: "Panela de arroz Zojirushi", descricao: "A clássica japonesa, para o arroz perfeito todo dia.",  valor: 900,  icone: "rice" },
-      { id: "nakiri",          nome: "Faca japonesa Nakiri",      descricao: "Uma faca Musashi, feita em Seki.",                      valor: 1200, icone: "knife" },
-      { id: "matcha",          nome: "Kit de matcha",             descricao: "Tigela e batedor de bambu para o matcha de cada manhã.", valor: 250,  icone: "matcha" },
-      { id: "talheres",        nome: "Jogo de talheres Muji",     descricao: "Talheres simples e bonitos para a casa nova.",          valor: 350,  icone: "cutlery" },
-      { id: "luminaria",       nome: "Luminária japonesa",        descricao: "Uma lanterna de papel para a sala.",                    valor: 450,  icone: "lantern" },
-      { id: "microondas",      nome: "Micro-ondas",               descricao: "Para os jantares de última hora.",                      valor: 1000, icone: "micro" },
-      { id: "le-creuset",      nome: "Panela Le Creuset",         descricao: "A panela de ferro para a vida toda.",                   valor: 2500, icone: "pot" },
-      { id: "ceramica",        nome: "Panela de cerâmica",        descricao: "Para o feijão de domingo.",                             valor: 300,  icone: "pan" },
-      { id: "garrafa",         nome: "Garrafa térmica de café",   descricao: "Café quentinho a manhã inteira.",                       valor: 200,  icone: "thermos" },
+      { id: "okinawa-passeio", nome: "Passeio em Okinawa",        descricao: "Um dia de passeio a dois na lua de mel.",               valor: 500,  icone: "bus",
+        foto: "presentes/okinawa-passeio", credito: "Foto: Kugel · CC BY-SA 4.0", credito_link: "https://commons.wikimedia.org/wiki/File:Kouri_Bridge_202006.jpg" },
+      { id: "okinawa-jantar",  nome: "Jantar em Okinawa",         descricao: "Um jantar especial para dois na lua de mel.",           valor: 600,  icone: "dinner",
+        foto: "presentes/okinawa-jantar", credito: "Foto: Yuet Man Lee · CC BY-SA 4.0", credito_link: "https://commons.wikimedia.org/wiki/File:Okinawan_cuisine_set.jpg" },
+      { id: "camera",          nome: "Câmera Pentax 17",          descricao: "A câmera de filme nova da Pentax, em meio quadro: 72 fotos por rolo na lua de mel.",                 valor: 500,  icone: "camera",
+        foto: "presentes/camera", link: "https://www.ricoh-imaging.co.jp/english/products/pentax17/" },
+      { id: "arroz",           nome: "Panela de arroz Zojirushi", descricao: "Pressão e indução, feita no Japão, na versão de 220 V. O arroz perfeito todo dia.",  valor: 900,  icone: "rice",
+        foto: "presentes/arroz", link: "https://wafuu.com/products/zojirushi-pressure-ih-rice-cooker-nwyqh10-5-cup-se-plug-made-in-japan-220230v" },
+      { id: "nakiri",          nome: "Faca Nakiri Masakage Koishi",      descricao: "Aço Aogami Super, forjada à mão em Echizen, no Japão.",                      valor: 1200, icone: "knife",
+        foto: "presentes/nakiri", link: "https://knifewear.com/products/masakage-koishi-as-nakiri-165mm" },
+      { id: "matcha",          nome: "Kit de matcha Ippodo",             descricao: "Tigela, batedor de bambu e matcha da casa de chá de Kyoto, aberta em 1717.", valor: 250,  icone: "matcha",
+        foto: "presentes/matcha", link: "https://ippodotea.com/products/essential-matcha-kit" },
+      { id: "talheres",        nome: "Talheres Sori Yanagi",     descricao: "Desenho de 1974, em inox, até hoje sem mudanças. Simples e bonitos para a casa nova.",          valor: 350,  icone: "cutlery",
+        foto: "presentes/talheres", link: "https://shop.tortoisegeneralstore.com/products/sori-yanagi-flatware" },
+      { id: "luminaria",       nome: "Luminária Akari 1A",        descricao: "Desenho de Isamu Noguchi, de papel washi e bambu, feita à mão em Gifu.",                    valor: 450,  icone: "lantern",
+        foto: "presentes/luminaria", link: "https://shop.noguchi.org/products/akari-1a" },
+      { id: "microondas",      nome: "Micro-ondas BALMUDA The Range",               descricao: "Para os jantares de última hora, com o design da BALMUDA.",                      valor: 1000, icone: "micro",
+        foto: "presentes/microondas", link: "https://wafuu.com/products/balmuda-the-range-oven-range-white-balmuda-the-range-k09a-wh" },
+      { id: "le-creuset",      nome: "Panela Le Creuset",         descricao: "A panela de ferro para a vida toda.",                   valor: 2500, icone: "pot",
+        foto: "presentes/le-creuset", link: "https://store.y-yacht.co.jp/products/05100202" },
+      { id: "ceramica",        nome: "Panela de cerâmica",        descricao: "Para o feijão de domingo.",                             valor: 300,  icone: "pan",
+        foto: "presentes/ceramica", credito: "Foto: Noemia Carvalho · CC BY-SA 4.0", credito_link: "https://commons.wikimedia.org/wiki/File:Moqueca_Capixaba_na_Panela_de_Barro.jpg" },
+      { id: "garrafa",         nome: "Garrafa térmica Stanley Classic",   descricao: "Café quentinho a manhã inteira, com garantia para a vida toda.",                       valor: 200,  icone: "thermos",
+        foto: "presentes/garrafa", link: "https://www.stanley1913.com/products/classic-legendary-bottle-1-0-qt" },
       { id: "livre",           nome: "Cota livre",                descricao: "Qualquer valor que caiba no seu coração.",              valor: 0,    icone: "ring" },
     ],
   },
