@@ -369,7 +369,7 @@ dialog h3{font:400 42px/1.15 'Pinyon Script',cursive;margin-bottom:6px}
 <div class="kick">Convidamos para<br>o casamento de</div>
 <h1>Laura <i class="amp">&amp;</i> Rafael</h1>
 <div class="date">03 · 07 · 2027</div>
-<p class="place">Sábado, às 14h30<br>Fazenda das Cabras · Campinas</p>
+<p class="place">Sábado, às 14h<br>Fazenda das Cabras · Campinas</p>
 <div class="cd" id="cd"></div>
 </div>
 </div>
@@ -712,8 +712,8 @@ env.addEventListener('click',open);
 $('#reabrir').addEventListener('click',()=>{if(window.fecharItens)fecharItens();col.classList.remove('done','opening');col.classList.add('closed');place();col.scrollIntoView({behavior:rm?'auto':'smooth'});env.focus({preventScroll:true})});env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
 }
 
-/* countdown to 3 Jul 2027 14:30 local */
-{const T=new Date(2027,6,3,14,30);const tick=()=>{const ms=Math.max(0,T-new Date());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+/* countdown to 3 Jul 2027 14:00 local (welcome drinks) */
+{const T=new Date(2027,6,3,14,0);const tick=()=>{const ms=Math.max(0,T-new Date());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
 $('#cd').innerHTML=ms?[[d,d==1?'dia':'dias'],[h,h==1?'hora':'horas'],[m,m==1?'minuto':'minutos']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join(''):'<div><b>Hoje é o dia!</b></div>'};tick();setInterval(tick,30000)}
 
 /* save the date sound toggle */
