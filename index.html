@@ -164,15 +164,16 @@ nav .mono{font:400 30px/1 "Pinyon Script",cursive;margin-right:auto;padding:4px 
 @media(max-width:760px){.dia .pg::before{top:-10px;width:11px;height:28px}.lb{display:block}.it.seen .vk{display:inline-block;vertical-align:-.2em;margin-left:.35em}}
 @media(prefers-reduced-motion:reduce){.it *,.it ::before,.it ::after{transition:none!important}}
 
-/* zoom: an item opens over the table, as if the camera came close */
-.collage{transition:transform .7s cubic-bezier(.55,0,.2,1),filter .7s}
-.collage.cam{transform:scale(1.4);filter:blur(3px)}
+/* zoom: the camera comes close to the item on the table, and the item itself opens */
+.mesa{transform-origin:0 0}
+.mesa.cam{transition:transform .8s cubic-bezier(.6,0,.2,1)}
+.collage .it.foco{transform:none;z-index:9}
 html.zoomed{overflow:hidden}
 .zoom{position:fixed;left:0;right:0;bottom:0;top:var(--navh,53px);z-index:4;--zi:clamp(10px,2.4vw,30px)}
 .zoom[hidden]{display:none}
-.zfundo{position:absolute;inset:0;background:#23130d70;opacity:0;transition:opacity .5s}
-.zoom.on .zfundo{opacity:1}
-.zcard{position:absolute;inset:var(--zi);max-width:1120px;margin:0 auto;display:flex;flex-direction:column;transform-origin:0 0;transition:transform .62s cubic-bezier(.3,.9,.25,1);background:#fffaf0;border:2px solid #451f14;padding:0 12px 12px;box-shadow:0 30px 60px -24px #000a;color:#451f14}
+.zfundo{position:absolute;inset:0}
+.zcard{position:absolute;inset:var(--zi);display:flex;flex-direction:column;transform-origin:0 0;opacity:0;transition:transform .55s cubic-bezier(.3,.9,.25,1),opacity .22s;background:#fffaf0;border:2px solid #451f14;padding:0 12px 12px;box-shadow:0 18px 40px -22px #451f1480;color:#451f14}
+.zoom.on .zcard{opacity:1}
 .zbar{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 2px;position:relative;z-index:2}
 .zvolta{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px 8px 12px;border:1.5px solid #451f14;border-radius:3px;background:#fffaf0;color:#451f14;font:700 12.5px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:0 2px 0 #451f14}
 .zvolta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -183,26 +184,24 @@ html.zoomed{overflow:hidden}
 .zin .band{padding-block:clamp(34px,5vw,64px)}
 .zcard.pre .zin,.zcard.pre .zbar{opacity:0;transition:opacity .15s}
 .zbar{transition:opacity .25s}
-.zcard.troca{animation:troca .45s ease}
-@keyframes troca{40%{transform:scale(.985)}}
 /* each item zooms into its own object */
 .zcard[data-z=historia]{background:#f3e2c7;box-shadow:inset 0 0 0 7px #e6cfa9,0 30px 60px -24px #000a;padding:0 16px 16px}
 .zcard[data-z=historia] .zin{outline:8px solid #fffaf0;outline-offset:0;border-width:1px;margin:8px}
 .zcard[data-z=programacao] .zin,.zcard[data-z=rsvp] .zin{box-shadow:0 0 0 5px #fffaf0,0 0 0 6.5px #a0b9cf;margin:7px}
 .zcard[data-z=fazenda]{border:12px solid;border-image:repeating-linear-gradient(-45deg,#b4564a 0 12px,#fffaf0 12px 24px,#a0b9cf 24px 36px,#fffaf0 36px 48px) 12;padding:0 10px 10px}
 .zcard[data-z=fazenda] .zt{border:1.5px dashed #a0b9cf;background:#f7e3dc;color:#b4564a;padding:6px 10px;transform:rotate(3deg)}
-.zcard[data-z=hospedagem]{top:calc(var(--zi) + 26px);background:#a0b9cf linear-gradient(90deg,transparent calc(22% - 9px),#8a5a44 0 calc(22% + 9px),transparent 0 calc(78% - 9px),#8a5a44 0 calc(78% + 9px),transparent 0);border-width:2.5px;border-radius:22px;padding:0 16px 16px}
+.zcard[data-z=hospedagem]{background:#a0b9cf linear-gradient(90deg,transparent calc(22% - 9px),#8a5a44 0 calc(22% + 9px),transparent 0 calc(78% - 9px),#8a5a44 0 calc(78% + 9px),transparent 0);border-width:2.5px;border-radius:22px;padding:0 16px 16px}
 .zcard[data-z=hospedagem]::before{content:"";position:absolute;left:50%;top:-28px;width:120px;height:28px;translate:-50% 0;border:3px solid #451f14;border-bottom:0;border-radius:16px 16px 0 0}
 .zcard[data-z=hospedagem] .zin{border-radius:12px}
-.zcard[data-z=presentes]{top:calc(var(--zi) + 30px);background:linear-gradient(90deg,transparent calc(50% - 13px),#7d8f69 0 calc(50% + 13px),transparent 0),radial-gradient(circle,#fffaf0 0 3px,transparent 3.5px) 0 0/30px 30px,#e8b4ae;border-width:2.5px;padding:0 16px 16px}
+.zcard[data-z=presentes]{background:linear-gradient(90deg,transparent calc(50% - 13px),#7d8f69 0 calc(50% + 13px),transparent 0),radial-gradient(circle,#fffaf0 0 3px,transparent 3.5px) 0 0/30px 30px,#e8b4ae;border-width:2.5px;padding:0 16px 16px}
 .zcard[data-z=presentes]::before{content:"";position:absolute;left:50%;top:-40px;width:130px;height:56px;translate:-50% 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 60'%3E%3Cg fill='%237d8f69' stroke='%23451f14' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M70 52C50 10 10 10 22 36c6 12 28 16 48 16z'/%3E%3Cpath d='M70 52c20-42 60-42 48-16-6 12-28 16-48 16z'/%3E%3Ccircle cx='70' cy='50' r='8'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
-.zcard[data-z=duvidas]{bottom:calc(var(--zi) + 30px);border-width:2.5px;border-radius:30px;padding:0 16px 16px}
+.zcard[data-z=duvidas]{border-width:2.5px;border-radius:30px;padding:0 16px 16px}
 .zcard[data-z=duvidas]::after{content:"";position:absolute;left:12%;top:100%;width:50px;height:36px;margin-top:-2.5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cpath d='M4 0 14 40 46 0' fill='%23fffaf0' stroke='%23451f14' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat top/contain}
 .zcard[data-z=duvidas] .zin{border-radius:20px}
 .zcard[data-z=presentes] .zt,.zcard[data-z=hospedagem] .zt{background:#fffaf0;border:1.5px solid #451f14;border-radius:3px}
 nav a.on{border-color:#b4564a}
 @media(max-width:760px){.zoom{--zi:8px}.zcard{padding:0 8px 8px}.zcard[data-z=historia],.zcard[data-z=hospedagem],.zcard[data-z=presentes],.zcard[data-z=duvidas]{padding:0 10px 10px}.zt{font-size:10.5px;letter-spacing:.18em}.zvolta{font-size:11.5px;padding:8px 12px 8px 10px}.zcard[data-z=presentes]::before{width:100px;height:44px;top:-32px}}
-@media(prefers-reduced-motion:reduce){.collage,.zcard,.zfundo,.zin,.zbar{transition:none!important}.zcard.troca{animation:none}}
+@media(prefers-reduced-motion:reduce){.mesa,.zcard,.zin,.zbar{transition:none!important}}
 .nv{display:block;width:220px;height:62px;margin:6px auto 0;color:var(--ink);--leaf:color-mix(in srgb,#6f7442 30%,transparent);--petal:#e8b4ae}
 .farm .nv{margin-left:0}
 @media(max-width:820px){.farm>div:last-child{text-align:center}.farm .kick,.farm h2{text-align:center!important}.farm .nv{margin-left:auto}}
@@ -573,47 +572,68 @@ festa:'<path d="M18 34V12l18-4v22M18 18l18-4"/><circle cx="14" cy="34" r="4"/><c
 $('#evs').innerHTML=EVS.map(e=>`<div>${PI[e.ic]?`<svg viewBox="0 0 48 48" aria-hidden="true">${PI[e.ic]}</svg>`:''}<time>${e.h}</time><h3>${e.t}</h3><p>${e.d}</p></div>`).join('');}
 $('#pgList').innerHTML=EVS.map(e=>`<span><time>${e.h}</time>${e.t}</span>`).join('');
 /* sections already seen: marked on the table and in the menu */
-{const KEY='secoes-vistas',seen=new Set(store0.get(KEY,[]));
+{const KEY='itens-abertos',ss={get(){try{return JSON.parse(sessionStorage.getItem(KEY))||[]}catch(e){return[]}},set(v){try{sessionStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+try{localStorage.removeItem('secoes-vistas')}catch(e){}
+const seen=new Set(ss.get());
 const mark=()=>{document.querySelectorAll('[data-sec]').forEach(el=>{const on=seen.has(el.dataset.sec);el.classList.toggle('seen',on);
-let sr=el.querySelector(':scope > .sr, :scope .lb .sr');if(on&&!sr){(el.querySelector('.lb')||el).insertAdjacentHTML('beforeend','<span class="sr"> (já visitada)</span>')}})};
-const add=id=>{if(seen.has(id))return;seen.add(id);store0.set(KEY,[...seen]);mark()};
-window.marcarVista=add;
+let sr=el.querySelector(':scope > .sr, :scope .lb .sr');if(on&&!sr){(el.querySelector('.lb')||el).insertAdjacentHTML('beforeend','<span class="sr"> (já aberto)</span>')}else if(!on&&sr)sr.remove()})};
+const add=id=>{if(seen.has(id))return;seen.add(id);ss.set([...seen]);mark()};
+window.marcarVista=add;window.fecharItens=()=>{seen.clear();ss.set([]);mark()};
 mark()}
-/* the table: each item opens with a zoom over the table, and stays open on the table afterwards */
-{const zoom=$('#zoom'),card=$('#zcard'),zin=$('#zin'),col=$('#topo'),env=$('#bigenv'),nav=document.querySelector('nav');
+/* the table: the camera zooms into an item, the item opens in place; it stays open on the table for the rest of the visit */
+{const zoom=$('#zoom'),card=$('#zcard'),zin=$('#zin'),col=$('#topo'),env=$('#bigenv'),nav=document.querySelector('nav'),mesa=document.querySelector('.mesa');
 const SECS=['historia','programacao','fazenda','rsvp','hospedagem','presentes','duvidas'];
 const rm=matchMedia('(prefers-reduced-motion: reduce)');
 const wait=ms=>new Promise(r=>setTimeout(r,rm.matches?0:ms));
-const fora=[document.querySelector('.mesa'),document.querySelector('footer'),...document.querySelectorAll('body > .rr')];
-let cur=null,busy=false;
-const navH=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');navH();addEventListener('resize',navH);
+const fora=[mesa,document.querySelector('footer'),...document.querySelectorAll('body > .rr')];
+let cur=null,busy=false,R2=null,F=null;
+const navH=()=>{const h=nav.offsetHeight;document.documentElement.style.setProperty('--navh',h+'px');return h};navH();
 const item=id=>col.querySelector('.it[data-sec="'+id+'"]');
 const art=it=>it.querySelector('.pr,.pg,svg')||it;
 const alvo=()=>{const h=decodeURIComponent(location.hash.slice(1));return h==='painel'?'rsvp':SECS.includes(h)?h:null};
-/* where the item sits on the table without the camera move */
-const rectSemCam=it=>{const had=col.classList.contains('cam');if(!had)return art(it).getBoundingClientRect();
-col.style.transition='none';col.classList.remove('cam');const r=art(it).getBoundingClientRect();col.classList.add('cam');col.offsetWidth;col.style.transition='';return r};
-const deItem=r=>{const b=card.getBoundingClientRect();return `translate(${r.left-b.left}px,${r.top-b.top}px) scale(${r.width/b.width},${r.height/b.height})`};
-const foco=(it,r)=>{const c=col.getBoundingClientRect();col.style.transformOrigin=`${r.left+r.width/2-c.left}px ${r.top+r.height/2-c.top}px`};
+/* where the item sits with the camera at rest */
+const semCam=fn=>{const t=mesa.style.transform;if(!t)return fn();const c=mesa.classList.contains('cam');mesa.classList.remove('cam');mesa.style.transform='';const v=fn();mesa.style.transform=t;mesa.offsetWidth;if(c)mesa.classList.add('cam');return v};
+/* camera: scale and move the whole table so that the item fills the screen */
+const camera=it=>semCam(()=>{const nh=navH(),W=innerWidth,H=innerHeight-nh,m=W<=760?10:28;
+const r=art(it).getBoundingClientRect(),M=mesa.getBoundingClientRect();
+const top=['presentes','hospedagem'].includes(it.dataset.sec)?32:0,bot=it.dataset.sec==='duvidas'?32:0;
+const sc=Math.min((W-2*m)/r.width,(H-2*m-top-bot)/r.height,9);
+const X=W/2,Y=nh+top+(H-top-bot)/2,cx=r.left+r.width/2,cy=r.top+r.height/2;
+R2={x:X-r.width*sc/2,y:Y-r.height*sc/2,w:r.width*sc,h:r.height*sc};
+/* the opened item: as wide as the zoomed item (or wide enough to read), as tall as the screen */
+const fw=Math.min(W-2*m,Math.max(R2.w,Math.min(760,W-2*m))),fh=H-2*m-top-bot;
+F={x:X-fw/2,y:nh+m+top,w:fw,h:fh};
+return `translate(${(X-M.left-sc*(cx-M.left)).toFixed(1)}px,${(Y-M.top-sc*(cy-M.top)).toFixed(1)}px) scale(${sc.toFixed(4)})`});
+const pos=()=>{const nh=navH();Object.assign(card.style,{left:F.x+'px',top:(F.y-nh)+'px',width:F.w+'px',height:F.h+'px',right:'auto',bottom:'auto'})};
+const noItem=()=>`translate(${R2.x-F.x}px,${R2.y-F.y}px) scale(${R2.w/F.w},${R2.h/F.h})`;
 const mostra=id=>{zin.querySelectorAll(':scope > section').forEach(sec=>{const on=sec.id===id;sec.classList.toggle('on',on);sec.querySelectorAll('video').forEach(v=>{if(on){const p=v.play();if(p)p.catch(()=>{})}else v.pause()})});
 card.dataset.z=id;const lb=item(id).querySelector('.lb');$('#zt').textContent=lb?lb.firstChild.textContent.trim():'';zin.scrollTop=0;
 nav.querySelectorAll('a[data-sec]').forEach(a=>{const on=a.dataset.sec===id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
+/* 1. the item opens on the table and straightens up  2. the camera comes close  3. the opened item grows to fill the screen */
+const chega=async(id,troca)=>{const it=item(id);
+if(!it.classList.contains('seen')){window.marcarVista(id);it.classList.add('foco');await wait(560)}else{it.classList.add('foco');await wait(260)}
+cur=id;mostra(id);
+const de=mesa.style.transform,para=camera(it);
+if(troca&&de&&!rm.matches&&mesa.animate){mesa.classList.remove('cam');mesa.style.transform=para;await mesa.animate([{transform:de},{transform:'none',offset:.5},{transform:para}],{duration:1300,easing:'ease-in-out'}).finished}
+else{mesa.classList.add('cam');mesa.style.transform=para;await wait(820)}
+pos();card.classList.add('pre');card.style.transition='none';card.style.transform=noItem();zoom.hidden=false;card.offsetWidth;card.style.transition='';
+zoom.classList.add('on');await wait(200);card.style.transform='';await wait(520);card.classList.remove('pre')};
+/* the opened item folds back to its place on the table */
+const sai=async()=>{const it=item(cur);card.classList.add('pre');await wait(140);card.style.transform=noItem();await wait(520);
+zoom.classList.remove('on');await wait(220);zoom.hidden=true;card.style.transform='';it.classList.remove('foco');return it};
 const abrir=async id=>{busy=true;const it=item(id);
 let r=art(it).getBoundingClientRect();
-if(r.bottom<0||r.top>innerHeight){it.scrollIntoView({block:'center',behavior:'instant'});r=art(it).getBoundingClientRect()}
-if(!it.classList.contains('seen')){window.marcarVista(id);await wait(480);r=art(it).getBoundingClientRect()}
-cur=id;mostra(id);zoom.hidden=false;document.documentElement.classList.add('zoomed');fora.forEach(e=>e.inert=true);
-foco(it,r);card.classList.add('pre');card.style.transition='none';card.style.transform=deItem(r);card.offsetWidth;
-card.style.transition='';card.style.transform='';zoom.classList.add('on');col.classList.add('cam');
-await wait(600);card.classList.remove('pre');$('#zvolta').focus({preventScroll:true});busy=false};
-const fechar=async()=>{busy=true;const it=item(cur);card.classList.add('pre');await wait(150);
-const r=rectSemCam(it);col.classList.remove('cam');zoom.classList.remove('on');card.style.transform=deItem(r);
-await wait(600);zoom.hidden=true;card.style.transform='';cur=null;
+if(r.bottom<0||r.top>innerHeight)it.scrollIntoView({block:'center',behavior:'instant'});
+document.documentElement.classList.add('zoomed');fora.forEach(e=>e.inert=true);
+await chega(id);$('#zvolta').focus({preventScroll:true});busy=false};
+const fechar=async()=>{busy=true;const it=await sai();cur=null;
+mesa.classList.add('cam');mesa.style.transform='';await wait(820);mesa.classList.remove('cam');
 document.documentElement.classList.remove('zoomed');fora.forEach(e=>e.inert=false);
 nav.querySelectorAll('a.on').forEach(a=>{a.classList.remove('on');a.removeAttribute('aria-current')});
 const f=it.matches('a')?it:it.querySelector('a.lbl-a');if(f)f.focus({preventScroll:true});busy=false};
-const trocar=async id=>{busy=true;card.classList.add('pre');await wait(170);const it=item(id);window.marcarVista(id);
-cur=id;mostra(id);foco(it,rectSemCam(it));card.classList.remove('troca');card.offsetWidth;card.classList.add('troca');card.classList.remove('pre');busy=false};
+/* from one item to another: fold back, the camera pans across the table, open the next */
+const trocar=async id=>{busy=true;await sai();await chega(id,true);$('#zvolta').focus({preventScroll:true});busy=false};
+addEventListener('resize',()=>{if(!cur||busy)return;mesa.classList.remove('cam');mesa.style.transform=camera(item(cur));pos()});
 /* the address (#presentes...) says what is open; everything goes through here */
 const sync=async()=>{if(busy||col.classList.contains('closed')||col.classList.contains('opening'))return;const t=alvo();
 if(t===cur)return;if(!t)await fechar();else if(cur)await trocar(t);else await abrir(t);sync()};
@@ -667,7 +687,7 @@ new ResizeObserver(()=>{if(col.classList.contains('closed'))place()}).observe(co
 const open=()=>{if(!col.classList.contains('closed'))return;place();col.classList.add('opening');col.classList.remove('closed');
 setTimeout(()=>{col.classList.remove('opening');col.classList.add('done');col.dispatchEvent(new Event('mesa'))},rm?0:2600)};
 env.addEventListener('click',open);
-$('#reabrir').addEventListener('click',()=>{col.classList.remove('done','opening');col.classList.add('closed');place();col.scrollIntoView({behavior:rm?'auto':'smooth'});env.focus({preventScroll:true})});env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+$('#reabrir').addEventListener('click',()=>{if(window.fecharItens)fecharItens();col.classList.remove('done','opening');col.classList.add('closed');place();col.scrollIntoView({behavior:rm?'auto':'smooth'});env.focus({preventScroll:true})});env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
 }
 
 /* countdown to 3 Jul 2027 14:30 local */
