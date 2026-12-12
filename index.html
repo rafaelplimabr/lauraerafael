@@ -297,14 +297,18 @@ dialog .msg.ok{color:var(--blue)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--soft)}
-.trav{display:grid;grid-template-columns:clamp(120px,22%,184px) minmax(0,1fr);gap:clamp(12px,3vw,32px);align-items:start;max-width:860px;margin-inline:auto}
-.trav-menu{position:sticky;top:10px;z-index:2;display:flex;flex-direction:column;gap:4px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
-.trav-menu a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:5px 6px;color:var(--ink);font-weight:700;text-align:center;text-decoration:none;border-radius:4px}
-.trav-menu a:hover,.trav-menu a[aria-current]{background:var(--panel);text-decoration:underline;text-underline-offset:4px}
-.trav-menu a:focus-visible,.trav h3:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.trav-paineis{display:grid;gap:16px;min-width:0;padding-bottom:var(--trav-espaco,0px)}
+.trav{max-width:780px;margin-inline:auto}
+.trav-menu{position:sticky;top:0;z-index:2;display:flex;gap:4px;padding:6px;margin-bottom:16px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.trav-menu button{flex:1;min-height:44px;padding:5px 8px;border:0;border-radius:4px;background:none;color:var(--ink);font:700 18px/1.2 'Cormorant Garamond',Georgia,serif;cursor:pointer}
+.trav-menu button:hover,.trav-menu button[aria-selected=true]{background:var(--panel)}
+.trav-menu button[aria-selected=true]{text-decoration:underline;text-underline-offset:4px}
+.trav-menu button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.trav-paineis .card[hidden]{display:none}
+.trav-paineis .card{animation:travIn .28s ease}
+@keyframes travIn{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.trav-paineis .card{animation:none}}
 .trav h3{font:400 38px/1.15 'Pinyon Script',cursive;margin-top:0;margin-bottom:10px}
-@media(max-width:580px){.trav{grid-template-columns:minmax(0,1fr)}.trav-menu{top:0;flex-direction:row;gap:2px}.trav-menu a{flex:1;font-size:16px;padding-inline:2px}.trav .card{padding:16px}}
+@media(max-width:580px){.trav-menu{gap:2px}.trav-menu button{font-size:16px;padding-inline:2px}.trav .card{padding:16px}}
 .gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:860px){.gifts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.gifts{grid-template-columns:minmax(0,1fr)}}
@@ -489,7 +493,7 @@ dialog h3{font:400 42px/1.15 'Pinyon Script',cursive;margin-bottom:6px}
 <h2 data-c="viagem.titulo"></h2>
 <p class="sub" data-c="viagem.subtitulo"></p>
 <div class="trav">
-<div class="trav-menu" id="trav-menu" role="navigation" aria-label="Como chegar e onde ficar"></div>
+<div class="trav-menu" id="trav-menu" role="tablist" aria-label="Como chegar e onde ficar"></div>
 <div class="trav-paineis" id="trav"></div>
 </div>
 </div></section>
@@ -552,19 +556,18 @@ const get=k=>k.split('.').reduce((o,x)=>o==null?o:o[x],SITE);
 document.querySelectorAll('[data-c]').forEach(el=>{const v=get(el.dataset.c);if(v==null||v===''){if(el.classList.contains('sample'))el.hidden=true}else el.innerHTML=v});
 document.querySelectorAll('[data-href]').forEach(el=>{const v=get(el.dataset.href);if(v)el.href=v});
 {const F=SITE.fazenda||{};$('#fzTxt').innerHTML=(F.paragrafos||[]).map(p=>`<p>${p}</p>`).join('');$('#fzFacts').innerHTML=(F.fatos||[]).map(x=>`<div><b>${x.numero}</b>${x.texto}</div>`).join('')}
-{const blocos=SITE.viagem?.blocos||[],ids=['de-aviao','de-carro','onde-ficar'],menu=$('#trav-menu'),painel=$('#zin');
+/* como chegar: one tab per category (de avião, de carro, onde ficar), shown one at a time */
+{const blocos=SITE.viagem?.blocos||[],ids=['de-aviao','de-carro','onde-ficar'],menu=$('#trav-menu'),painel=$('#zin'),trav=menu.parentElement;
 const id=i=>ids[i]||`viagem-${i+1}`;
-$('#trav').innerHTML=blocos.map((b,i)=>`<div class="card" id="${id(i)}"><h3 tabindex="-1">${b.titulo}</h3><ul>${(b.itens||[]).map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
-menu.innerHTML=blocos.map((b,i)=>`<a href="#${id(i)}">${b.titulo}</a>`).join('');
-const links=[...menu.querySelectorAll('a')],alvos=links.map(a=>document.getElementById(a.hash.slice(1)));
-const folga=()=>matchMedia('(max-width:580px)').matches?menu.offsetHeight+14:14;
-const marcar=()=>{if(!painel.clientHeight||!links.length)return;const y=painel.getBoundingClientRect().top+folga()+4;let atual=0;
-alvos.forEach((a,i)=>{if(a.getBoundingClientRect().top<=y)atual=i});
-links.forEach((a,i)=>i===atual?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))};
-painel.addEventListener('scroll',marcar,{passive:true});
-links.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();const alvo=alvos[i];alvo.querySelector('h3').focus({preventScroll:true});
-painel.scrollTo({top:painel.scrollTop+alvo.getBoundingClientRect().top-painel.getBoundingClientRect().top-folga(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}));
-if(links.length){links[0].setAttribute('aria-current','location');const ultimo=alvos.at(-1),size=new ResizeObserver(()=>{if(!painel.clientHeight||!ultimo.offsetHeight)return;$('#trav').style.setProperty('--trav-espaco',Math.max(0,painel.clientHeight-ultimo.offsetHeight-folga())+'px')});size.observe(painel);size.observe(ultimo)}}
+$('#trav').innerHTML=blocos.map((b,i)=>`<div class="card" id="${id(i)}" role="tabpanel" aria-labelledby="aba-${id(i)}" tabindex="0"${i?' hidden':''}><h3>${b.titulo}</h3><ul>${(b.itens||[]).map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+menu.innerHTML=blocos.map((b,i)=>`<button type="button" role="tab" id="aba-${id(i)}" aria-controls="${id(i)}" aria-selected="${!i}" tabindex="${i?-1:0}">${b.titulo}</button>`).join('');
+const abas=[...menu.querySelectorAll('[role=tab]')],paineis=abas.map(a=>document.getElementById(a.getAttribute('aria-controls')));
+const mostra=(n,foco)=>{abas.forEach((a,i)=>{const on=i===n;a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1;paineis[i].hidden=!on});
+if(foco)abas[n].focus();
+/* if the tabs are stuck at the top, bring the start of the new category up to them */
+const topo=trav.getBoundingClientRect().top-painel.getBoundingClientRect().top+painel.scrollTop-8;if(painel.scrollTop>topo)painel.scrollTop=topo};
+abas.forEach((a,i)=>{a.addEventListener('click',()=>mostra(i));
+a.addEventListener('keydown',e=>{const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:abas.length-1}[e.key];if(k===undefined)return;e.preventDefault();mostra((k+abas.length)%abas.length,true)})})}
 const ZAPS=SITE.whatsapp||[];
 $('#zapLinks').innerHTML=ZAPS.map(z=>`<a href="https://wa.me/${z.numero}">${z.nome} · <span style="white-space:nowrap">${z.exibir}</span></a>`).join('<br>');
 {const R=SITE.rsvp||{},mx=Math.max(0,+R.max_acompanhantes||0);$('#acomp').innerHTML=Array.from({length:mx+1},(_,i)=>`<option value="${i}">${i?'+'+i+(i==1?' pessoa':' pessoas'):'Só eu'}</option>`).join('');$('#dieta').innerHTML=(R.restricoes||['Nenhuma']).map(o=>`<option>${esc(o)}</option>`).join('');$('#criancas').innerHTML=(R.criancas||['Não','Sim']).map(o=>`<option>${esc(o)}</option>`).join('')}
