@@ -323,7 +323,7 @@ html.zoomed{overflow:hidden}
 .folheto .kick{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--barro)}
 .folheto .kick::before,.folheto .kick::after{content:"";width:43px;border-top:1px solid var(--blue)}
 .folheto .sub{font-style:normal;color:var(--sepia);margin:10px auto 24px}
-.prog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;border-block:1px solid var(--blue);padding-block:23px}
+.prog{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));text-align:center;border-block:1px solid var(--blue);padding-block:23px}
 .prog>div{display:flex;flex-direction:column;align-items:center;position:relative;padding-inline:8px}
 .prog>div+div::before{content:"";position:absolute;left:0;top:5%;bottom:5%;width:1px;background:linear-gradient(transparent,var(--blue) 36% 64%,transparent)}
 .prog svg{width:51px;height:51px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-4deg)}
@@ -674,7 +674,7 @@ body :is(button:not(:disabled),a.btn,nav a,summary,.seg label):active{scale:.965
 <div class="kick">Convidamos para<br>o casamento de</div>
 <h1>Laura <i class="amp">&amp;</i> Rafael</h1>
 <div class="date">03 · 07 · 2027</div>
-<p class="place">Sábado, às 14h<br>Fazenda das Cabras · Campinas</p>
+<p class="place">Sábado, às 14h30<br>Fazenda das Cabras · Campinas</p>
 <div class="cd" id="cd"></div>
 </div>
 </div>
@@ -1121,8 +1121,8 @@ env.addEventListener('click',open);
 $('#reabrir').addEventListener('click',()=>{if(window.fecharItens)fecharItens();col.classList.remove('done','opening');col.classList.add('closed','intro');place();col.scrollIntoView({behavior:media.matches?'auto':'smooth'});env.focus({preventScroll:true})});env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
 }
 
-/* countdown to 3 Jul 2027 14:00 local (welcome drinks) */
-{const T=new Date(2027,6,3,14,0);const tick=()=>{const ms=Math.max(0,T-new Date());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+/* countdown to 3 Jul 2027 14:30 local (guest arrival) */
+{const T=new Date(2027,6,3,14,30);const tick=()=>{const ms=Math.max(0,T-new Date());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
 $('#cd').innerHTML=ms?[[d,d==1?'dia':'dias'],[h,h==1?'hora':'horas'],[m,m==1?'minuto':'minutos']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join(''):'<div><b>Hoje é o dia!</b></div>'};tick();setInterval(tick,30000)}
 
 /* save the date sound toggle */
