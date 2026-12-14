@@ -28,6 +28,8 @@ body{
  --serif:'Cormorant Garamond',Georgia,serif;--pena:'Pinyon Script',cursive;
  --rotulo:.14em;--chamada:.24em;
  --sair:cubic-bezier(.22,1,.36,1);--virar:cubic-bezier(.62,.04,.24,1);
+ --papel-abre:cubic-bezier(.24,.64,.32,1);--papel-volta:cubic-bezier(.4,0,.58,1);
+ --aproxima:410ms;--afasta:360ms;--desdobra:510ms;--dobra:380ms;--recolhe:280ms;
  --foco:light-dark(#3d6b84,#a0b9cf);
  --grão:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='164' height='164'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.16' d='M0 0h164v164H0z'/%3E%3C/svg%3E");
  --fibras:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='148'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.53 .8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2' intercept='-.5'/%3E%3CfeFuncG type='linear' slope='2' intercept='-.5'/%3E%3CfeFuncB type='linear' slope='2' intercept='-.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='148' height='148' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -80,14 +82,15 @@ nav:is(.tem-antes,.tem-depois) .wrap{padding-inline:34px;scroll-padding-inline:3
 @media(min-width:761px){.mesa{display:grid;align-items:center;min-height:calc(100svh - var(--navh,58px) - 10px)}}
 .pc{--giro:var(--r);position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:rotate(var(--giro));display:block;color:#451f14;text-decoration:none;transition:transform .18s var(--sair),scale .16s var(--sair)}
 .collage.closed .pc{visibility:hidden;opacity:0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--s,.18)) rotate(0deg);transition:none;pointer-events:none}
-.collage.opening .pc{--inicio:calc(1.05s + var(--i)*65ms);pointer-events:none;transition:transform .69s var(--sair) var(--inicio),opacity .19s linear var(--inicio)}
+.collage.opening .pc{--inicio:calc(1.14s + var(--i)*54ms);pointer-events:none;transition:transform .86s var(--papel-abre) var(--inicio),opacity .46s ease-out var(--inicio)}
+.collage.opening .cart{--inicio:1.28s;transition:transform .75s var(--papel-abre) var(--inicio),opacity .25s ease var(--inicio)}
 .replay{position:absolute;right:1%;bottom:.35%;z-index:6;background:none;border:0;padding:10px 4px;cursor:pointer;color:var(--soft);font:700 clamp(12px,1.02cqw,13px)/1.5 var(--serif);letter-spacing:var(--rotulo);text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;transition:color .18s,opacity .25s,visibility .25s,scale .16s}
 .replay:hover{color:var(--ink);text-decoration-color:var(--red)}
 .closed .replay,.opening .replay{visibility:hidden;opacity:0;transition:none}
 /* A aba gira em torno da dobra, o cartão sobe e as peças se separam */
 .bigenv{display:none;position:absolute;left:50%;top:48%;width:min(51%,610px);aspect-ratio:3/2;transform:translate(-50%,-50%);z-index:20;perspective:1400px;cursor:pointer;border-radius:2px;transition:transform .36s var(--sair)}
 .closed .bigenv,.opening .bigenv{display:block}
-.intro.closed .bigenv{animation:chegaEnvelope .66s var(--sair)}
+.intro.closed .bigenv{animation:chegaEnvelope .80s var(--papel-abre)}
 @keyframes chegaEnvelope{from{opacity:0;translate:0 12px;rotate:-1deg}}
 .bigenv:focus-visible{outline-offset:10px}
 .be-back{position:absolute;inset:0;background:var(--grão),#8faac2;border-radius:2px;box-shadow:0 1px 1px light-dark(#23130d66,#000b),2px 4px 4px light-dark(#451f1430,#0009),9px 18px 24px -7px light-dark(#451f1445,#000b),18px 32px 46px -12px light-dark(#451f142b,#0009)}
@@ -108,12 +111,12 @@ nav:is(.tem-antes,.tem-depois) .wrap{padding-inline:34px;scroll-padding-inline:3
 @media (pointer:coarse){.be-hint{display:block}}
 @container(max-width:1100px){.be-card .bk{display:none}}
 @media(hover:hover){.closed .bigenv:hover{transform:translate(-50%,calc(-50% - 4px))}.closed .bigenv:hover .be-seal{transform:translate(-50%,-53%) rotate(-1deg) scale(1.05);filter:drop-shadow(1px 2px 2px #23130d78) drop-shadow(4px 10px 7px #23130d64)}}
-.opening .be-seal{opacity:0;transform:translate(-50%,-72%) rotate(12deg) scale(1.16);transition:transform .24s var(--sair),opacity .18s .06s}
-.opening .be-flap{transform:rotateX(180deg);z-index:1;transition:transform .62s var(--virar) .14s,z-index 0s .46s}
-.opening .liner{opacity:1;transition:opacity 0s .46s}
-.opening .be-card{transform:translateY(-58%);opacity:0;transition:transform .55s var(--sair) .58s,opacity .14s linear 1.05s}
-.opening .be-hint{opacity:0;transition:opacity .18s}
-.opening .bigenv{opacity:0;transform:translate(-50%,-22%) scale(.93);transition:opacity .36s ease 1.05s,transform .49s var(--sair) 1.01s}
+.opening .be-seal{opacity:0;transform:translate(-50%,-72%) rotate(12deg) scale(1.16);transition:transform .32s var(--papel-abre),opacity .26s .07s}
+.opening .be-flap{transform:rotateX(180deg);z-index:1;transition:transform .71s var(--virar) .16s,z-index 0s .53s}
+.opening .liner{opacity:1;transition:opacity .18s .49s}
+.opening .be-card{transform:translateY(-58%);opacity:0;transition:transform .66s var(--papel-abre) .61s,opacity .25s ease 1.28s}
+.opening .be-hint{opacity:0;transition:opacity .27s}
+.opening .bigenv{opacity:0;transform:translate(-50%,-50%);transition:opacity .35s ease 1.32s,transform .18s var(--papel-abre)}
 /* Peças */
 .it{z-index:4}.it a{color:inherit;text-decoration:none}.it .itf,.it .lbl-a{display:block}
 .it>svg,.cart,.seal{filter:var(--recorte)}
@@ -224,25 +227,28 @@ nav:is(.tem-antes,.tem-depois) .wrap{padding-inline:34px;scroll-padding-inline:3
  .replay{position:static;grid-column:1/-1;order:9;justify-self:center;padding:16px 4px}
 }
 /* A folha abre pelo centro. A janela de recorte muda sem esticar a tipografia. */
-.mesa.cam{transition:transform .35s var(--virar)}
-.mesa.cam.voltando{transition-duration:.25s}
+.mesa.cam{transition:transform var(--aproxima) var(--papel-abre)}
+.mesa.cam.voltando{transition-duration:var(--afasta);transition-timing-function:var(--papel-volta)}
+.collage.recolhendo .pc,.collage.recolhendo .replay{opacity:0;pointer-events:none;transition:opacity var(--recolhe) ease,scale var(--recolhe) var(--papel-volta)}
+.collage.recolhendo .pc{scale:.975}
 .collage .it.foco{transform:none;z-index:9}
 html.zoomed{overflow:hidden}
 .zoom{position:fixed;inset:var(--navh,58px) 0 0;z-index:4}
-.zfundo{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 67%,transparent);backdrop-filter:blur(5px);opacity:0;transition:opacity .26s}
+.zfundo{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 67%,transparent);backdrop-filter:blur(5px);opacity:0;transition:opacity .34s ease}
 .zoom.on .zfundo,.zoom.on .zcard{opacity:1}
-.zcard{position:absolute;display:flex;flex-direction:column;transform-origin:center;opacity:0;clip-path:inset(-88px);transition:transform .4s var(--sair),clip-path .4s var(--sair),opacity .15s;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:0 14px 14px;box-shadow:var(--postal),8px 26px 52px -14px light-dark(#23130d44,#000a);color:var(--ink)}
+.zcard{position:absolute;display:flex;flex-direction:column;transform-origin:center;opacity:0;clip-path:inset(-88px);transition:transform var(--desdobra) var(--papel-abre),clip-path var(--desdobra) var(--papel-abre),opacity .28s ease;background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:0 14px 14px;box-shadow:var(--postal),8px 26px 52px -14px light-dark(#23130d44,#000a);color:var(--ink)}
 .zcard.dobrada{transform:scale(var(--escala));clip-path:inset(var(--corte) -1px)}
-.zcard.saindo{transition:transform .26s var(--virar),clip-path .26s var(--virar),opacity .12s}
-.zbar{display:flex;align-items:center;gap:8px;min-height:59px;padding:7px 0;position:relative;z-index:2;transition:opacity .18s}
+.zcard.saindo{transition:transform var(--dobra) var(--papel-volta),clip-path var(--dobra) var(--papel-volta),opacity .20s ease}
+.zoom.recuando .zfundo{opacity:0;transition-duration:.26s}
+.zbar{display:flex;align-items:center;gap:8px;min-height:59px;padding:7px 0;position:relative;z-index:2;transition:opacity .32s ease}
 .zvolta{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 14px 8px 8px;border:0;border-radius:2px;background:var(--panel);color:var(--ink);font:700 13px/1.25 var(--serif);letter-spacing:var(--rotulo);text-transform:uppercase;cursor:pointer;transition:background .18s,scale .16s}
 .zvolta svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
 .zvolta:hover{background:var(--wash)}.zvolta:hover svg{transform:translateX(-2px)}
 .zt{margin-left:auto;padding:4px 5px;font:700 13px/1.3 var(--serif);letter-spacing:var(--rotulo);text-transform:uppercase;text-align:right}
-.zin{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border:1px solid var(--line);transition:opacity .18s;scrollbar-width:thin;scrollbar-color:var(--blue) transparent;scroll-padding-block:18px;container-type:inline-size}
+.zin{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);border:1px solid var(--line);transition:opacity .32s ease;scrollbar-width:thin;scrollbar-color:var(--blue) transparent;scroll-padding-block:18px;container-type:inline-size}
 .zin>section{display:none}.zin>section.on{display:block;min-height:100%}
 .zin .band{padding:clamp(26px,4.6cqw,54px) clamp(16px,5cqw,58px) clamp(36px,6cqw,72px)}
-.zcard.pre .zin,.zcard.pre .zbar{opacity:0;transition:opacity .09s}
+.zcard.pre .zin,.zcard.pre .zbar{opacity:0;pointer-events:none;transition:opacity .22s ease}
 .zcard[data-z=fazenda]{border:6px solid;border-image:repeating-linear-gradient(-45deg,#b4564a 0 10px,var(--panel) 10px 22px,#a0b9cf 22px 32px,var(--panel) 32px 44px) 6;padding:0 10px 10px}
 .zcard[data-z=fazenda] .zt{border:1px dashed var(--blue);transform:rotate(2deg);padding:6px 10px}
 .zcard[data-z=hospedagem]{background:linear-gradient(90deg,transparent calc(27% - 4px),#6e4a3c6b 0 calc(27% + 4px),transparent 0 calc(73% - 4px),#6e4a3c6b 0 calc(73% + 4px),transparent 0),#a0b9cf;border-color:#86a1b9;border-radius:19px}
@@ -260,6 +266,22 @@ html.zoomed{overflow:hidden}
  .zvolta{font-size:12px;padding:7px 6px 7px 4px;gap:2px}
  .zcard[data-z=presentes]::before{width:70px;top:-29px}
  .zin .band{padding-inline:clamp(12px,4.6cqw,32px)}
+ .zoom:has(.zcard:is([data-z=fazenda],[data-z=hospedagem])){bottom:auto;height:var(--leitura-view,calc(100dvh - var(--navh,52px)))}
+ .zcard[data-z=fazenda]{border-width:4px;padding:0 4px 4px}
+ .zcard[data-z=fazenda] .zin{overflow-x:hidden;-webkit-overflow-scrolling:touch}
+ .zin #fazenda{padding-block:16px 22px}
+ #fazenda .farm{gap:15px}
+ #fazenda .farm>div:first-child{width:min(88%,280px,34dvh);margin-bottom:3px}
+ #fazenda .facts{margin-block:14px 16px}
+ .zcard[data-z=hospedagem]{border-radius:12px;padding:0 6px 6px}
+ .zcard[data-z=hospedagem] .zin{border-radius:6px;overflow-x:hidden}
+ .zcard[data-z=hospedagem]::before{top:-16px;height:14px;width:68px}
+ .zin #hospedagem{padding-block:16px 24px}
+ #hospedagem .partida{margin-bottom:4px}
+ #hospedagem h2{font-size:clamp(34px,9.5cqw,40px);padding-right:0}
+ #hospedagem .sub{margin-block:8px 14px;font-size:18px;line-height:1.42}
+ #hospedagem .trav-menu button{min-height:48px;overflow-wrap:anywhere}
+ @media(hover:none){#hospedagem .trav-menu button[aria-selected=false]{background:transparent}}
 }
 .nv{display:block;width:clamp(138px,23cqw,194px);height:auto;aspect-ratio:220/56;margin:2px auto 0;color:var(--soft);--petal:#e8b4ae}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:47px;padding:13px 20px;border:1px solid var(--btn);border-radius:2px;background:var(--btn);color:var(--btnInk);font:700 14px/1.2 var(--serif);letter-spacing:var(--rotulo);text-transform:uppercase;text-align:center;cursor:pointer;text-decoration:none;box-shadow:0 2px 3px #23130d1a;transition:box-shadow .18s,transform .18s,background .18s,scale .16s}
@@ -451,8 +473,8 @@ dialog h3{font:400 clamp(34px,5vw,43px)/1.2 var(--pena);margin:0 0 12px}
 dialog .pix code{border-radius:2px;display:flex;align-items:center}
 /* O display permanece durante a saída e o diálogo só então deixa a camada superior. */
 .trav-paineis .card,#extra,#nomesBox,dialog,dialog::backdrop{
- transition:opacity .22s var(--sair),transform .22s var(--sair);
- transition:opacity .22s var(--sair),transform .22s var(--sair),display .22s allow-discrete,overlay .22s allow-discrete
+ transition:opacity .31s ease,transform .31s var(--papel-abre);
+ transition:opacity .31s ease,transform .31s var(--papel-abre),display .31s allow-discrete,overlay .31s allow-discrete
 }
 dialog::backdrop{background:#23130d9c;backdrop-filter:blur(5px)}
 .trav-paineis .card[hidden],#extra[hidden],#nomesBox[hidden],dialog:not([open]){opacity:0;transform:translateY(7px);pointer-events:none}
@@ -918,10 +940,13 @@ const id=i=>ids[i]||`viagem-${i+1}`;
 $('#trav').innerHTML=blocos.map((b,i)=>`<div class="card" id="${id(i)}" role="tabpanel" aria-labelledby="aba-${id(i)}" tabindex="0"${i?' hidden':''}><h3>${b.titulo}</h3><ul>${(b.itens||[]).map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
 menu.innerHTML=blocos.map((b,i)=>`<button type="button" role="tab" id="aba-${id(i)}" aria-controls="${id(i)}" aria-selected="${!i}" tabindex="${i?-1:0}">${b.titulo}</button>`).join('');
 const abas=[...menu.querySelectorAll('[role=tab]')],paineis=abas.map(a=>document.getElementById(a.getAttribute('aria-controls')));
-const mostra=(n,foco)=>{abas.forEach((a,i)=>{const on=i===n;a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1;paineis[i].hidden=!on});
-if(foco)abas[n].focus();
-/* if the tabs are stuck at the top, bring the start of the new category up to them */
-const topo=trav.getBoundingClientRect().top-painel.getBoundingClientRect().top+painel.scrollTop-8;if(painel.scrollTop>topo)painel.scrollTop=topo};
+const mostra=(n,foco)=>{
+ const antes=painel.scrollTop;
+ const topo=Math.max(0,trav.getBoundingClientRect().top-painel.getBoundingClientRect().top+antes-8);
+ abas.forEach((a,i)=>{const on=i===n;a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1;paineis[i].hidden=!on;paineis[i].inert=!on});
+ if(foco)abas[n].focus({preventScroll:true});
+ if(antes>topo)painel.scrollTop=topo;
+};
 abas.forEach((a,i)=>{a.addEventListener('click',()=>mostra(i));
 a.addEventListener('keydown',e=>{const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:abas.length-1}[e.key];if(k===undefined)return;e.preventDefault();mostra((k+abas.length)%abas.length,true)})})}
 const ZAPS=SITE.whatsapp||[];
@@ -984,9 +1009,12 @@ mark()}
 const SECS=['historia','programacao','fazenda','rsvp','hospedagem','presentes','duvidas'];
 const rm=matchMedia('(prefers-reduced-motion: reduce)');
 const wait=ms=>new Promise(r=>setTimeout(r,rm.matches?0:ms));
+const dur=name=>parseFloat(getComputedStyle(document.body).getPropertyValue('--'+name));
 const fora=[mesa,document.querySelector('footer'),...document.querySelectorAll('body > .rr')];
 let cur=null,busy=false,R2=null,F=null;
 const navH=()=>{const h=nav.offsetHeight;document.documentElement.style.setProperty('--navh',h+'px');return h};navH();
+const leituraMobile=matchMedia('(max-width:760px)');
+const viewLeitura=nh=>Math.max(1,Math.min(innerHeight,window.visualViewport?.height||innerHeight)-nh);
 const item=id=>col.querySelector('.it[data-sec="'+id+'"]');
 const art=it=>it.querySelector('.pr,.pg,svg')||it;
 const alvo=()=>{const h=decodeURIComponent(location.hash.slice(1));return h==='painel'?'rsvp':SECS.includes(h)?h:null};
@@ -995,15 +1023,18 @@ const semCam=fn=>{const t=mesa.style.transform;if(!t)return fn();const c=mesa.cl
 /* A câmera se aproxima da peça. A folha completa o zoom até o tamanho de leitura. */
 const camera=it=>semCam(()=>{const nh=navH(),W=document.body.clientWidth,H=innerHeight-nh,m=W<=760?10:28;
 const r=art(it).getBoundingClientRect(),M=mesa.getBoundingClientRect();
-const top=['presentes','hospedagem'].includes(it.dataset.sec)?32:0,bot=it.dataset.sec==='duvidas'?32:0;
-const fit=Math.min((W-2*m)/r.width,(H-2*m-top-bot)/r.height,9);
+const travel=it.dataset.sec==='hospedagem', nearFull=leituraMobile.matches&&(it.dataset.sec==='fazenda'||travel);
+const vh=nearFull?viewLeitura(nh):H;
+if(nearFull)zoom.style.setProperty('--leitura-view',vh+'px');else zoom.style.removeProperty('--leitura-view');
+const top=nearFull?(travel?16:0):['presentes','hospedagem'].includes(it.dataset.sec)?32:0,bot=it.dataset.sec==='duvidas'?32:0;
+const fit=Math.min((W-2*m)/r.width,(vh-2*m-top-bot)/r.height,9);
 const sc=Math.min(fit,W<=760?1.35:1.8);
-const X=W/2,Y=nh+top+(H-top-bot)/2,cx=r.left+r.width/2,cy=r.top+r.height/2;
+const X=W/2,Y=nh+top+(vh-top-bot)/2,cx=r.left+r.width/2,cy=r.top+r.height/2;
 R2={w:r.width*sc,h:r.height*sc};
 /* Margem para cinco horários, três presentes ou a coluna de leitura. */
 const leitura=({programacao:1030,presentes:1060,fazenda:890})[it.dataset.sec]||760;
-const fw=Math.min(1240,W-2*m,Math.max(r.width*fit,leitura)),fh=H-2*m-top-bot;
-F={x:X-fw/2,y:nh+m+top,w:fw,h:fh};
+const fw=nearFull?W-8:Math.min(1240,W-2*m,Math.max(r.width*fit,leitura)),fh=nearFull?vh-8-top:vh-2*m-top-bot;
+F={x:X-fw/2,y:nh+(nearFull?4:m)+top,w:fw,h:fh};
 return `translate(${(X-M.left-sc*(cx-M.left)).toFixed(1)}px,${(Y-M.top-sc*(cy-M.top)).toFixed(1)}px) scale(${sc.toFixed(4)})`});
 const pos=()=>{
  const nh=navH(),s=R2.w/F.w;
@@ -1023,18 +1054,20 @@ const chega=async(id,troca)=>{
  const de=mesa.style.transform,para=camera(it);
  if(troca&&de&&!rm.matches&&mesa.animate){
    mesa.classList.remove('cam');mesa.style.transform=para;
-   await mesa.animate([{transform:de},{transform:'none',offset:.46},{transform:para}],{duration:510,easing:'cubic-bezier(.53,.04,.26,1)'}).finished
- }else{mesa.classList.add('cam');mesa.style.transform=para;await wait(350)}
+   await mesa.animate([{transform:de},{transform:'none',offset:.46},{transform:para}],{duration:620,easing:'cubic-bezier(.42,0,.3,1)'}).finished
+ }else{mesa.classList.add('cam');mesa.style.transform=para;await wait(dur('aproxima'))}
  pos();card.classList.remove('saindo');card.classList.add('pre');
  card.style.transition='none';card.classList.add('dobrada');zoom.hidden=false;zin.scrollTop=0;card.offsetWidth;
  card.style.transition='';zoom.classList.add('on');card.classList.remove('dobrada');
- await wait(220);card.classList.remove('pre');await wait(180);
+ const revela=104;await wait(revela);card.classList.remove('pre');await wait(dur('desdobra')-revela);
 };
 const sai=async()=>{
  const it=item(cur);
  card.classList.add('pre','saindo');card.classList.add('dobrada');
- await wait(134);zoom.classList.remove('on');await wait(126);
- zoom.hidden=true;card.classList.remove('dobrada');it.classList.remove('foco');return it
+ const recolhe=120,esmaece=180;
+ await wait(recolhe);zoom.classList.add('recuando');await wait(esmaece-recolhe);
+ zoom.classList.remove('on');await wait(Math.max(dur('dobra'),recolhe+260)-esmaece);
+ zoom.hidden=true;zoom.classList.remove('recuando');card.classList.remove('dobrada');it.classList.remove('foco');return it
 };
 const abrir=async id=>{busy=true;const it=item(id);
 let r=art(it).getBoundingClientRect();
@@ -1042,13 +1075,19 @@ if(r.bottom<0||r.top>innerHeight)it.scrollIntoView({block:'center',behavior:'ins
 document.documentElement.classList.add('zoomed');fora.forEach(e=>e.inert=true);
 await chega(id);$('#zvolta').focus({preventScroll:true});busy=false};
 const fechar=async()=>{busy=true;const it=await sai();cur=null;
-mesa.classList.add('cam','voltando');mesa.style.transform='';await wait(250);mesa.classList.remove('cam','voltando');
+mesa.classList.add('cam','voltando');mesa.style.transform='';await wait(dur('afasta'));mesa.classList.remove('cam','voltando');
 document.documentElement.classList.remove('zoomed');fora.forEach(e=>e.inert=false);
 nav.querySelectorAll('a.on').forEach(a=>{a.classList.remove('on');a.removeAttribute('aria-current')});
 const f=it.matches('a')?it:it.querySelector('a.lbl-a');if(f)f.focus({preventScroll:true});busy=false};
 /* from one item to another: fold back, the camera pans across the table, open the next */
 const trocar=async id=>{busy=true;await sai();await chega(id,true);$('#zvolta').focus({preventScroll:true});busy=false};
-addEventListener('resize',()=>{navH();if(!cur||busy)return;mesa.classList.remove('cam');mesa.style.transform=camera(item(cur));pos()});
+let ajuste;
+const ajusta=()=>{cancelAnimationFrame(ajuste);ajuste=requestAnimationFrame(()=>{
+ navH();if(!cur||busy)return;
+ mesa.classList.remove('cam');mesa.style.transform=camera(item(cur));pos()
+})};
+addEventListener('resize',ajusta);
+window.visualViewport?.addEventListener('resize',()=>{if(leituraMobile.matches&&(cur==='fazenda'||cur==='hospedagem'))ajusta()});
 /* the address (#presentes...) says what is open; everything goes through here */
 const sync=async()=>{if(busy||col.classList.contains('closed')||col.classList.contains('opening'))return;const t=alvo();
 if(t===cur)return;if(!t)await fechar();else if(cur)await trocar(t);else await abrir(t);sync()};
@@ -1118,7 +1157,17 @@ const open=()=>{
  reserva=setTimeout(fim,ms(estilo.transitionDelay)+ms(estilo.transitionDuration)+1000)
 };
 env.addEventListener('click',open);
-$('#reabrir').addEventListener('click',()=>{if(window.fecharItens)fecharItens();col.classList.remove('done','opening');col.classList.add('closed','intro');place();col.scrollIntoView({behavior:media.matches?'auto':'smooth'});env.focus({preventScroll:true})});env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+$('#reabrir').addEventListener('click',async()=>{
+ if(col.classList.contains('recolhendo'))return;
+ if(!media.matches){
+   col.classList.add('recolhendo');
+   const d=parseFloat(getComputedStyle(document.body).getPropertyValue('--recolhe'));
+   await new Promise(r=>setTimeout(r,d));
+ }
+ if(window.fecharItens)fecharItens();
+ col.classList.remove('done','opening','recolhendo');col.classList.add('closed','intro');place();
+ col.scrollIntoView({behavior:media.matches?'auto':'smooth'});env.focus({preventScroll:true})
+});env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
 }
 
 /* countdown to 3 Jul 2027 14:30 local (guest arrival) */
