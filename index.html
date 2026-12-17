@@ -64,8 +64,8 @@ nav a:focus-visible{outline-offset:-3px}
 nav [data-sec]::before{content:"";position:absolute;inset:auto 0 10px;height:1px;transform:scaleX(0);background:var(--red);transition:transform .18s var(--sair)}
 nav a:is(:hover,:focus-visible,.on)::before{transform:scaleX(1)}
 nav a.seen::after{content:"";width:4px;height:4px;background:var(--red);transform:rotate(45deg);position:absolute;left:calc(100% + 4px);top:calc(50% - 3px)}
-nav .mono{margin-right:auto;font:400 32px/1 var(--pena);padding:9px 9px 6px 5px}
-.mono i{font-size:.59em}
+nav .mono{margin-right:auto;padding:6px 9px 6px 5px}
+nav .mono img{display:block;height:42px;width:auto}
 nav::before,nav::after{content:"";position:absolute;top:0;bottom:0;width:36px;opacity:0;pointer-events:none;transition:opacity .18s;z-index:1;background:linear-gradient(45deg,transparent 42%,var(--soft) 43% 59%,transparent 60%) 19px calc(50% - 3px)/7px 7px no-repeat,linear-gradient(135deg,transparent 42%,var(--soft) 43% 59%,transparent 60%) 19px calc(50% + 3px)/7px 7px no-repeat,linear-gradient(90deg,transparent,var(--panel) 47%)}
 nav::before{left:0;transform:scaleX(-1)}nav::after{right:0}
 nav.tem-antes::before,nav.tem-depois::after{opacity:1}
@@ -622,7 +622,7 @@ body :is(button:not(:disabled),a.btn,nav a,summary,.seg label):active{scale:.965
 </linearGradient>
 <linearGradient id="foil" x1=".1" x2=".7" y2="1"><stop stop-color="#8a5a44"/><stop offset=".26" stop-color="#f3e2c7"/><stop offset=".64" stop-color="#d9b49f"/><stop offset="1" stop-color="#8a4a35"/></linearGradient>
 <path id="gota" d="M-22-88C-9-91-6-96 7-95S26-88 38-87Q57-86 65-74C70-64 85-60 87-40S98-20 94 1C88 20 97 34 82 47S75 65 58 73C49 76 45 90 29 90S5 97-9 93-28 94-39 89-51 79-61 74Q-80 65-78 53C-77 43-92 40-92 24S-99 6-95-12C-89-27-94-44-82-51S-72-68-58-72Q-49-73-43-81T-22-88Z"/>
-<g id="letras"><text y="24" x="-4" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="76" letter-spacing="-4">LR</text></g>
+<filter id="relevo" x="-5%" y="-5%" width="115%" height="120%"><feDropShadow dx=".5" dy="2" stdDeviation=".6" flood-color="#23130d"/></filter>
 <symbol id="lacre" viewBox="-100 -100 200 200">
  <use href="#gota" transform="translate(2 5)" fill="#23130d"/><use href="#gota" fill="url(#cera)" stroke="url(#rim)" stroke-width="3"/>
  <use href="#gota" transform="scale(.948)" fill="none" stroke="url(#rim)" stroke-width="4" opacity=".65"/>
@@ -633,7 +633,7 @@ body :is(button:not(:disabled),a.btn,nav a,summary,.seg label):active{scale:.965
  <circle r="77" stroke="#451f14" stroke-width="4" fill="url(#rim)"/><circle r="73" fill="url(#stamp)" stroke="#23130d" stroke-width="2"/>
  <circle r="70" fill="none" stroke="url(#foil)" stroke-width="1.7" opacity=".6"/><circle r="64.5" fill="none" stroke="#23130d" stroke-width="3"/><circle r="65" cy="-1.7" fill="none" stroke="url(#rim)" stroke-width="2.7"/>
  <circle r="59.5" stroke="#d9b49f" fill="none" stroke-width="1.9" stroke-dasharray="1.2 5" opacity=".6"/>
- <use href="#letras" transform="translate(.5 2)" fill="#23130d" stroke="#23130d" stroke-width="2"/><use href="#letras" fill="url(#foil)" stroke="url(#foil)" stroke-width=".45"/>
+ <image href="img/monograma-creme.png" x="-38.5" y="-33.5" width="77" height="66.1" filter="url(#relevo)"/>
  <path d="M0-52 3-45 13-43 3-42 0-36-3-42-13-43-3-45ZM0 48Q-14 37-7 35Q-3 33 0 38Q3 33 7 35Q14 37 0 48Z" fill="#d9b49f"/>
 </symbol>
 <!-- Faca do convite, filetes e florões -->
@@ -651,7 +651,7 @@ body :is(button:not(:disabled),a.btn,nav a,summary,.seg label):active{scale:.965
 </g>
 </defs></svg>
 <nav><div class="wrap">
-<a class="mono" href="#topo">L <i class="amp" style="color:inherit">&amp;</i> R</a>
+<a class="mono" href="#topo"><picture><source media="(prefers-color-scheme: dark)" srcset="img/monograma-azul.png"><img src="img/monograma-vermelho.png" alt="L &amp; R" width="1033" height="887" loading="lazy" decoding="async"></picture></a>
 <a href="#historia" data-sec="historia">Nossa história</a><a href="#programacao" data-sec="programacao">O dia</a><a href="#fazenda" data-sec="fazenda">A fazenda</a><a href="#rsvp" data-sec="rsvp">Confirmar presença</a><a href="#hospedagem" data-sec="hospedagem">Como chegar</a><a href="#presentes" data-sec="presentes">Presentes</a><a href="#duvidas" data-sec="duvidas">Dúvidas</a>
 </div></nav>
 
@@ -900,7 +900,7 @@ body :is(button:not(:disabled),a.btn,nav a,summary,.seg label):active{scale:.965
 </div>
 
 <footer>
-<svg viewBox="-50 -6 300 209" aria-hidden="true"><g class="beat"><path d="M100 176C40 132 6 98 6 58 6 26 30 6 58 6c18 0 32 9 42 24C110 15 124 6 142 6c28 0 52 20 52 52 0 40-34 74-94 118Z" fill="url(#stamp)" stroke="#8a4a35" stroke-width="3"/><path d="M100 163Q-39 57 38 22Q73 8 100 49Q127 8 162 22Q239 57 100 163Z" fill="none" stroke="#d9b49f" stroke-width="1.4"/><text x="100" y="111" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="67" fill="#f3e8d0">L R</text></g><g color="var(--soft)" fill="none" style="--petal:#e8b4ae"><use href="#ramo" transform="translate(89 180) scale(-.68 .83) rotate(-7)"/><use href="#ramo" transform="translate(111 180) scale(.68 .83) rotate(-7)"/></g></svg>
+<svg viewBox="-50 -6 300 209" aria-hidden="true"><g class="beat"><path d="M100 176C40 132 6 98 6 58 6 26 30 6 58 6c18 0 32 9 42 24C110 15 124 6 142 6c28 0 52 20 52 52 0 40-34 74-94 118Z" fill="url(#stamp)" stroke="#8a4a35" stroke-width="3"/><path d="M100 163Q-39 57 38 22Q73 8 100 49Q127 8 162 22Q239 57 100 163Z" fill="none" stroke="#d9b49f" stroke-width="1.4"/><image href="img/monograma-creme.png" x="52" y="50" width="96" height="82.4"/></g><g color="var(--soft)" fill="none" style="--petal:#e8b4ae"><use href="#ramo" transform="translate(89 180) scale(-.68 .83) rotate(-7)"/><use href="#ramo" transform="translate(111 180) scale(.68 .83) rotate(-7)"/></g></svg>
 <p style="font:500 24px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:var(--rotulo);color:var(--ink)">03 · 07 · 2027</p>
 <p>Fazenda das Cabras · Joaquim Egídio, Campinas (SP)</p>
 <p>Dúvidas? Fale com a gente no WhatsApp:<br><span id="zapLinks"></span></p>
